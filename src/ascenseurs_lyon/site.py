@@ -9,7 +9,7 @@ from pathlib import Path
 from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescape
 from markupsafe import Markup, escape
 
-from . import FUSEAU, stats
+from . import FUSEAU, equipements, stats
 from .arrets import URL_FICHE_ARRETS, URL_LICENCE_OUVERTE
 from .historique import URL_FICHE_SOURCE, URL_LICENCE, Collecte, Historique, Indisponibilite
 from .stations import (
@@ -372,7 +372,8 @@ def generer(
     fichiers: list[Path] = []
 
     en_cours = historique.en_cours
-    etats = etats_stations(en_cours, referentiel)
+    quais = equipements.quais_connus(equipements.inventaire(historique.indisponibilites))
+    etats = etats_stations(en_cours, referentiel, quais)
     commun = {
         "maintenant": maintenant,
         "genere_le": maintenant,

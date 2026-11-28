@@ -1,5 +1,6 @@
 import pytest
 
+from ascenseurs_lyon.equipements import inventaire, quais_connus
 from ascenseurs_lyon.historique import Historique, appliquer_releve
 from ascenseurs_lyon.stations import (
     DEMI_TOUR,
@@ -101,7 +102,6 @@ def test_stations_sans_acces_du_28_novembre(releve, referentiel):
     etats = _etats(releve, referentiel)
     sans_acces = {nom for nom, e in etats.items() if e.niveau == SANS_ACCES}
     assert sans_acces == {
-        "Brotteaux",
         "Croix-Rousse",
         "Guillotière Gabriel Péri",
         "Hénon",
@@ -110,6 +110,8 @@ def test_stations_sans_acces_du_28_novembre(releve, referentiel):
     assert etats["Hénon"].lignes == ["C"]
     assert not etats["Hénon"].verifie
     assert etats["Debourg"].niveau == DEMI_TOUR
+    # Un seul quai touché : demi-tour, même si l'exploitant propose un bus.
+    assert etats["Brotteaux"].niveau == DEMI_TOUR
     assert etats["Bellecour"].niveau == GENE
     assert etats["Laennec"].niveau == GENE  # escaliers uniquement
 
@@ -153,3 +155,34 @@ def test_station_absente_du_referentiel(releve):
     etats = _etats(releve, {})
     assert etats["Hénon"].lignes == ["C"]  # déduite des directions Cuire / Hôtel de Ville
     assert etats["Gare de Vaise"].lignes == ["?"]
+
+
+def test_inventaire_des_equipements_vus(releve):
+    h = Historique()
+    appliquer_releve(h, releve, heure("2026-11-28T18:17"))
+    connus = inventaire(h.indisponibilites)
+    assert connus[412].quai == "Charpennes"
+    assert connus[793].quai is None  # mezzanine -> rue
+    quais = quais_connus(connus)
+    assert quais[58] == {"cuire": {581}, "hotel de ville": {582}}
+    assert 2002 not in connus or 20 not in quais  # les escaliers ne comptent pas
+
+
+def test_deuxieme_ascenseur_connu_sur_le_quai(releve, referentiel):
+    # L'historique a déjà vu un n°585 sur le quai direction Cuire de Hénon.
+    h = Historique()
+    appliquer_releve(h, releve, heure("2026-11-28T18:17"))
+    quais = {58: {"cuire": {581, 585}, "hotel de ville": {582}}}
+    etats = {e.nom: e for e in etats_stations(h.en_cours, referentiel, quais)}
+    assert etats["Hénon"].niveau == DEMI_TOUR
+    assert any("585" in r for r in etats["Hénon"].raisons)
+
+
+def test_quai_unique_sans_demi_tour(releve, referentiel):
+    referentiel = dict(referentiel)
+    referentiel[47] = StationRef(47, "Debourg", ["B"], quai_unique=True)
+    etats = _etats(releve, referentiel)
+    assert etats["Debourg"].niveau == SANS_ACCES  # le 472 dessert le seul quai
+    referentiel[74] = StationRef(74, "Grange Blanche", ["D"], quai_unique=True)
+    etats = _etats(releve, referentiel)
+    assert etats["Grange Blanche"].niveau == GENE  # 743 : mezzanine -> tramway
