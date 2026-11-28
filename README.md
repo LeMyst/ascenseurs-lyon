@@ -77,6 +77,7 @@ L'option `--maintenant 2026-11-28T18:00` remplace l'heure actuelle (essais, ratt
 | `collectes.csv` | Une ligne par collecte : nombre d'ascenseurs et d'escaliers hors service, stations sans accès |
 | `dernier_releve.json` | Le dernier relevé brut (normalisé) ; l'historique git garde les précédents |
 | `stations.toml` | Référentiel des stations (à compléter, voir ci-dessous) |
+| `stations_auto.json` | Fichier généré : lignes des stations absentes de `stations.toml`, retrouvées par leur nom dans le jeu « Points d'arrêt » (Licence Ouverte). `stations.toml` reste prioritaire |
 
 ## Référentiel des stations
 
@@ -137,6 +138,7 @@ src/ascenseurs_lyon/
   source.py      lecture du flux (API Basic Auth, CSV, JSON)
   historique.py  épisodes, dates annoncées, reports, enregistrement
   stations.py    référentiel et détection des stations sans accès
+  arrets.py      lignes des stations inconnues, d'après le jeu des points d'arrêt
   stats.py       statistiques
   site.py        génération du site (Jinja2), graphique SVG
   gabarits/      pages HTML

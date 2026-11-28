@@ -10,6 +10,7 @@ from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescap
 from markupsafe import Markup, escape
 
 from . import FUSEAU, stats
+from .arrets import URL_FICHE_ARRETS, URL_LICENCE_OUVERTE
 from .historique import URL_FICHE_SOURCE, URL_LICENCE, Collecte, Historique, Indisponibilite
 from .stations import (
     DEMI_TOUR,
@@ -343,6 +344,8 @@ def environnement(contexte: Contexte | None = None) -> Environment:
         URL_TEMPS_REEL=URL_TEMPS_REEL,
         URL_LICENCE=URL_LICENCE,
         URL_SOURCE=URL_FICHE_SOURCE,
+        URL_SOURCE_ARRETS=URL_FICHE_ARRETS,
+        URL_LICENCE_OUVERTE=URL_LICENCE_OUVERTE,
         TELEPHONE_RESEAU=TELEPHONE_RESEAU,
         ligne=contexte.ligne,
         lignes_de=contexte.lignes_de,

@@ -6,7 +6,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from . import FUSEAU, historique, site, source
+from . import FUSEAU, arrets, historique, site, source
 from .stations import SANS_ACCES, charger_lignes, charger_referentiel, etats_stations
 
 VAR_IDENTIFIANT = "DATAGRANDLYON_IDENTIFIANT"
@@ -46,7 +46,10 @@ def collecter(args) -> int:
     except historique.ErreurHistorique as erreur:
         print(f"Relevé ignoré : {erreur}", file=sys.stderr)
         return 1
-    referentiel = charger_referentiel(Path(args.donnees) / "stations.toml")
+    chemin = Path(args.donnees) / "stations.toml"
+    manuel = charger_referentiel(chemin)
+    auto, messages = _lignes_automatiques(args, alertes, manuel, maintenant)
+    referentiel = arrets.completer_referentiel(manuel, auto)
     sans_acces = sum(
         1 for e in etats_stations(hist.en_cours, referentiel) if e.niveau == SANS_ACCES
     )
@@ -55,19 +58,61 @@ def collecter(args) -> int:
 
     print(f"Collecte du {maintenant:%d/%m/%Y %H:%M} : {len(alertes)} équipements hors service.")
     print(bilan.resume())
-    inconnues = sorted({a.code_station for a in alertes} - set(referentiel))
+    inconnues = sorted({a.code_station for a in alertes} - set(manuel))
     if inconnues:
         print(f"Stations absentes du référentiel : {', '.join(map(str, inconnues))}")
+    for message in messages:
+        print(message)
     return 0
+
+
+def _lignes_automatiques(args, alertes, manuel, maintenant):
+    """Complète ``stations_auto.json`` pour les stations sans lignes dans ``stations.toml``.
+
+    Renvoie les stations automatiques et les messages à afficher. Un échec du téléchargement
+    des points d'arrêt n'empêche pas la collecte.
+    """
+    auto = arrets.charger(args.donnees)
+    # Une station décrite depuis dans stations.toml n'a plus besoin du résultat automatique.
+    gardees = {c: s for c, s in auto.items() if not (c in manuel and manuel[c].lignes)}
+    a_chercher = {
+        a.code_station: a.nom_station
+        for a in alertes
+        if not (a.code_station in manuel and manuel[a.code_station].lignes)
+        and not (a.code_station in gardees and gardees[a.code_station].lignes)
+    }
+    messages = []
+    nouvelles = {}
+    if a_chercher and not args.sans_arrets:
+        try:
+            points = arrets.telecharger(args.url_arrets)
+        except source.ErreurSource as erreur:
+            messages.append(f"Points d'arrêt indisponibles, lignes non complétées : {erreur}")
+        else:
+            lignes = set(charger_lignes(Path(args.donnees) / "stations.toml"))
+            nouvelles = arrets.completer(
+                a_chercher, arrets.index_lignes(points, lignes), maintenant
+            )
+            for code, nom in sorted(a_chercher.items()):
+                if code in nouvelles:
+                    trouvees = ", ".join(nouvelles[code].lignes)
+                    messages.append(f"Lignes trouvées pour la station {code} ({nom}) : {trouvees}")
+                else:
+                    messages.append(f"Aucun point d'arrêt trouvé pour la station {code} ({nom})")
+    gardees.update(nouvelles)
+    if gardees != auto:
+        arrets.enregistrer(gardees, args.donnees)
+    return gardees, messages
 
 
 def generer(args) -> int:
     hist = historique.charger(args.donnees)
     chemin = Path(args.donnees) / "stations.toml"
-    maintenant = _maintenant(args.maintenant)
-    fichiers = site.generer(
-        hist, charger_referentiel(chemin), args.sortie, maintenant, charger_lignes(chemin)
+    referentiel = arrets.completer_referentiel(
+        charger_referentiel(chemin), arrets.charger(args.donnees)
     )
+    maintenant = _maintenant(args.maintenant)
+    fichiers = site.generer(hist, referentiel, args.sortie, maintenant, charger_lignes(chemin))
     print(f"{len(fichiers)} fichiers générés dans {args.sortie}/")
     return 0
 
@@ -87,6 +132,14 @@ def main(argv: list[str] | None = None) -> int:
     c = commandes.add_parser("collecter", help="relever le flux et mettre à jour l'historique")
     c.add_argument("--fichier", type=Path, help="lire un export CSV/JSON au lieu de l'API")
     c.add_argument("--url", default=source.URL_FLUX, help="adresse du flux JSON")
+    c.add_argument(
+        "--url-arrets", default=arrets.URL_ARRETS, help="adresse du jeu des points d'arrêt"
+    )
+    c.add_argument(
+        "--sans-arrets",
+        action="store_true",
+        help="ne pas chercher les lignes des stations absentes du référentiel",
+    )
     c.set_defaults(fonction=collecter)
 
     g = commandes.add_parser("generer", help="générer le site statique")

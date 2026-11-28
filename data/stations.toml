@@ -84,6 +84,10 @@ lignes = ["A"]
 nom = "Gratte-Ciel"
 lignes = ["A"]
 
+[stations.20]
+nom = "République Villeurbanne"
+lignes = ["A"]
+
 [stations.26]
 nom = "Bellecour"
 lignes = ["A", "D"]
@@ -157,6 +161,10 @@ lignes = ["D", "F1", "F2"]
 
 [stations.82]
 nom = "Gorge de Loup"
+lignes = ["D"]
+
+[stations.83]
+nom = "Valmy"
 lignes = ["D"]
 
 [stations.84]

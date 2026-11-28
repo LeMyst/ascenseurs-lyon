@@ -32,9 +32,14 @@ La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PAS
   (`debuts`), garde-fous, lecture et écriture de `data/`.
 - `stations.py` : référentiel, lignes par équipement, couleurs (contraste calculé),
   détection des stations sans accès.
+- `arrets.py` : à la collecte, lignes des stations sans lignes dans `stations.toml`, retrouvées
+  par le nom dans le jeu « Points d'arrêt » (`tcl_sytral.tclarret`, ouvert, Licence Ouverte).
+  Résultat dans `data/stations_auto.json` (généré). `stations.toml` reste prioritaire, et les
+  noms affichés n'en viennent jamais (le jeu contient des noms commerciaux). Un échec du
+  téléchargement n'arrête pas la collecte ; `--sans-arrets` le désactive.
 - `stats.py` : statistiques. `site.py` : génération Jinja2 (`gabarits/`, `statique/`),
   chronologie des annonces, graphique SVG.
-- `data/` : `indisponibilites.json` (source de vérité de l'historique), `collectes.csv`,
+- `data/` : `indisponibilites.json` (source de vérité de l'historique), `stations_auto.json`, `collectes.csv`,
   `dernier_releve.json`, `stations.toml` (lignes, couleurs, stations, inventaires facultatifs).
 - `.github/workflows/collecte.yml` : collecte 4 fois par jour, commit de `data/`, publication.
 
