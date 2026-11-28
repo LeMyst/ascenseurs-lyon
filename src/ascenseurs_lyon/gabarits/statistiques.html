@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% from "macros.html" import pastilles %}
+{% block titre %}Statistiques{% endblock %}
+{% block contenu %}
+<h1>Statistiques</h1>
+<p class="chapo">
+  {% if stats.debut_collecte %}Calculées sur {{ pluriel(stats.nb_collectes, "collecte") }}, depuis le {{ stats.debut_collecte|date_longue }}.{% endif %}
+  Les chiffres s'enrichissent à chaque collecte : les premières semaines, ils portent surtout sur des pannes déjà en cours au démarrage du suivi.
+</p>
+
+<section class="bloc" aria-labelledby="titre-ensemble">
+  <h2 id="titre-ensemble">Vue d'ensemble</h2>
+  <ul class="chiffres">
+    <li><span class="chiffre">{{ stats.total }}</span> indisponibilités relevées</li>
+    <li><span class="chiffre">{{ stats.en_cours }}</span> en cours</li>
+    <li><span class="chiffre">{{ stats.terminees }}</span> terminées</li>
+  </ul>
+</section>
+
+<section class="bloc" aria-labelledby="titre-durees">
+  <h2 id="titre-durees">Combien de temps dure une panne ?</h2>
+  <table>
+    <caption>Durée des indisponibilités terminées, par type d'équipement</caption>
+    <thead>
+      <tr><th scope="col">Type</th><th scope="col">Relevées</th><th scope="col">Terminées</th><th scope="col">Durée médiane</th><th scope="col">Durée moyenne</th><th scope="col">La plus longue</th></tr>
+    </thead>
+    <tbody>
+      {% for t in stats.par_type %}
+      <tr><th scope="row">{{ t.libelle }}</th><td>{{ t.total }}</td><td>{{ t.terminees }}</td><td>{{ t.duree_mediane|duree }}</td><td>{{ t.duree_moyenne|duree }}</td><td>{{ t.duree_max|duree }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="note">La médiane est la durée qui sépare les pannes en deux moitiés : la moitié a duré moins, l'autre plus. Le début est donné par l'exploitant au jour près.</p>
+
+  <h3>Les plus longues indisponibilités</h3>
+  <table>
+    <caption>Les {{ stats.plus_longues|length }} indisponibilités les plus longues (en cours comprises)</caption>
+    <thead><tr><th scope="col">Équipement</th><th scope="col">Ligne</th><th scope="col">Station</th><th scope="col">Depuis le</th><th scope="col">Durée</th><th scope="col">Statut</th></tr></thead>
+    <tbody>
+      {% for i in stats.plus_longues %}
+      <tr>
+        <th scope="row"><a href="equipements/{{ i.code_equipement }}.html">{{ i|type_libelle }} n°{{ i.code_equipement }}</a></th>
+        <td>{{ pastilles(lignes_de(i)) }}</td><td>{{ nom_station(i) }}</td><td>{{ i.debut|date_courte }}</td><td>{{ i.duree(maintenant)|duree }}</td>
+        <td>{{ "en cours" if i.en_cours else "terminée" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="bloc" aria-labelledby="titre-reports">
+  <h2 id="titre-reports">Combien de fois la remise en service est-elle repoussée ?</h2>
+  <ul class="chiffres">
+    <li><span class="chiffre">{{ stats.avec_report }}</span> {{ "indisponibilité" if stats.avec_report < 2 else "indisponibilités" }} avec au moins un report{% if stats.pct_avec_report is not none %} ({{ stats.pct_avec_report|pourcentage }}){% endif %}</li>
+    <li><span class="chiffre">{{ stats.reports_total }}</span> reports au total</li>
+    <li><span class="chiffre">{{ stats.reports_max }}</span> reports au maximum pour une même panne</li>
+    <li><span class="chiffre">{{ stats.debuts_modifies_total }}</span> {{ "date de début modifiée" if stats.debuts_modifies_total < 2 else "dates de début modifiées" }} sans remise en service ({{ pluriel(stats.avec_debut_modifie, "panne", "pannes") }})</li>
+  </ul>
+  {% if stats.plus_reportees %}
+  <table>
+    <caption>Les dates de remise en service les plus souvent repoussées</caption>
+    <thead><tr><th scope="col">Équipement</th><th scope="col">Ligne</th><th scope="col">Station</th><th scope="col">Reports</th><th scope="col">Première date annoncée</th><th scope="col">Dernière date annoncée</th><th scope="col">Décalage</th><th scope="col">Début modifié</th></tr></thead>
+    <tbody>
+      {% for i in stats.plus_reportees %}
+      <tr>
+        <th scope="row"><a href="equipements/{{ i.code_equipement }}.html">{{ i|type_libelle }} n°{{ i.code_equipement }}</a></th>
+        <td>{{ pastilles(lignes_de(i)) }}</td><td>{{ nom_station(i) }}</td><td>{{ i.nb_reports }}</td>
+        <td>{{ i.fin_prevue_initiale|date_courte }}</td><td>{{ i.fin_prevue|date_courte }}</td><td>{{ i.decalage_total|ecart }}</td><td>{{ pluriel(i.nb_debuts_modifies, "fois", "fois") if i.nb_debuts_modifies else "—" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="rien">Aucun report constaté pour l'instant : il faut au moins deux collectes pour en voir un.</p>
+  {% endif %}
+
+  <h3>Les dates annoncées sont-elles tenues ?</h3>
+  {% if stats.fiabilite_base %}
+  <p>Sur {{ pluriel(stats.fiabilite_base, "panne terminée", "pannes terminées") }} suivies depuis leur début, {{ stats.fiabilite_dans_les_temps }} ({{ stats.pct_dans_les_temps|pourcentage }}) se sont terminées avant ou à la première date annoncée. Écart médian avec cette première date : {{ stats.retard_median|ecart }}.</p>
+  {% else %}
+  <p class="rien">Pas encore de panne terminée suivie depuis son début : ce calcul apparaîtra au fil des collectes.</p>
+  {% endif %}
+</section>
+
+<section class="bloc" aria-labelledby="titre-stations">
+  <h2 id="titre-stations">Les stations les plus touchées par les pannes d'ascenseur</h2>
+  <table>
+    <caption>Durée cumulée des indisponibilités d'ascenseurs, par station</caption>
+    <thead><tr><th scope="col">Station</th><th scope="col">Indisponibilités</th><th scope="col">Durée cumulée</th></tr></thead>
+    <tbody>
+      {% for s in stats.stations_ascenseurs %}
+      <tr><th scope="row">{{ s.nom }}</th><td>{{ s.episodes }}</td><td>{{ s.duree_cumulee|duree }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="note">La durée cumulée additionne les pannes de tous les ascenseurs de la station : deux ascenseurs arrêtés dix jours font vingt jours.</p>
+</section>
+
+<section class="bloc" aria-labelledby="titre-causes">
+  <h2 id="titre-causes">Causes indiquées</h2>
+  <table>
+    <caption>Nombre d'indisponibilités par cause (dernière cause indiquée)</caption>
+    <thead><tr><th scope="col">Cause</th><th scope="col">Indisponibilités</th></tr></thead>
+    <tbody>
+      {% for cause, nombre in stats.causes %}
+      <tr><th scope="row">{{ cause }}</th><td>{{ nombre }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="bloc" aria-labelledby="titre-evolution">
+  <h2 id="titre-evolution">Évolution du nombre d'équipements hors service</h2>
+  {% if graphique %}
+  <figure class="figure-graphique">
+    <ul class="legende" aria-hidden="true">
+      <li><span class="pastille serie-ascenseurs"></span> Ascenseurs</li>
+      <li><span class="pastille serie-escaliers"></span> Escaliers mécaniques</li>
+    </ul>
+    <div class="cadre-graphique">
+      {{ graphique }}
+      <div class="infobulle" hidden></div>
+    </div>
+  </figure>
+  {% else %}
+  <p class="rien">Le graphique apparaîtra à partir de la deuxième collecte.</p>
+  {% endif %}
+  <details{% if not graphique %} open{% endif %}>
+    <summary>Voir les données de chaque collecte</summary>
+    <div class="tableau-defilant" role="region" aria-labelledby="titre-collectes" tabindex="0">
+    <table>
+      <caption id="titre-collectes">Équipements hors service à chaque collecte</caption>
+      <thead><tr><th scope="col">Collecte</th><th scope="col">Ascenseurs</th><th scope="col">Escaliers mécaniques</th><th scope="col">Stations sans accès en ascenseur</th></tr></thead>
+      <tbody>
+        {% for c in collectes|reverse %}
+        <tr><th scope="row"><time datetime="{{ c.horodatage|iso }}">{{ c.horodatage|date_courte }}</time></th><td>{{ c.ascenseurs }}</td><td>{{ c.escaliers }}</td><td>{{ c.stations_sans_acces }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+{% endblock %}
+{% block scripts %}{% if graphique %}<script src="graphique.js" defer></script>{% endif %}{% endblock %}

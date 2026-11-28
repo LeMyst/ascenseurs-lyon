@@ -1,0 +1,220 @@
+/* Ascenseurs en panne à Lyon. Feuille de style unique, sans dépendance. */
+
+:root {
+  color-scheme: light dark;
+  --fond: #ffffff;
+  --fond-2: #f4f5f7;
+  --texte: #191919;
+  --texte-2: #575757;
+  --bordure: #cfd3d9;
+  --lien: #1757ac;
+  --focus: #1757ac;
+  --critique-texte: #9b1c1c;
+  --critique-fond: #fdecec;
+  --critique-bord: #dc3c3d;
+  --attention-texte: #6e4500;
+  --attention-fond: #fff4d6;
+  --attention-bord: #f2a600;
+  --gene-texte: #34404f;
+  --gene-fond: #eef1f5;
+  --gene-bord: #8b97a6;
+  --serie-ascenseurs: #257de0;
+  --serie-escaliers: #f47230;
+  --grille: #e3e3e3;
+  --largeur: 62rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #191919;
+    --fond-2: #242424;
+    --texte: #efefef;
+    --texte-2: #b3b3b3;
+    --bordure: #3d3d3d;
+    --lien: #84b9f3;
+    --focus: #84b9f3;
+    --critique-texte: #ffc2c2;
+    --critique-fond: #3a1717;
+    --critique-bord: #eb6263;
+    --attention-texte: #ffd98f;
+    --attention-fond: #33280f;
+    --attention-bord: #d28e05;
+    --gene-texte: #cfd8e3;
+    --gene-fond: #252b33;
+    --gene-bord: #6f7b8a;
+    --serie-ascenseurs: #338ced;
+    --serie-escaliers: #e76624;
+    --grille: #333333;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 106.25%; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.55;
+}
+
+a { color: var(--lien); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+main:focus { outline: none; }
+
+h1, h2, h3, h4 { line-height: 1.25; margin: 1.6em 0 0.5em; }
+h1 { font-size: 1.9rem; margin-top: 1.2em; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.2rem; }
+h4 { font-size: 1.05rem; }
+
+.conteneur { max-width: var(--largeur); margin: 0 auto; padding: 0 1.25rem; }
+
+/* Lien d'évitement */
+.evitement {
+  position: absolute; left: 0.5rem; top: -4rem; z-index: 10;
+  background: var(--fond); color: var(--lien); padding: 0.6rem 1rem;
+  border: 2px solid var(--focus); border-radius: 4px;
+}
+.evitement:focus { top: 0.5rem; }
+
+/* En-tête et navigation */
+.entete { border-bottom: 1px solid var(--bordure); background: var(--fond-2); }
+.entete-interieur { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; padding-block: 0.75rem; }
+.site-titre { margin: 0; font-weight: 700; font-size: 1.1rem; }
+.site-titre a { color: var(--texte); text-decoration: none; }
+.navigation { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
+.navigation a { display: inline-block; padding: 0.35rem 0; text-decoration: none; }
+.navigation a:hover { text-decoration: underline; }
+.navigation a[aria-current="page"] { color: var(--texte); font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; }
+
+/* Textes d'introduction */
+.chapo { font-size: 1.15rem; max-width: 46rem; }
+.maj, .note, .fil { color: var(--texte-2); font-size: 0.95rem; }
+.rien { color: var(--texte-2); font-style: italic; }
+.texte { max-width: 46rem; }
+
+/* Chiffres clés */
+.chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.75rem; list-style: none; padding: 0; margin: 1.25rem 0; }
+.chiffres li { background: var(--fond-2); border: 1px solid var(--bordure); border-radius: 6px; padding: 0.75rem 1rem; }
+.chiffre { display: block; font-size: 2rem; font-weight: 700; line-height: 1.1; }
+.chiffre-alerte { border-left: 6px solid var(--critique-bord) !important; }
+
+/* Blocs */
+.bloc { margin: 2.5rem 0; }
+.bloc-alerte { border-left: 6px solid var(--critique-bord); padding-left: 1rem; }
+.bloc-alerte > h2 { margin-top: 0.2em; }
+
+/* Cartes des stations sans accès */
+.cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; list-style: none; padding: 0; }
+.carte { border: 1px solid var(--bordure); border-radius: 6px; padding: 0.9rem 1rem; background: var(--fond); }
+.carte h3 { margin: 0 0 0.4rem; }
+.carte-sans-acces { border-top: 4px solid var(--critique-bord); }
+.raisons, .compact { margin: 0.5rem 0; padding-left: 1.2rem; }
+.compact { font-size: 0.95rem; }
+.lignes { font-weight: 400; color: var(--texte-2); font-size: 0.95em; }
+.certitude { font-size: 0.85rem; color: var(--texte-2); }
+
+/* Niveaux : toujours texte + symbole, jamais la couleur seule */
+.niveau { display: inline-block; font-weight: 700; font-size: 0.9rem; padding: 0.15rem 0.55rem; border-radius: 4px; border: 1px solid; }
+.niveau-sans-acces { color: var(--critique-texte); background: var(--critique-fond); border-color: var(--critique-bord); }
+.niveau-demi-tour { color: var(--attention-texte); background: var(--attention-fond); border-color: var(--attention-bord); }
+.niveau-gene { color: var(--gene-texte); background: var(--gene-fond); border-color: var(--gene-bord); }
+
+/* Pastilles de lignes : simple repère coloré (rectangle arrondi), texte noir ou blanc
+   choisi pour le contraste. Le nom de la ligne est toujours lisible en texte. */
+.pastilles { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; vertical-align: middle; }
+.pastille-ligne {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 1.9em; height: 1.55em; padding: 0 0.35em; border-radius: 4px;
+  background: var(--fond-ligne, #575757); color: var(--texte-ligne, #ffffff);
+  border: 1px solid rgb(0 0 0 / 0.18);
+  font-size: 0.85rem; font-weight: 700; line-height: 1; white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) { .pastille-ligne { border-color: rgb(255 255 255 / 0.3); } }
+h3 .pastille-ligne { font-size: 1rem; }
+.lignes-touchees { margin: 0.25rem 0 0.5rem; }
+.vh {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+.liste-stations li { margin: 0.35rem 0; }
+.sauts { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; }
+.sauts a { display: inline-block; padding: 0.3rem 0.7rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; }
+.sauts a:hover { text-decoration: underline; }
+
+/* Stations et équipements */
+.ligne > h3 { border-bottom: 2px solid var(--texte); padding-bottom: 0.2rem; }
+.station { border-top: 1px solid var(--bordure); padding-top: 0.25rem; margin-top: 1rem; }
+.station h4 { margin: 0.75rem 0 0.35rem; }
+.equipements { list-style: none; padding: 0; margin: 0.5rem 0 1rem; }
+.equipement { border: 1px solid var(--bordure); border-radius: 6px; padding: 0.75rem 1rem; margin: 0.6rem 0; }
+.equipement-titre { margin: 0 0 0.4rem; }
+.equipement-titre a { font-weight: 700; }
+.localisation { display: block; color: var(--texte-2); }
+
+.faits { display: grid; gap: 0.25rem; margin: 0.5rem 0; }
+.faits > div { display: grid; grid-template-columns: minmax(10rem, 14rem) 1fr; gap: 0.75rem; }
+.faits dt { font-weight: 600; color: var(--texte-2); }
+.faits dd { margin: 0; }
+@media (max-width: 36rem) { .faits > div { grid-template-columns: 1fr; gap: 0; } }
+
+.marque { display: inline-block; font-size: 0.85rem; padding: 0.05rem 0.45rem; border-radius: 4px; margin-left: 0.25rem; }
+.marque-report { color: var(--attention-texte); background: var(--attention-fond); border: 1px solid var(--attention-bord); }
+.marque-depassee { color: var(--critique-texte); background: var(--critique-fond); border: 1px solid var(--critique-bord); }
+
+.alternative { background: var(--fond-2); border-left: 3px solid var(--gene-bord); padding: 0.5rem 0.75rem; margin: 0.5rem 0 0; font-size: 0.95rem; }
+.etiquette { font-weight: 700; }
+
+/* Encart des décalages et chronologie */
+.encart { border: 1px solid var(--attention-bord); border-left-width: 6px; background: var(--attention-fond); color: var(--texte); border-radius: 6px; padding: 0.6rem 1rem; margin: 0.75rem 0 1rem; }
+.encart p { margin: 0.35rem 0; }
+.chronologie td.modifie { font-weight: 700; }
+.chronologie .changement { display: block; }
+.chronologie .barre-decalage { display: block; height: 0.4rem; margin-top: 0.25rem; max-width: 12rem; border-radius: 2px; background: var(--attention-bord); }
+.chronologie tr.ligne-report th { border-left: 4px solid var(--attention-bord); }
+
+/* Tableaux */
+.tableau-defilant { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: 0.75rem 0 1.25rem; font-size: 0.95rem; }
+caption { text-align: left; font-weight: 700; padding-bottom: 0.4rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--bordure); }
+thead th { border-bottom: 2px solid var(--texte); }
+tbody th { font-weight: 600; }
+tbody tr:nth-child(even) { background: var(--fond-2); }
+
+details summary { cursor: pointer; color: var(--lien); margin: 0.5rem 0; }
+
+/* Graphique */
+.figure-graphique { margin: 1rem 0; }
+.cadre-graphique { position: relative; }
+.graphique { width: 100%; height: auto; display: block; }
+.graphique .grille { stroke: var(--grille); stroke-width: 1; }
+.graphique .axe { fill: var(--texte-2); font-size: 12px; }
+.graphique .serie { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.graphique .serie.serie-ascenseurs { stroke: var(--serie-ascenseurs); }
+.graphique .serie.serie-escaliers { stroke: var(--serie-escaliers); }
+.graphique .point { stroke: var(--fond); stroke-width: 2; }
+.graphique .point.serie-ascenseurs { fill: var(--serie-ascenseurs); }
+.graphique .point.serie-escaliers { fill: var(--serie-escaliers); }
+.graphique .etiquette-serie { fill: var(--texte); font-size: 12px; }
+.graphique .zone { fill: transparent; }
+.graphique .reticule { stroke: var(--texte-2); stroke-width: 1; stroke-dasharray: 3 3; pointer-events: none; }
+.legende { display: flex; gap: 1.25rem; list-style: none; padding: 0; margin: 0 0 0.5rem; font-size: 0.95rem; }
+.pastille { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; vertical-align: -0.05rem; }
+.pastille.serie-ascenseurs { background: var(--serie-ascenseurs); }
+.pastille.serie-escaliers { background: var(--serie-escaliers); }
+.infobulle { position: absolute; top: 0.5rem; display: grid; gap: 0.1rem; background: var(--fond); color: var(--texte); border: 1px solid var(--bordure); border-radius: 6px; padding: 0.5rem 0.7rem; font-size: 0.9rem; box-shadow: 0 2px 8px rgb(0 0 0 / 0.15); pointer-events: none; white-space: nowrap; }
+.infobulle[hidden] { display: none; }
+
+/* Pied de page */
+.pied { margin-top: 4rem; border-top: 1px solid var(--bordure); background: var(--fond-2); font-size: 0.92rem; color: var(--texte-2); padding: 1rem 0 2rem; }
+
+@media print {
+  .entete nav, .evitement, .sauts, details summary { display: none; }
+  .equipement, .carte { break-inside: avoid; }
+}

@@ -1,0 +1,55 @@
+{#- Pastilles de couleur des lignes. Avec avec_noms, les noms suivent en texte et les
+    pastilles sont décoratives ; sinon chaque pastille porte un nom lisible par les
+    lecteurs d'écran. -#}
+{% macro pastilles(codes, avec_noms=False) %}
+<span class="pastilles">
+  {%- for code in codes %}{% set l = ligne(code) %}<span class="pastille-ligne" style="--fond-ligne: {{ l.couleur }}; --texte-ligne: {{ l.couleur_texte }}"{% if avec_noms %} aria-hidden="true">{{ code }}{% else %} title="{{ l.nom }}"><span aria-hidden="true">{{ code }}</span><span class="vh">{{ l.nom }}</span>{% endif %}</span>{% endfor -%}
+</span>
+{%- if avec_noms %} {{ codes|lignes_texte }}{% endif %}
+{%- endmacro %}
+
+{% macro reports(i) %}{% if i.nb_reports %}{{ pluriel(i.nb_reports, "fois", "fois") }} ({{ i.decalage_total|ecart }}){% else %}—{% endif %}{% endmacro %}
+
+{% macro niveau_station(etat) %}
+{% if etat.niveau == "sans_acces" %}
+<span class="niveau niveau-sans-acces"><span aria-hidden="true">⛔</span> Sans accès en ascenseur</span>
+{% elif etat.niveau == "demi_tour" %}
+<span class="niveau niveau-demi-tour"><span aria-hidden="true">↩</span> Demi-tour nécessaire</span>
+{% else %}
+<span class="niveau niveau-gene"><span aria-hidden="true">⚠</span> Gêne</span>
+{% endif %}
+{% endmacro %}
+
+{% macro equipement(i, maintenant, racine="") %}
+<li class="equipement">
+  <p class="equipement-titre">
+    <a href="{{ racine }}equipements/{{ i.code_equipement }}.html">{{ i|type_libelle }} n°{{ i.code_equipement }}</a>
+    <span class="localisation">{{ i.equipement }}</span>
+  </p>
+  <dl class="faits">
+    <div><dt>{{ "Ligne concernée" if lignes_de(i)|length == 1 else "Lignes concernées" }}</dt><dd>{{ pastilles(lignes_de(i), avec_noms=True) }}</dd></div>
+    <div><dt>Cause</dt><dd>{{ i.cause or "non précisée" }}</dd></div>
+    <div>
+      <dt>Hors service depuis</dt>
+      <dd><time datetime="{{ i.debut|iso }}">{{ i.debut|date_longue }}</time> ({{ i.duree(maintenant)|duree }})</dd>
+    </div>
+    <div>
+      <dt>Remise en service annoncée</dt>
+      <dd>
+        {% if i.fin_prevue %}<time datetime="{{ i.fin_prevue|iso }}">{{ i.fin_prevue|date_longue }}</time>{% else %}non communiquée{% endif %}
+        {% if i.fin_prevue and i.fin_prevue < maintenant %} <strong class="marque marque-depassee">date dépassée</strong>{% endif %}
+        {% if i.nb_reports %} <strong class="marque marque-report">reportée {{ pluriel(i.nb_reports, "fois", "fois") }} ({{ i.decalage_total|ecart }})</strong>{% endif %}
+      </dd>
+    </div>
+    {% if i.nb_debuts_modifies %}
+    <div>
+      <dt>Date de début</dt>
+      <dd><strong class="marque marque-report">modifiée {{ pluriel(i.nb_debuts_modifies, "fois", "fois") }}</strong> sans remise en service : l'exploitant affiche désormais le {{ i.debut_annonce|date_longue }}.</dd>
+    </div>
+    {% endif %}
+  </dl>
+  {% if i.consequence %}
+  <p class="alternative"><span class="etiquette">Alternative indiquée par l'exploitant :</span> {{ i.consequence }}</p>
+  {% endif %}
+</li>
+{% endmacro %}

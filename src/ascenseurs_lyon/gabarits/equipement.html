@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% from "macros.html" import pastilles %}
+{% block titre %}{{ recent|type_libelle }} n°{{ recent.code_equipement }}, {{ nom_station(recent) }}{% endblock %}
+{% block contenu %}
+<p class="fil"><a href="../index.html">En ce moment</a> › <a href="../historique.html">Historique</a></p>
+<h1>{{ recent|type_libelle }} n°{{ recent.code_equipement }}, {{ nom_station(recent) }}</h1>
+<p class="chapo">{{ recent.equipement }}</p>
+<p class="lignes-touchees"><span class="etiquette">{{ "Ligne concernée :" if lignes_de(recent)|length == 1 else "Lignes concernées :" }}</span> {{ pastilles(lignes_de(recent), avec_noms=True) }}{% if lignes_station|length > 1 %} <span class="lignes">(station desservie par {{ lignes_station|lignes_texte }})</span>{% endif %}</p>
+<p>{{ pluriel(episodes|length, "indisponibilité relevée", "indisponibilités relevées") }}, pour une durée cumulée de {{ duree_cumulee|duree }}.</p>
+
+{% for i, etapes, precedent in episodes %}
+<section class="bloc episode" aria-labelledby="episode-{{ loop.index }}">
+  <h2 id="episode-{{ loop.index }}">
+    {% if i.en_cours %}Hors service depuis le {{ i.debut|date_longue }}
+    {% else %}Hors service du {{ i.debut|date_courte }} au {{ i.fin_estimee|date_courte }}{% endif %}
+  </h2>
+
+  {% if i.nb_reports or i.nb_debuts_modifies %}
+  <div class="encart">
+    {% if i.nb_reports %}
+    <p><strong>Remise en service repoussée {{ pluriel(i.nb_reports, "fois", "fois") }}</strong> : annoncée d'abord pour le {{ i.fin_prevue_initiale|date_longue }}, {% if i.en_cours %}elle est désormais prévue le{% else %}dernière date annoncée :{% endif %} {{ i.fin_prevue|date_longue }}, soit {{ i.decalage_total|ecart }} au total.</p>
+    {% endif %}
+    {% if i.nb_debuts_modifies %}
+    <p><strong>Date de début modifiée {{ pluriel(i.nb_debuts_modifies, "fois", "fois") }}</strong> alors que l'équipement n'avait pas été remis en service : l'exploitant affiche désormais le {{ i.debut_annonce|date_longue }}, mais l'équipement est hors service depuis le {{ i.debut|date_longue }}.</p>
+    {% endif %}
+    {% if not i.suivi_complet %}
+    <p class="note">Suivi commencé le {{ i.premiere_observation|date_courte }} : les changements antérieurs ne sont pas connus.</p>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <dl class="faits">
+    <div><dt>Statut</dt><dd>{% if i.en_cours %}<strong>en cours</strong>{% else %}terminée{% endif %}</dd></div>
+    <div><dt>{{ "Causes successives" if i.causes|length > 1 else "Cause" }}</dt><dd>{{ i.causes|join(", puis ") if i.causes else "non précisée" }}</dd></div>
+    <div><dt>Début</dt><dd><time datetime="{{ i.debut|iso }}">{{ i.debut|date_longue }}</time>{% if not i.suivi_complet %} (date indiquée par l'exploitant ; la collecte a commencé le {{ i.premiere_observation|date_courte }}){% endif %}</dd></div>
+    {% if not i.en_cours %}
+    <div><dt>Fin</dt><dd>entre le {{ i.derniere_observation|date_longue }} et le {{ i.fin_constatee|date_longue }} (deux collectes successives)</dd></div>
+    {% endif %}
+    <div><dt>Durée</dt><dd>{{ i.duree(maintenant)|duree }}{% if i.en_cours %} à ce jour{% endif %}</dd></div>
+    {% if precedent %}
+    <div><dt>Panne précédente</dt><dd>vu en service le {{ precedent.fin_constatee|date_longue }}, après {{ precedent.duree(maintenant)|duree }} d'arrêt ; de nouveau relevé hors service le {{ i.premiere_observation|date_longue }}</dd></div>
+    {% endif %}
+  </dl>
+  {% if i.consequence %}
+  <p class="alternative"><span class="etiquette">Alternative indiquée par l'exploitant :</span> {{ i.consequence }}</p>
+  {% endif %}
+
+  <h3>Chronologie des annonces</h3>
+  <div class="tableau-defilant" role="region" aria-labelledby="chrono-{{ loop.index }}" tabindex="0">
+  <table class="chronologie">
+    <caption id="chrono-{{ loop.index }}">Dates annoncées pour l'{{ i|type_libelle|lower }} n°{{ i.code_equipement }} pendant la panne relevée à partir du {{ i.premiere_observation|date_courte }}, à chaque changement</caption>
+    <thead>
+      <tr><th scope="col">Relevée le</th><th scope="col">Début annoncé</th><th scope="col">Remise en service annoncée</th><th scope="col">Ce qui a changé</th></tr>
+    </thead>
+    <tbody>
+      {% for e in etapes %}
+      <tr{% if e.fin_modifiee and e.changement_fin and e.changement_fin.total_seconds() > 0 %} class="ligne-report"{% endif %}>
+        <th scope="row"><time datetime="{{ e.observee_le|iso }}">{{ e.observee_le|date_courte }}</time></th>
+        <td{% if e.debut_modifie %} class="modifie"{% endif %}>{{ e.debut|date_courte }}</td>
+        <td{% if e.fin_modifiee %} class="modifie"{% endif %}>{{ e.fin|date_longue }}</td>
+        <td>
+          {% if e.premiere %}première annonce relevée{% endif %}
+          {% if e.fin_modifiee %}
+            {% if e.changement_fin is none %}date de remise en service modifiée
+            {% elif e.changement_fin.total_seconds() > 0 %}<span class="changement">remise en service <strong>repoussée de {{ e.changement_fin|duree }}</strong></span><span class="barre-decalage" style="width: {{ e.largeur }}%" aria-hidden="true"></span>
+            {% else %}<span class="changement">remise en service avancée de {{ e.changement_fin|duree }}</span>{% endif %}
+          {% endif %}
+          {% if e.debut_modifie %}<span class="changement">date de début modifiée (était le {{ e.ancien_debut|date_courte }})</span>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

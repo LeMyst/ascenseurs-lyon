@@ -1,0 +1,98 @@
+# Ascenseurs en panne à Lyon
+
+Site statique (GitHub Pages) qui garde l'historique des pannes d'ascenseurs et d'escaliers
+mécaniques du métro, des funiculaires et du tramway lyonnais. Objectif : un **historique** et des
+**statistiques**, pas du temps réel. Le site met en avant :
+
+- les **décalages successifs** : reports de la date de remise en service, dates de début
+  modifiées sans réparation ;
+- les **stations sans accès en ascenseur** (impossible de sortir, même en faisant demi-tour) ;
+- les **lignes concernées** par chaque équipement (pastille de couleur et nom).
+
+Langue du projet : français (textes du site, code, commentaires, messages de commit).
+
+## Commandes
+
+```bash
+uv sync                                   # environnement (Python 3.15)
+uv run pytest                             # tests
+uv run ruff check src tests && uv run ruff format src tests
+uv run python -m ascenseurs_lyon collecter --fichier tests/fixtures/releve_2026-11-28.csv
+uv run python -m ascenseurs_lyon generer  # site dans _site/
+```
+
+`--maintenant 2026-11-28T18:00` (option globale, avant la sous-commande) remplace l'heure actuelle.
+La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PASSE`.
+
+## Architecture
+
+- `src/ascenseurs_lyon/source.py` : lecture du flux (API Basic Auth, CSV, JSON). Dates en
+  `Europe/Paris`. Un « . » dans `consequence` signifie « pas d'alternative ».
+- `historique.py` : épisodes d'indisponibilité, dates annoncées (`previsions`), dates de début
+  (`debuts`), garde-fous, lecture et écriture de `data/`.
+- `stations.py` : référentiel, lignes par équipement, couleurs (contraste calculé),
+  détection des stations sans accès.
+- `stats.py` : statistiques. `site.py` : génération Jinja2 (`gabarits/`, `statique/`),
+  chronologie des annonces, graphique SVG.
+- `data/` : `indisponibilites.json` (source de vérité de l'historique), `collectes.csv`,
+  `dernier_releve.json`, `stations.toml` (lignes, couleurs, stations, inventaires facultatifs).
+- `.github/workflows/collecte.yml` : collecte 4 fois par jour, commit de `data/`, publication.
+
+## Règles métier (ne pas casser sans en discuter)
+
+- Source : base « Alerte accessibilité » de SYTRAL Mobilités sur data.grandlyon.com. Elle ne
+  liste que les équipements **actuellement** indisponibles ; l'historique vient de la
+  comparaison des relevés.
+- **Un épisode = la période où l'équipement figure dans la base sans interruption.**
+- **Report** = la date de remise en service annoncée (`fin_indispo`) est repoussée pendant un
+  même épisode. Une date avancée est comptée à part (`nb_avancees`).
+- **Date de début modifiée sans réparation** : on garde la date la plus ancienne (la durée n'est
+  pas remise à zéro) et on historise chaque valeur dans `debuts`.
+- Un équipement qui réapparaît sous 48 h **avec la même date de début** reprend son épisode.
+  Sinon, c'est un nouvel épisode (la page montre la panne précédente).
+- Fin d'épisode : entre deux collectes. On retient la dernière date annoncée si elle tombe dans
+  l'intervalle, sinon le milieu de l'intervalle.
+- Garde-fous : relevé vide alors que plusieurs pannes sont en cours, relevé antérieur au
+  précédent, doublons. Dans ces cas, l'historique n'est pas modifié.
+- **Stations sans accès** :
+  - calcul exact si `stations.toml` décrit l'inventaire des ascenseurs par quai ;
+  - sinon, détection automatique, affichée comme telle : les ascenseurs des deux quais sont
+    hors service, ou l'alternative de l'exploitant passe par une autre station (bus) ou est
+    « impossible ».
+  - Les escaliers mécaniques n'entrent pas dans ce calcul.
+- Compatibilité : `indisponibilites.json` doit rester relisible. Tout nouveau champ doit avoir
+  une valeur par défaut au chargement (voir `debuts`).
+
+## Contraintes impératives
+
+- **Aucune marque ni élément protégé sur le site** :
+  - jamais « TCL », « Allô TCL », ni noms commerciaux de stations (« Le LOU ») dans le texte
+    affiché. Écrire « l'exploitant », « site officiel du réseau », « service client » ;
+  - aucun logo, pictogramme, police ni charte officiels. Les pastilles de ligne restent dans
+    notre style ; seules les couleurs de repérage viennent de `stations.toml` ;
+  - le test `test_aucune_marque_dans_le_texte_affiche` doit passer.
+- **Licence Mobilités** : garder en pied de page la mention « Contient des informations de la
+  base de données … », avec un lien vers la licence, et l'adresse de la licence dans
+  `indisponibilites.json`.
+- **Accessibilité RGAA / WCAG 2.1 AA** :
+  - une information n'est jamais portée par la seule couleur ;
+  - les tableaux ont une `caption` et des `th scope` ;
+  - les régions défilantes ont un nom unique ;
+  - contraste AA en mode clair et en mode sombre ;
+  - vérifier les pages avec axe-core après toute modification de gabarit.
+- **Typographie française** : espace insécable entre un nombre et son unité (« 3 jours »,
+  « 20 h 30 »). Dates longues : « mardi 1er décembre 2026 à 18 h 17 ».
+- **Python 3.15, bibliothèque standard d'abord.** Seule dépendance d'exécution : Jinja2.
+- **Secrets** : identifiants data.grandlyon (mot de passe « plateforme ») uniquement dans les
+  secrets GitHub ou des variables d'environnement, jamais dans le dépôt.
+
+## Reste à faire
+
+1. Pousser sur GitHub (dépôt public `ascenseurs-lyon`), ajouter les deux secrets, choisir
+   « GitHub Actions » comme source de GitHub Pages, lancer la première collecte.
+2. Vérifier la première vraie réponse JSON de l'API (structure `values`, format des dates) et
+   adapter `source.py` si besoin.
+3. Compléter `data/stations.toml` : stations manquantes (signalées par la collecte) et
+   inventaires des ascenseurs par quai.
+4. Demander au producteur si l'art. 5.6 d de la Licence Mobilités (republication sur le Point
+   d'accès national) s'applique à l'historique publié.

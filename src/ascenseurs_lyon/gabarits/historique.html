@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "macros.html" import pastilles, reports %}
+{% block titre %}Historique{% endblock %}
+{% block contenu %}
+<h1>Historique des indisponibilités</h1>
+<p class="chapo">Toutes les indisponibilités relevées, des plus récentes aux plus anciennes. Cliquez sur un équipement pour voir la chronologie de ses annonces.</p>
+<p class="note">« Remise en service repoussée » : nombre de fois où la date annoncée a été décalée pendant la même panne, et décalage cumulé. « Début modifié » : nombre de fois où la date de début a été changée alors que l'équipement n'avait pas été remis en service.</p>
+{% if indisponibilites %}
+<div class="tableau-defilant" role="region" aria-labelledby="titre-tableau" tabindex="0">
+<table>
+  <caption id="titre-tableau">{{ pluriel(indisponibilites|length, "indisponibilité", "indisponibilités") }}</caption>
+  <thead>
+    <tr>
+      <th scope="col">Équipement</th>
+      <th scope="col">Ligne</th>
+      <th scope="col">Station</th>
+      <th scope="col">Cause</th>
+      <th scope="col">Début</th>
+      <th scope="col">Fin</th>
+      <th scope="col">Durée</th>
+      <th scope="col">Remise en service repoussée</th>
+      <th scope="col">Début modifié</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for i in indisponibilites %}
+    <tr>
+      <th scope="row"><a href="equipements/{{ i.code_equipement }}.html">{{ i|type_libelle }} n°{{ i.code_equipement }}</a></th>
+      <td>{{ pastilles(lignes_de(i)) }}</td>
+      <td>{{ nom_station(i) }}</td>
+      <td>{{ i.cause or "—" }}</td>
+      <td><time datetime="{{ i.debut|iso }}">{{ i.debut|date_courte }}</time></td>
+      <td>{% if i.en_cours %}<strong>en cours</strong>{% else %}<time datetime="{{ i.fin_estimee|iso }}">{{ i.fin_estimee|date_courte }}</time>{% endif %}</td>
+      <td>{{ i.duree(maintenant)|duree }}</td>
+      <td>{{ reports(i) }}</td>
+      <td>{{ pluriel(i.nb_debuts_modifies, "fois", "fois") if i.nb_debuts_modifies else "—" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="rien">Aucune indisponibilité relevée pour l'instant.</p>
+{% endif %}
+{% endblock %}

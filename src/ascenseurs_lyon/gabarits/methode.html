@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block titre %}Méthode{% endblock %}
+{% block contenu %}
+<h1>Méthode et limites</h1>
+<p class="chapo">D'où viennent les chiffres, comment ils sont calculés, et ce qu'ils ne disent pas.</p>
+
+<section class="bloc texte" aria-labelledby="m-source">
+  <h2 id="m-source">La source</h2>
+  <p>Les données proviennent de la base « <a href="{{ URL_SOURCE }}">Alerte accessibilité du réseau des Transports en Commun Lyonnais</a> » publiée par SYTRAL Mobilités sur data.grandlyon.com, sous <a href="{{ URL_LICENCE }}">Licence Mobilités</a>. Cette base ne liste que les ascenseurs et escaliers mécaniques <em>actuellement</em> indisponibles : elle ne garde aucun historique. C'est ce que ce site reconstitue.</p>
+  <p>Les textes de localisation des équipements et les alternatives proposées sont repris tels quels de cette base.</p>
+</section>
+
+<section class="bloc texte" aria-labelledby="m-independance">
+  <h2 id="m-independance">Un site indépendant</h2>
+  <p>Ce site n'est ni produit, ni validé, ni soutenu par SYTRAL Mobilités ou par l'exploitant du réseau. Il n'utilise aucun logo, aucun pictogramme ni aucune charte graphique officiels. Les lignes sont repérées par leur nom (métro A, tramway T1…) et par une simple couleur, pour faciliter la lecture.</p>
+</section>
+
+<section class="bloc texte" aria-labelledby="m-collecte">
+  <h2 id="m-collecte">La collecte</h2>
+  <p>La base est relevée quatre fois par jour, vers 6 h, 12 h, 18 h et minuit (une heure plus tard en été). Chaque relevé est comparé au précédent :</p>
+  <ul>
+    <li>un équipement qui apparaît ouvre une <strong>indisponibilité</strong> ;</li>
+    <li>chaque changement de la date de remise en service annoncée est noté ;</li>
+    <li>un équipement qui disparaît de la base clôt l'indisponibilité.</li>
+  </ul>
+  <p>Conséquences de ce rythme :</p>
+  <ul>
+    <li>une panne qui commence et se termine entre deux relevés n'est pas vue ;</li>
+    <li>la fin d'une panne est connue à quelques heures près, entre deux relevés. Si la dernière date annoncée tombe dans cet intervalle, elle est retenue ; sinon, on prend le milieu de l'intervalle ;</li>
+    <li>si la date annoncée change plusieurs fois entre deux relevés, seul le dernier changement est vu : le nombre de reports est un minimum.</li>
+  </ul>
+  <p>L'exploitant indique par ailleurs un délai d'environ 20 minutes entre un événement et sa publication.</p>
+</section>
+
+<section class="bloc texte" aria-labelledby="m-durees">
+  <h2 id="m-durees">Les durées et les reports</h2>
+  <ul>
+    <li>Le <strong>début</strong> est la date indiquée dans la base, donnée au jour près. Pour une panne déjà en cours au démarrage du suivi, c'est la seule information disponible.</li>
+    <li>Un <strong>report</strong> est compté chaque fois que la date de remise en service annoncée est repoussée. Certaines pannes reçoivent une date provisoire en fin de journée, repoussée chaque jour : chaque décalage compte comme un report.</li>
+    <li>Il arrive que la <strong>date de début</strong> soit modifiée alors que l'équipement figure toujours dans la base, donc sans avoir été remis en service. Le site conserve alors la date de début la plus ancienne (la durée n'est pas remise à zéro) et signale chaque modification.</li>
+    <li>Si un équipement disparaît de la base lors d'un relevé puis réapparaît avec la même date de début dans les 48 heures, c'est la même panne qui continue. Avec une autre date de début, une nouvelle panne est ouverte, et la page de l'équipement indique quand il avait été vu remis en service.</li>
+    <li>La question « les dates annoncées sont-elles tenues ? » ne porte que sur les pannes suivies depuis leur début, pour comparer la fin réelle à la toute première annonce.</li>
+  </ul>
+</section>
+
+<section class="bloc texte" aria-labelledby="m-lignes">
+  <h2 id="m-lignes">Les lignes concernées</h2>
+  <p>La base ne précise pas la ligne d'un équipement. Elle est déduite de sa localisation : la direction d'un quai (« direction Cuire » : métro C), une ligne nommée (« quai ligne D », « tramway T2 ») ou un accès aux funiculaires. Faute d'indice, ce sont toutes les lignes de la station.</p>
+</section>
+
+<section class="bloc texte" aria-labelledby="m-stations">
+  <h2 id="m-stations">Les stations sans accès en ascenseur</h2>
+  <p>La base ne contient pas la liste complète des ascenseurs de chaque station. Une station est signalée « sans accès en ascenseur » dans deux cas :</p>
+  <ul>
+    <li><strong>les ascenseurs des deux quais</strong> (directions opposées) sont hors service en même temps. La solution habituelle (aller à la station suivante et revenir par l'autre quai) ne fonctionne plus ;</li>
+    <li><strong>l'alternative indiquée par l'exploitant</strong> pour un ascenseur passe par une autre station (bus) ou est déclarée impossible.</li>
+  </ul>
+  <p>Cette détection automatique peut se tromper si une station possède d'autres ascenseurs que ceux en panne. Quand l'inventaire complet des ascenseurs d'une station est renseigné dans le référentiel du site, le calcul devient exact et la mention « détection automatique » disparaît.</p>
+  <p>Les escaliers mécaniques ne sont pas pris en compte dans ce calcul : ils ne permettent pas un accès en fauteuil roulant. Leurs pannes restent bien sûr listées.</p>
+</section>
+
+<section class="bloc texte" aria-labelledby="m-avant">
+  <h2 id="m-avant">Avant de vous déplacer</h2>
+  <p>Ce site sert à garder une trace et à mesurer. Pour un trajet, consultez l'état en temps réel sur le <a href="{{ URL_TEMPS_REEL }}">site officiel du réseau</a>, ou appelez le service client au {{ TELEPHONE_RESEAU }} (touche 0, tous les jours de 6 h à 22 h).</p>
+</section>
+{% endblock %}

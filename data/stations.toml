@@ -1,0 +1,169 @@
+# Référentiel des lignes et des stations du réseau de transports en commun lyonnais.
+
+# --- Lignes ----------------------------------------------------------------------------------
+# Les couleurs servent uniquement à repérer les lignes sur le site (simples valeurs
+# hexadécimales ; aucun logo ni pictogramme officiel n'est utilisé). La couleur du texte
+# (noir ou blanc) est choisie automatiquement pour garantir un contraste suffisant.
+# Pour un affichage neutre, il suffit de donner la même couleur à toutes les lignes.
+
+[lignes.A]
+nom = "Métro A"
+couleur = "#e8308a"
+
+[lignes.B]
+nom = "Métro B"
+couleur = "#0075bf"
+
+[lignes.C]
+nom = "Métro C"
+couleur = "#ec6608"
+
+[lignes.D]
+nom = "Métro D"
+couleur = "#009e3d"
+
+[lignes.F1]
+nom = "Funiculaire F1"
+couleur = "#992358"
+
+[lignes.F2]
+nom = "Funiculaire F2"
+couleur = "#006f9e"
+
+[lignes.T1]
+nom = "Tramway T1"
+couleur = "#004f9f"
+
+[lignes.T2]
+nom = "Tramway T2"
+couleur = "#6ba230"
+
+[lignes.T3]
+nom = "Tramway T3"
+couleur = "#00a3a6"
+
+[lignes.T4]
+nom = "Tramway T4"
+couleur = "#662483"
+
+[lignes.T5]
+nom = "Tramway T5"
+couleur = "#ec6608"
+
+[lignes.T6]
+nom = "Tramway T6"
+couleur = "#f191a3"
+
+[lignes.T7]
+nom = "Tramway T7"
+couleur = "#992358"
+
+# --- Stations --------------------------------------------------------------------------------
+# La clé est le `code_station` du flux SYTRAL (ce n'est pas un code public : on le relève
+# dans les données). Une station absente d'ici reste affichée ; sa ligne est alors déduite
+# des directions indiquées dans le flux, ou notée « ? ».
+#
+# Inventaire facultatif des ascenseurs (section `quais`) : pour chaque quai, liste des
+# itinéraires permettant de rejoindre la surface. Un itinéraire est soit un numéro
+# d'ascenseur, soit une liste d'ascenseurs à prendre successivement (ex. quai -> mezzanine
+# -> rue). Quand l'inventaire est renseigné et COMPLET, la station est évaluée de façon
+# exacte ; sinon, la détection automatique (moins sûre) s'applique.
+#
+# Exemple (à vérifier sur le plan de la station avant de l'activer) :
+#
+#   [stations.58.quais]
+#   "direction Cuire" = [581]
+#   "direction Hôtel de Ville" = [582]
+
+# Métro A
+[stations.18]
+nom = "Flachet"
+lignes = ["A"]
+
+[stations.19]
+nom = "Gratte-Ciel"
+lignes = ["A"]
+
+[stations.26]
+nom = "Bellecour"
+lignes = ["A", "D"]
+
+[stations.27]
+nom = "Ampère Victor Hugo"
+lignes = ["A"]
+
+# Métro B
+[stations.41]
+nom = "Brotteaux"
+lignes = ["B"]
+
+[stations.42]
+nom = "Gare Part-Dieu Vivier Merle"
+lignes = ["B"]
+
+[stations.44]
+nom = "Saxe-Gambetta"
+lignes = ["B", "D"]
+
+[stations.45]
+nom = "Jean Macé"
+lignes = ["B"]
+
+[stations.46]
+nom = "Place Jean Jaurès"
+lignes = ["B"]
+
+[stations.47]
+nom = "Debourg"
+lignes = ["B"]
+
+[stations.48]
+nom = "Stade de Gerland"
+lignes = ["B"]
+
+[stations.51]
+nom = "Oullins Centre"
+lignes = ["B"]
+
+# Métro C
+[stations.57]
+nom = "Croix-Rousse"
+lignes = ["C"]
+
+[stations.58]
+nom = "Hénon"
+lignes = ["C"]
+
+# Métro D
+[stations.73]
+nom = "Laennec"
+lignes = ["D"]
+
+[stations.74]
+nom = "Grange Blanche"
+lignes = ["D"]
+
+[stations.75]
+nom = "Monplaisir Lumière"
+lignes = ["D"]
+
+[stations.79]
+nom = "Guillotière Gabriel Péri"
+lignes = ["D"]
+
+[stations.81]
+nom = "Vieux Lyon Cathédrale Saint-Jean"
+lignes = ["D", "F1", "F2"]
+
+[stations.82]
+nom = "Gorge de Loup"
+lignes = ["D"]
+
+[stations.84]
+nom = "Gare de Vaise"
+lignes = ["D"]
+
+# Tramway
+[stations.96]
+nom = "IUT Feyssine"
+lignes = ["T1"]

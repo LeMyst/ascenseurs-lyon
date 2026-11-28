@@ -1,0 +1,155 @@
+import pytest
+
+from ascenseurs_lyon.historique import Historique, appliquer_releve
+from ascenseurs_lyon.stations import (
+    DEMI_TOUR,
+    GENE,
+    SANS_ACCES,
+    StationRef,
+    alternative_hors_station,
+    charger_lignes,
+    contraste,
+    direction_quai,
+    etats_stations,
+    ligne_du_terminus,
+    lignes_equipement,
+)
+
+from .conftest import RACINE, heure, sans
+
+
+@pytest.mark.parametrize(
+    ("libelle", "attendu"),
+    [
+        ("direction Cuire, accès Bd des Canuts", "Cuire"),
+        ("direction Charpennes et accès avenue Jean Jaurès", "Charpennes"),
+        ("du quai direction Charpennes, accès mezzanine de correspondance", "Charpennes"),
+        (
+            "direction Gare de Vénissieux, correspondance quai direction Gare de Vaise",
+            "Gare de Vénissieux",
+        ),
+        (
+            "du quai direction St-Genis-Laval Hôpital Lyon Sud jusqu'à la sortie",
+            "St-Genis-Laval Hôpital Lyon Sud",
+        ),
+        ("Parc relais ascenseur gauche", None),
+        ("mezzanine sur quai ligne D", None),
+    ],
+)
+def test_direction_quai(libelle, attendu):
+    assert direction_quai(libelle) == attendu
+
+
+@pytest.mark.parametrize(
+    ("terminus", "ligne"),
+    [
+        ("St-Genis-Laval Hôpital Lyon Sud", "B"),
+        ("Hôtel de Ville", "C"),
+        ("Gare de Vénissieux", "D"),
+        ("Vaulx-en-Velin La Soie", "A"),
+        ("Fourvière", "F2"),
+        ("Bellecour", None),
+    ],
+)
+def test_ligne_du_terminus(terminus, ligne):
+    assert ligne_du_terminus(terminus) == ligne
+
+
+@pytest.mark.parametrize(
+    ("libelle", "lignes_station", "attendu"),
+    [
+        ("direction Cuire, accès Bd des Canuts", ["C"], ["C"]),
+        ("mezzanine sur quai ligne D", ["A", "D"], ["D"]),
+        ("correspondance entre la mezzanine et le tramway T2", ["D"], ["D", "T2"]),
+        (
+            "de la mezzanine niveau Point Contact, accès rue du Doyenné, jusqu'à la mezzanine "
+            "niveau funiculaires direction St Just (par Minimes) ou Fourvière",
+            ["D", "F1", "F2"],
+            ["F1", "F2"],
+        ),
+        ("de la mezzanine sud jusqu'à la sortie avenue Jean Jaurès", ["B", "D"], ["B", "D"]),
+        ("Parc Relais, ascenseur de gauche", [], []),
+    ],
+)
+def test_lignes_equipement(libelle, lignes_station, attendu):
+    assert lignes_equipement(libelle, lignes_station) == attendu
+
+
+def test_couleur_du_texte_contrastee(referentiel):
+    lignes = charger_lignes(RACINE / "data" / "stations.toml")
+    assert {"A", "B", "C", "D", "F1", "F2", "T1"} <= set(lignes)
+    for ligne in lignes.values():
+        assert contraste(ligne.couleur, ligne.couleur_texte) >= 4.5, ligne
+
+
+def test_alternative_hors_station():
+    assert alternative_hors_station("Pour accéder à la station, prenez le C1, C2 ou bus 70")
+    assert alternative_hors_station("Liaison impossible")
+    assert not alternative_hors_station(
+        "prenez le métro direction Hôtel de ville et changez de quai"
+    )
+    assert not alternative_hors_station(None)
+
+
+def _etats(alertes, referentiel):
+    h = Historique()
+    appliquer_releve(h, alertes, heure("2026-11-28T18:17"))
+    return {e.nom: e for e in etats_stations(h.en_cours, referentiel)}
+
+
+def test_stations_sans_acces_du_28_novembre(releve, referentiel):
+    etats = _etats(releve, referentiel)
+    sans_acces = {nom for nom, e in etats.items() if e.niveau == SANS_ACCES}
+    assert sans_acces == {
+        "Brotteaux",
+        "Croix-Rousse",
+        "Guillotière Gabriel Péri",
+        "Hénon",
+        "IUT Feyssine",
+    }
+    assert etats["Hénon"].lignes == ["C"]
+    assert not etats["Hénon"].verifie
+    assert etats["Debourg"].niveau == DEMI_TOUR
+    assert etats["Bellecour"].niveau == GENE
+    assert etats["Laennec"].niveau == GENE  # escaliers uniquement
+
+
+def test_un_seul_quai_touche_donne_un_demi_tour(releve, referentiel):
+    etats = _etats(sans(releve, 581), referentiel)  # Hénon : seul le quai Hôtel de Ville reste HS
+    assert etats["Hénon"].niveau == DEMI_TOUR
+
+
+def test_inventaire_verifie_prioritaire(releve, referentiel):
+    referentiel = dict(referentiel)
+    # Hypothèse de test : un troisième ascenseur (n°583) dessert aussi le quai direction Cuire.
+    referentiel[58] = StationRef(
+        58,
+        "Hénon",
+        ["C"],
+        quais={"direction Cuire": [[581], [583]], "direction Hôtel de Ville": [[582]]},
+    )
+    etats = _etats(releve, referentiel)
+    assert etats["Hénon"].verifie
+    assert etats["Hénon"].niveau == DEMI_TOUR  # le quai Cuire reste accessible par le 583
+
+
+def test_inventaire_itineraire_en_serie(releve, referentiel):
+    referentiel = dict(referentiel)
+    referentiel[79] = StationRef(
+        79,
+        "Guillotière",
+        ["D"],
+        quais={
+            "direction Gare de Vaise": [[790, 793]],
+            "direction Gare de Vénissieux": [[792, 793]],
+        },
+    )
+    etats = _etats(releve, referentiel)
+    assert etats["Guillotière"].niveau == SANS_ACCES  # le 793 (mezzanine -> rue) bloque tout
+    assert etats["Guillotière"].verifie
+
+
+def test_station_absente_du_referentiel(releve):
+    etats = _etats(releve, {})
+    assert etats["Hénon"].lignes == ["C"]  # déduite des directions Cuire / Hôtel de Ville
+    assert etats["Gare de Vaise"].lignes == ["?"]

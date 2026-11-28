@@ -1,0 +1,29 @@
+[project]
+name = "ascenseurs-lyon"
+version = "0.1.0"
+description = "Historique des pannes d'ascenseurs et d'escaliers mécaniques des transports en commun lyonnais"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = ["jinja2>=3.1"]
+
+[project.scripts]
+ascenseurs-lyon = "ascenseurs_lyon.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "ascenseurs_lyon"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

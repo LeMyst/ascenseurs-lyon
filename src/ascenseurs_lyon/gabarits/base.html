@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}{% endblock %} · {{ NOM_SITE }}</title>
+  <meta name="description" content="Historique indépendant des pannes d'ascenseurs et d'escaliers mécaniques du métro, des funiculaires et du tramway à Lyon.">
+  <link rel="stylesheet" href="{{ racine }}style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <div class="conteneur entete-interieur">
+      <p class="site-titre"><a href="{{ racine }}index.html">{{ NOM_SITE }}</a></p>
+      <nav aria-label="Navigation principale">
+        <ul class="navigation">
+          {% for cle, url, libelle in NAVIGATION %}
+          <li><a href="{{ racine }}{{ url }}"{% if page == cle %} aria-current="page"{% endif %}>{{ libelle }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" class="conteneur" tabindex="-1">
+    {% block contenu %}{% endblock %}
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <p><strong>Site indépendant et non officiel</strong>, sans lien avec SYTRAL Mobilités ni avec l'exploitant du réseau. Aucun logo ni pictogramme officiel n'est utilisé : les couleurs servent seulement à repérer les lignes.</p>
+      <p>Contient des informations de la base de données « <a href="{{ URL_SOURCE }}">Alerte accessibilité du réseau des Transports en Commun Lyonnais</a> » (SYTRAL Mobilités, data.grandlyon.com), disponible sous <a href="{{ URL_LICENCE }}">Licence Mobilités</a>. L'historique est reconstitué par ce site à partir de relevés successifs.</p>
+      <p>Pour l'état en temps réel : <a href="{{ URL_TEMPS_REEL }}">site officiel du réseau</a>, ou service client au {{ TELEPHONE_RESEAU }} (touche 0, de 6 h à 22 h).</p>
+      <p>Page générée le {{ genere_le|date_longue }}.</p>
+    </div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
