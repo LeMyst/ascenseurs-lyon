@@ -169,12 +169,20 @@ def telecharger(
 ) -> list[Alerte]:
     """Télécharge le flux complet (pagination comprise) avec le compte plateforme data.grandlyon."""
     jeton = base64.b64encode(f"{identifiant}:{mot_de_passe}".encode()).decode("ascii")
+    lignes = lire_pages(url, {"Authorization": f"Basic {jeton}"}, delai, tentatives)
+    return [alerte_depuis_dict(ligne) for ligne in lignes]
+
+
+def lire_pages(
+    url: str, entetes: dict | None = None, delai: float = 60, tentatives: int = 3
+) -> list[dict]:
+    """Lit tous les enregistrements d'une API data.grandlyon.com, en suivant la pagination."""
     entetes = {
-        "Authorization": f"Basic {jeton}",
         "Accept": "application/json",
         "User-Agent": f"ascenseurs-lyon/{__version__} (historique citoyen des pannes)",
+        **(entetes or {}),
     }
-    alertes: list[Alerte] = []
+    lignes: list[dict] = []
     pages_lues = 0
     suivant: str | None = url
     while suivant:
@@ -186,9 +194,9 @@ def telecharger(
             donnees = json.loads(contenu)
         except json.JSONDecodeError as erreur:
             raise ErreurSource(f"JSON illisible : {erreur}") from erreur
-        lignes, suivant = _extraire_lignes(donnees)
-        alertes.extend(alerte_depuis_dict(ligne) for ligne in lignes)
-    return alertes
+        page, suivant = _extraire_lignes(donnees)
+        lignes.extend(page)
+    return lignes
 
 
 def _lire_url(url: str, entetes: dict, delai: float, tentatives: int) -> bytes:

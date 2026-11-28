@@ -1,0 +1,450 @@
+{
+ "fields": [
+  "id",
+  "nom",
+  "desserte"
+ ],
+ "values": [
+  {
+   "id": 1248,
+   "nom": "Jean Macé",
+   "desserte": "C5:R,C5:A"
+  },
+  {
+   "id": 1252,
+   "nom": "Jean Macé",
+   "desserte": "35:R,36:R,64:R,C12:R,PL3:A"
+  },
+  {
+   "id": 1253,
+   "nom": "Jean Macé",
+   "desserte": "36:R,64:R,JD972:R"
+  },
+  {
+   "id": 3034,
+   "nom": "Valmy",
+   "desserte": "102:A,105:A,31:A,90:R,C14:A,C6:A,JD973:R"
+  },
+  {
+   "id": 3035,
+   "nom": "Valmy",
+   "desserte": "102:R,105:R,31:R,C14:R,PL3:R"
+  },
+  {
+   "id": 10166,
+   "nom": "Flachet - Alain Gilles",
+   "desserte": "69:A,JD977:R,JD977:A"
+  },
+  {
+   "id": 10198,
+   "nom": "Hénon",
+   "desserte": "102:A,33:A,BRMC:A"
+  },
+  {
+   "id": 10199,
+   "nom": "Hénon",
+   "desserte": "33:R"
+  },
+  {
+   "id": 10386,
+   "nom": "Vieux Lyon Cat. St-Jean",
+   "desserte": "31:A,BRMD:R,C20:R,C20EX:R,JD974:R"
+  },
+  {
+   "id": 10607,
+   "nom": "Valmy",
+   "desserte": "C6:R"
+  },
+  {
+   "id": 11321,
+   "nom": "Parilly",
+   "desserte": "C25:A,JD955:R"
+  },
+  {
+   "id": 11322,
+   "nom": "Parilly",
+   "desserte": "39:R,79:R,T36:A"
+  },
+  {
+   "id": 11323,
+   "nom": "Parilly",
+   "desserte": "C25:R,T36:R"
+  },
+  {
+   "id": 11392,
+   "nom": "Parilly",
+   "desserte": "126:R"
+  },
+  {
+   "id": 11853,
+   "nom": "Jean Macé",
+   "desserte": "JD972:A"
+  },
+  {
+   "id": 12314,
+   "nom": "Jean Macé",
+   "desserte": "36:A,64:A,PL3:R"
+  },
+  {
+   "id": 23876,
+   "nom": "Parilly",
+   "desserte": "211:R,211:A,212:A,212:R,213:A,213:R"
+  },
+  {
+   "id": 23877,
+   "nom": "Parilly",
+   "desserte": "JD912:R,JD957:R"
+  },
+  {
+   "id": 23908,
+   "nom": "Parilly",
+   "desserte": "JD912:A,JD957:A"
+  },
+  {
+   "id": 30157,
+   "nom": "Hénon",
+   "desserte": "C:A"
+  },
+  {
+   "id": 30158,
+   "nom": "Hénon",
+   "desserte": "C:R"
+  },
+  {
+   "id": 30183,
+   "nom": "Parilly",
+   "desserte": "D:A"
+  },
+  {
+   "id": 30184,
+   "nom": "Parilly",
+   "desserte": "D:R"
+  },
+  {
+   "id": 30207,
+   "nom": "Valmy",
+   "desserte": "D:A"
+  },
+  {
+   "id": 30208,
+   "nom": "Valmy",
+   "desserte": "D:R"
+  },
+  {
+   "id": 30211,
+   "nom": "Vieux Lyon Cat. St-Jean",
+   "desserte": "F1:A,F1:R,F2:R,F2:A"
+  },
+  {
+   "id": 30362,
+   "nom": "Hénon",
+   "desserte": "BRMC:R"
+  },
+  {
+   "id": 32138,
+   "nom": "IUT Feyssine",
+   "desserte": "T1:A,T4:R"
+  },
+  {
+   "id": 32139,
+   "nom": "IUT Feyssine",
+   "desserte": "T4:A"
+  },
+  {
+   "id": 32142,
+   "nom": "Jean Macé",
+   "desserte": "T2:A"
+  },
+  {
+   "id": 32143,
+   "nom": "Jean Macé",
+   "desserte": "T2:R"
+  },
+  {
+   "id": 32404,
+   "nom": "Jean Macé",
+   "desserte": "64:A,C12:A"
+  },
+  {
+   "id": 32482,
+   "nom": "Jean Macé",
+   "desserte": "C14:R,C14:A"
+  },
+  {
+   "id": 33264,
+   "nom": "Vieux Lyon Cat. St-Jean",
+   "desserte": "D:A"
+  },
+  {
+   "id": 33265,
+   "nom": "Vieux Lyon Cat. St-Jean",
+   "desserte": "D:A,D:R"
+  },
+  {
+   "id": 33845,
+   "nom": "Parilly",
+   "desserte": "126:A"
+  },
+  {
+   "id": 33947,
+   "nom": "Parilly",
+   "desserte": "79:A,BRMD:A,JD955:A"
+  },
+  {
+   "id": 35668,
+   "nom": "Vaulx-en-Velin La Soie",
+   "desserte": "T3:A"
+  },
+  {
+   "id": 35669,
+   "nom": "Vaulx-en-Velin La Soie",
+   "desserte": "T3:R"
+  },
+  {
+   "id": 36394,
+   "nom": "Vaulx-en-Velin La Soie",
+   "desserte": "A:A"
+  },
+  {
+   "id": 36434,
+   "nom": "Vaulx-en-Velin La Soie",
+   "desserte": "A:R"
+  },
+  {
+   "id": 37169,
+   "nom": "Vaulx-en-Velin La Soie",
+   "desserte": "147:R,52EX:R,52EX:A"
+  },
+  {
+   "id": 37170,
+   "nom": "Vaulx-en-Velin La Soie",
+   "desserte": "116:R,147:A,52:R,52EX:R,68:R,C200:R,JD971:A"
+  },
+  {
+   "id": 37214,
+   "nom": "Vaulx-en-Velin La Soie",
+   "desserte": "68:A"
+  },
+  {
+   "id": 37215,
+   "nom": "Vaulx-en-Velin La Soie",
+   "desserte": "C200:A,JD971:R"
+  },
+  {
+   "id": 37216,
+   "nom": "Vaulx-en-Velin La Soie",
+   "desserte": "116:A"
+  },
+  {
+   "id": 37217,
+   "nom": "Vaulx-en-Velin La Soie",
+   "desserte": "148:A,148:R,149:A,149:R,BRT3:A"
+  },
+  {
+   "id": 37274,
+   "nom": "Vaulx-en-Velin La Soie",
+   "desserte": "BRT3:R,N186:R,N186:A"
+  },
+  {
+   "id": 39996,
+   "nom": "Vaulx-en-Velin La Soie",
+   "desserte": "52:A,BRT3:A"
+  },
+  {
+   "id": 40841,
+   "nom": "Debourg",
+   "desserte": "PL3:R"
+  },
+  {
+   "id": 41195,
+   "nom": "Vaulx-en-Velin La Soie",
+   "desserte": "RX:A,TS:A"
+  },
+  {
+   "id": 41196,
+   "nom": "Vaulx-en-Velin La Soie",
+   "desserte": "RX:R,TS:R"
+  },
+  {
+   "id": 42737,
+   "nom": "Flachet - Alain Gilles",
+   "desserte": "A:R"
+  },
+  {
+   "id": 42738,
+   "nom": "Gratte-Ciel",
+   "desserte": "A:R"
+  },
+  {
+   "id": 42739,
+   "nom": "République Villeurbanne",
+   "desserte": "A:R"
+  },
+  {
+   "id": 43454,
+   "nom": "Hénon",
+   "desserte": "102:R,104A:R"
+  },
+  {
+   "id": 45804,
+   "nom": "Parilly",
+   "desserte": "39:A,BRMD:R"
+  },
+  {
+   "id": 46028,
+   "nom": "Jean Macé",
+   "desserte": "B:A"
+  },
+  {
+   "id": 46029,
+   "nom": "Jean Macé",
+   "desserte": "B:R"
+  },
+  {
+   "id": 46031,
+   "nom": "Debourg",
+   "desserte": "B:A"
+  },
+  {
+   "id": 46032,
+   "nom": "Debourg",
+   "desserte": "B:R"
+  },
+  {
+   "id": 46056,
+   "nom": "République Villeurbanne",
+   "desserte": "A:A"
+  },
+  {
+   "id": 46057,
+   "nom": "Gratte-Ciel",
+   "desserte": "A:A"
+  },
+  {
+   "id": 46058,
+   "nom": "Flachet - Alain Gilles",
+   "desserte": "A:A"
+  },
+  {
+   "id": 46159,
+   "nom": "Debourg",
+   "desserte": "T1:A,T6:R"
+  },
+  {
+   "id": 46160,
+   "nom": "Debourg",
+   "desserte": "T1:R,T6:A"
+  },
+  {
+   "id": 46189,
+   "nom": "Debourg",
+   "desserte": "34:R,64:R"
+  },
+  {
+   "id": 46190,
+   "nom": "Debourg",
+   "desserte": "34:A,60:A,BR60:R,BR60:A"
+  },
+  {
+   "id": 46255,
+   "nom": "Flachet - Alain Gilles",
+   "desserte": "69:R"
+  },
+  {
+   "id": 46310,
+   "nom": "Debourg",
+   "desserte": "60:R,64:A"
+  },
+  {
+   "id": 46312,
+   "nom": "Parilly",
+   "desserte": "113:R,113:A"
+  },
+  {
+   "id": 46526,
+   "nom": "Vaulx-en-Velin La Soie",
+   "desserte": "TS:R,TS:A"
+  },
+  {
+   "id": 46702,
+   "nom": "Valmy",
+   "desserte": "BRMD:A,PL3:A"
+  },
+  {
+   "id": 46710,
+   "nom": "Valmy - Place Ferber",
+   "desserte": "90:A,90:R"
+  },
+  {
+   "id": 46960,
+   "nom": "Vaulx-en-Velin La Soie",
+   "desserte": "C15:A"
+  },
+  {
+   "id": 46961,
+   "nom": "Vaulx-en-Velin La Soie",
+   "desserte": "C15:R,C8:R"
+  },
+  {
+   "id": 46962,
+   "nom": "Vaulx-en-Velin La Soie",
+   "desserte": "C8:A"
+  },
+  {
+   "id": 47287,
+   "nom": "Debourg",
+   "desserte": "T6:R,T6:A"
+  },
+  {
+   "id": 47685,
+   "nom": "Vaulx-en-Velin La Soie",
+   "desserte": "T3:R,T3:A,T7:A,T7:R"
+  },
+  {
+   "id": 47904,
+   "nom": "Hénon",
+   "desserte": "104B:A,104B:R"
+  },
+  {
+   "id": 48052,
+   "nom": "Gratte-Ciel",
+   "desserte": "69:A"
+  },
+  {
+   "id": 48294,
+   "nom": "Gratte-Ciel",
+   "desserte": "T6:A"
+  },
+  {
+   "id": 48295,
+   "nom": "Gratte-Ciel",
+   "desserte": "T6:R"
+  },
+  {
+   "id": 50382,
+   "nom": "Flachet - Alain Gilles",
+   "desserte": "C23:R"
+  },
+  {
+   "id": 50423,
+   "nom": "Vieux Lyon Cat. St-Jean",
+   "desserte": "127:R,127:A,31:R,31:A"
+  },
+  {
+   "id": 50546,
+   "nom": "Valmy",
+   "desserte": "BRMD:R"
+  },
+  {
+   "id": 60080,
+   "nom": "IUT Feyssine",
+   "desserte": "T1:R,T1:A"
+  },
+  {
+   "id": 60109,
+   "nom": "Vaulx-en-Velin La Soie",
+   "desserte": "BRRX:R,BRRX:A"
+  }
+ ],
+ "next": null
+}
