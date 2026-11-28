@@ -53,7 +53,8 @@ def test_generation_du_site(releve, referentiel, tmp_path):
     accueil = (tmp_path / "index.html").read_text(encoding="utf-8")
     assert '<html lang="fr">' in accueil
     section = accueil.split('id="titre-sans-acces"')[1].split('id="titre-demi-tour"')[0]
-    for station in ("Hénon", "Croix-Rousse", "Brotteaux", "Guillotière Gabriel Péri"):
+    assert "Brotteaux" not in section  # un seul quai touché : demi-tour
+    for station in ("Hénon", "Croix-Rousse", "Guillotière Gabriel Péri"):
         assert station in section
     assert "IUT Feyssine" not in section  # réparé à la deuxième collecte
 

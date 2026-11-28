@@ -61,9 +61,15 @@ La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PAS
   précédent, doublons. Dans ces cas, l'historique n'est pas modifié.
 - **Stations sans accès** :
   - calcul exact si `stations.toml` décrit l'inventaire des ascenseurs par quai ;
-  - sinon, détection automatique, affichée comme telle : les ascenseurs des deux quais sont
-    hors service, ou l'alternative de l'exploitant passe par une autre station (bus) ou est
-    « impossible ».
+  - sinon, détection automatique, affichée comme telle, sur l'hypothèse « un ascenseur par
+    quai » : les ascenseurs des deux quais sont hors service, ou un ascenseur hors des quais
+    (mezzanine -> rue) est hors service avec une alternative par une autre station (bus) ou
+    « impossible ». Un seul quai touché = demi-tour, même si l'exploitant propose un bus ;
+  - `quai_unique = true` (stations.toml) : quai central pour les deux sens (Grange Blanche),
+    sa panne rend la station sans accès ;
+  - `equipements.py` recalcule à chaque collecte l'inventaire des équipements déjà vus
+    (`data/equipements.json`) : deux ascenseurs connus sur un même quai -> la panne de l'un
+    ne bloque pas ce quai.
   - Les escaliers mécaniques n'entrent pas dans ce calcul.
 - Compatibilité : `indisponibilites.json` doit rester relisible. Tout nouveau champ doit avoir
   une valeur par défaut au chargement (voir `debuts`).

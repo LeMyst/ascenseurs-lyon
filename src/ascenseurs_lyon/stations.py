@@ -5,11 +5,15 @@ Deux niveaux de certitude :
 
 1. **Inventaire vérifié** : si ``data/stations.toml`` décrit, pour une station, les ascenseurs
    permettant de quitter chaque quai, le calcul est exact.
-2. **Détection automatique** (« probable ») sinon, à partir de deux signaux du flux :
+2. **Détection automatique** (« probable ») sinon, sur l'hypothèse qu'une station de métro a
+   un ascenseur par quai :
    - les ascenseurs des *deux* quais (directions opposées) sont hors service : faire demi-tour
      à la station suivante ne permet plus de sortir ;
-   - l'alternative indiquée par l'exploitant renvoie vers une autre station (bus) ou est
-     « impossible ».
+   - un seul quai est touché : demi-tour, même si l'exploitant propose un bus ;
+   - un ascenseur hors des quais (mezzanine -> rue…) est hors service et l'alternative
+     indiquée renvoie vers une autre station (bus) ou est « impossible ».
+   Si l'historique a déjà montré deux ascenseurs sur un même quai (``equipements.py``), ce
+   quai n'est bloqué que lorsque tous deux sont hors service.
 
 Seuls les ascenseurs comptent : un escalier mécanique ne permet pas un accès en fauteuil.
 """
@@ -190,6 +194,8 @@ class StationRef:
     lignes: list[str]
     #: quai -> itinéraires possibles ; un itinéraire = ascenseurs tous nécessaires (en série).
     quais: dict[str, list[list[int]]] = field(default_factory=dict)
+    #: Un seul quai (central) pour les deux sens : faire demi-tour ne sert à rien.
+    quai_unique: bool = False
 
     @property
     def inventaire_verifie(self) -> bool:
@@ -212,6 +218,7 @@ def charger_referentiel(chemin: Path) -> dict[int, StationRef]:
             nom=valeurs.get("nom", f"Station {code}"),
             lignes=list(valeurs.get("lignes") or []),
             quais=quais,
+            quai_unique=bool(valeurs.get("quai_unique", False)),
         )
     return referentiel
 
@@ -241,9 +248,15 @@ def lignes_de(code: int, indispos: list[Indisponibilite], referentiel: dict[int,
 
 
 def etats_stations(
-    en_cours: list[Indisponibilite], referentiel: dict[int, StationRef]
+    en_cours: list[Indisponibilite],
+    referentiel: dict[int, StationRef],
+    quais_connus: dict[int, dict[str, set[int]]] | None = None,
 ) -> list[EtatStation]:
-    """État de chaque station ayant au moins un équipement hors service."""
+    """État de chaque station ayant au moins un équipement hors service.
+
+    ``quais_connus`` (voir ``equipements.quais_connus``) : ascenseurs déjà vus par quai.
+    """
+    quais_connus = quais_connus or {}
     par_station: dict[int, list[Indisponibilite]] = {}
     for indispo in en_cours:
         par_station.setdefault(indispo.code_station, []).append(indispo)
@@ -261,7 +274,9 @@ def etats_stations(
             niveau, raisons = _selon_inventaire(ref, {i.code_equipement for i in ascenseurs})
             verifie = True
         else:
-            niveau, raisons = _selon_signaux(ascenseurs)
+            niveau, raisons = _selon_signaux(
+                ascenseurs, quais_connus.get(code), quai_unique=bool(ref and ref.quai_unique)
+            )
             verifie = False
         if not ascenseurs and escaliers:
             raisons.append("Seuls des escaliers mécaniques sont hors service.")
@@ -300,36 +315,112 @@ def _selon_inventaire(ref: StationRef, hors_service: set[int]) -> tuple[str, lis
     )
 
 
-def _selon_signaux(ascenseurs: list[Indisponibilite]) -> tuple[str, list[str]]:
+def _selon_signaux(
+    ascenseurs: list[Indisponibilite],
+    connus: dict[str, set[int]] | None = None,
+    quai_unique: bool = False,
+) -> tuple[str, list[str]]:
+    """Détection automatique, sur l'hypothèse « un ascenseur par quai ».
+
+    ``connus`` : quai (nom normalisé) -> ascenseurs déjà vus sur ce quai dans l'historique.
+    Un quai n'est bloqué que si tous ses ascenseurs connus sont hors service.
+    ``quai_unique`` : les deux sens partagent un quai central (déclaré dans stations.toml).
+    """
     if not ascenseurs:
         return GENE, []
-    directions: dict[str, str] = {}
+    connus = connus or {}
+    if quai_unique:
+        return _quai_unique(ascenseurs, connus)
+    hors_service = {i.code_equipement for i in ascenseurs}
+    quais: dict[str, str] = {}  # quai normalisé -> terminus tel qu'affiché
+    en_panne_par_quai: dict[str, set[int]] = {}
+    hors_quai: list[Indisponibilite] = []
     for indispo in ascenseurs:
         if terminus := direction_quai(indispo.equipement):
-            directions.setdefault(normaliser(terminus), terminus)
-    hors_station = [i for i in ascenseurs if alternative_hors_station(i.consequence)]
+            cle = normaliser(terminus)
+            quais.setdefault(cle, terminus)
+            en_panne_par_quai.setdefault(cle, set()).add(indispo.code_equipement)
+        else:
+            hors_quai.append(indispo)
+    bloques = []
+    desservis = []  # (terminus, autres ascenseurs connus en service)
+    for cle, terminus in quais.items():
+        autres = sorted((connus.get(cle, set()) | en_panne_par_quai[cle]) - hors_service)
+        if autres:
+            desservis.append((terminus, autres))
+        else:
+            bloques.append(terminus)
 
     raisons = []
-    if len(directions) >= 2:
-        noms = " et ".join(f"direction {t}" for t in directions.values())
+    if len(bloques) >= 2:
+        noms = " et ".join(f"direction {t}" for t in bloques)
         raisons.append(
             f"Les ascenseurs des deux quais ({noms}) sont hors service : faire demi-tour "
             "à la station suivante ne permet pas de sortir."
         )
-    for indispo in hors_station:
-        raisons.append(
-            f"Pour l'ascenseur n°{indispo.code_equipement}, l'exploitant n'indique pas "
-            f"d'alternative dans la station : « {indispo.consequence} »"
-        )
+    # Un ascenseur hors des quais (mezzanine -> rue…) sans solution dans la station.
+    for indispo in hors_quai:
+        if alternative_hors_station(indispo.consequence):
+            raisons.append(
+                f"Pour l'ascenseur n°{indispo.code_equipement}, l'exploitant n'indique pas "
+                f"d'alternative dans la station : « {indispo.consequence} »"
+            )
     if raisons:
         return SANS_ACCES, raisons
-    if directions:
-        terminus = next(iter(directions.values()))
+    autres_raisons = [
+        f"Le quai direction {terminus} reste desservi par "
+        + ("l'ascenseur" if len(autres) == 1 else "les ascenseurs")
+        + " n°"
+        + ", ".join(map(str, autres))
+        + ", déjà vu sur ce quai."
+        for terminus, autres in desservis
+    ]
+    if bloques:
         return DEMI_TOUR, [
-            f"Pas d'ascenseur depuis le quai direction {terminus} : il faut aller à la station "
-            "suivante et revenir pour sortir par le quai opposé."
-        ]
+            f"Pas d'ascenseur depuis le quai direction {bloques[0]} : il faut aller à la "
+            "station suivante et revenir pour sortir par le quai opposé."
+        ] + autres_raisons
+    if autres_raisons:
+        return GENE, autres_raisons
     return GENE, [
         "Ascenseur hors service sur un accès, une correspondance ou un parc relais, "
         "et non sur un quai."
+    ]
+
+
+def _quai_unique(
+    ascenseurs: list[Indisponibilite], connus: dict[str, set[int]]
+) -> tuple[str, list[str]]:
+    """Station à quai central : tous les ascenseurs de quai desservent le même quai."""
+    hors_service = {i.code_equipement for i in ascenseurs}
+    de_quai = {i.code_equipement for i in ascenseurs if direction_quai(i.equipement)}
+    hors_quai = [i for i in ascenseurs if not direction_quai(i.equipement)]
+    raisons = [
+        f"Pour l'ascenseur n°{i.code_equipement}, l'exploitant n'indique pas "
+        f"d'alternative dans la station : « {i.consequence} »"
+        for i in hors_quai
+        if alternative_hors_station(i.consequence)
+    ]
+    if de_quai:
+        autres = sorted(set().union(*connus.values(), de_quai) - hors_service)
+        if not autres:
+            raisons.insert(
+                0,
+                "L'ascenseur du quai est hors service, et ce quai unique dessert les deux sens : "
+                "faire demi-tour ne permet pas de sortir.",
+            )
+        else:
+            return (
+                (SANS_ACCES, raisons)
+                if raisons
+                else (
+                    GENE,
+                    [f"Le quai reste desservi par l'ascenseur n°{', '.join(map(str, autres))}."],
+                )
+            )
+    if raisons:
+        return SANS_ACCES, raisons
+    return GENE, [
+        "Ascenseur hors service sur un accès, une correspondance ou un parc relais, "
+        "et non sur le quai."
     ]

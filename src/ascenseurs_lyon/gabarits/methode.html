@@ -54,8 +54,10 @@
   <p>La base ne contient pas la liste complète des ascenseurs de chaque station. Une station est signalée « sans accès en ascenseur » dans deux cas :</p>
   <ul>
     <li><strong>les ascenseurs des deux quais</strong> (directions opposées) sont hors service en même temps. La solution habituelle (aller à la station suivante et revenir par l'autre quai) ne fonctionne plus ;</li>
-    <li><strong>l'alternative indiquée par l'exploitant</strong> pour un ascenseur passe par une autre station (bus) ou est déclarée impossible.</li>
+    <li>un ascenseur <strong>hors des quais</strong> (entre la mezzanine et la rue, par exemple) est hors service et l'alternative indiquée par l'exploitant passe par une autre station (bus) ou est déclarée impossible ;</li>
+    <li>la station n'a <strong>qu'un quai pour les deux sens</strong> et son ascenseur est hors service : faire demi-tour ne sert à rien.</li>
   </ul>
+  <p>Elle part du principe qu'une station de métro a un ascenseur par quai : quand un seul quai est touché, la station est classée « demi-tour », même si l'exploitant propose un bus. Le site retient aussi chaque ascenseur déjà vu en panne : si deux ascenseurs différents sont connus sur un même quai, la panne de l'un ne bloque pas ce quai.</p>
   <p>Cette détection automatique peut se tromper si une station possède d'autres ascenseurs que ceux en panne. Quand l'inventaire complet des ascenseurs d'une station est renseigné dans le référentiel du site, le calcul devient exact et la mention « détection automatique » disparaît.</p>
   <p>Les escaliers mécaniques ne sont pas pris en compte dans ce calcul : ils ne permettent pas un accès en fauteuil roulant. Leurs pannes restent bien sûr listées.</p>
 </section>

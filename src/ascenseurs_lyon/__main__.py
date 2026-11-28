@@ -6,7 +6,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from . import FUSEAU, arrets, historique, site, source
+from . import FUSEAU, arrets, equipements, historique, site, source
 from .stations import SANS_ACCES, charger_lignes, charger_referentiel, etats_stations
 
 VAR_IDENTIFIANT = "DATAGRANDLYON_IDENTIFIANT"
@@ -50,11 +50,15 @@ def collecter(args) -> int:
     manuel = charger_referentiel(chemin)
     auto, messages = _lignes_automatiques(args, alertes, manuel, maintenant)
     referentiel = arrets.completer_referentiel(manuel, auto)
+    connus = equipements.inventaire(hist.indisponibilites)
     sans_acces = sum(
-        1 for e in etats_stations(hist.en_cours, referentiel) if e.niveau == SANS_ACCES
+        1
+        for e in etats_stations(hist.en_cours, referentiel, equipements.quais_connus(connus))
+        if e.niveau == SANS_ACCES
     )
     historique.ajouter_collecte(hist, maintenant, sans_acces)
     historique.enregistrer(hist, args.donnees, alertes)
+    equipements.enregistrer(connus, args.donnees)
 
     print(f"Collecte du {maintenant:%d/%m/%Y %H:%M} : {len(alertes)} équipements hors service.")
     print(bilan.resume())

@@ -69,6 +69,12 @@ couleur = "#992358"
 # -> rue). Quand l'inventaire est renseigné et COMPLET, la station est évaluée de façon
 # exacte ; sinon, la détection automatique (moins sûre) s'applique.
 #
+# `quai_unique = true` : un seul quai (central) dessert les deux sens. Faire demi-tour ne
+# permet donc pas de sortir quand son ascenseur est en panne.
+#
+# Les ascenseurs déjà vus en panne, avec le quai déduit de leur localisation, sont listés
+# dans data/equipements.json (fichier généré par la collecte) : utile pour écrire `quais`.
+#
 # Exemple (à vérifier sur le plan de la station avant de l'activer) :
 #
 #   [stations.58.quais]
@@ -146,6 +152,12 @@ lignes = ["D"]
 [stations.74]
 nom = "Grange Blanche"
 lignes = ["D"]
+# Quai central pour les deux sens : demi-tour impossible.
+quai_unique = true
+
+# 741 : quai central <-> surface. 743 : mezzanine <-> tramway T2 (hors du trajet du quai).
+[stations.74.quais]
+"quai central (deux sens)" = [741]
 
 [stations.75]
 nom = "Monplaisir Lumière"
