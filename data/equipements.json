@@ -11,7 +11,7 @@
      "quai": "Vaulx-en-Velin La Soie",
      "nb_pannes": 1,
      "premiere_panne": "2026-11-21T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     },
     {
      "code": 1801,
@@ -29,7 +29,7 @@
      "quai": "Vaulx-en-Velin La Soie",
      "nb_pannes": 1,
      "premiere_panne": "2026-11-13T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     }
    ]
   },
@@ -43,7 +43,7 @@
      "quai": "Perrache",
      "nb_pannes": 1,
      "premiere_panne": "2026-05-22T00:00+02:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     }
    ]
   },
@@ -65,13 +65,22 @@
    "nom": "Hôtel de Ville L. Pradel",
    "equipements": [
     {
+     "code": 242,
+     "type": "ASCENSEUR",
+     "libelle": "direction Vaulx-en-Velin La Soie, correspondance ligne A / ligne C direction Cuire, accès Mairie Annexe",
+     "quai": "Vaulx-en-Velin La Soie",
+     "nb_pannes": 1,
+     "premiere_panne": "2026-11-29T00:00+01:00",
+     "derniere_observation": "2026-11-30T00:09+01:00"
+    },
+    {
      "code": 2401,
      "type": "ESCALIER",
      "libelle": "du quai direction Perrache jusqu'à la sortie Opéra",
      "quai": "Perrache",
      "nb_pannes": 1,
      "premiere_panne": "2026-11-29T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     }
    ]
   },
@@ -85,16 +94,16 @@
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-11-26T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     },
     {
      "code": 2607,
      "type": "ESCALIER",
      "libelle": "du quai central jusqu'à la mezzanine sud (côté Antonin Poncet)",
      "quai": null,
-     "nb_pannes": 1,
+     "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     },
     {
      "code": 2608,
@@ -117,7 +126,7 @@
      "quai": "Vaulx-en-Velin La Soie",
      "nb_pannes": 1,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     }
    ]
   },
@@ -131,7 +140,7 @@
      "quai": "Charpennes",
      "nb_pannes": 1,
      "premiere_panne": "2026-03-03T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     }
    ]
   },
@@ -154,7 +163,7 @@
      "quai": "Charpennes",
      "nb_pannes": 1,
      "premiere_panne": "2026-11-29T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     },
     {
      "code": 4206,
@@ -195,7 +204,7 @@
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-10-01T00:00+02:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     }
    ]
   },
@@ -223,7 +232,7 @@
      "quai": "Charpennes",
      "nb_pannes": 1,
      "premiere_panne": "2026-11-03T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     },
     {
      "code": 4602,
@@ -232,7 +241,7 @@
      "quai": "Charpennes",
      "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     }
    ]
   },
@@ -246,7 +255,7 @@
      "quai": "Charpennes",
      "nb_pannes": 1,
      "premiere_panne": "2026-11-23T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     },
     {
      "code": 4701,
@@ -255,7 +264,7 @@
      "quai": "St-Genis-Laval Hôpital Lyon Sud",
      "nb_pannes": 1,
      "premiere_panne": "2026-03-03T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     },
     {
      "code": 4702,
@@ -264,7 +273,7 @@
      "quai": "Charpennes",
      "nb_pannes": 1,
      "premiere_panne": "2026-09-21T00:00+02:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     }
    ]
   },
@@ -278,7 +287,7 @@
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-11-29T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     },
     {
      "code": 4802,
@@ -287,7 +296,7 @@
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-10-31T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     },
     {
      "code": 4803,
@@ -296,7 +305,7 @@
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     }
    ]
   },
@@ -317,9 +326,9 @@
      "type": "ESCALIER",
      "libelle": "entre la mezzanine supérieure et la place Anatole France côté rue de la République",
      "quai": null,
-     "nb_pannes": 1,
+     "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     },
     {
      "code": 5107,
@@ -342,7 +351,7 @@
      "quai": "Cuire",
      "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     },
     {
      "code": 572,
@@ -351,7 +360,7 @@
      "quai": "Hôtel de Ville",
      "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     },
     {
      "code": 5701,
@@ -360,7 +369,7 @@
      "quai": "Cuire",
      "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     },
     {
      "code": 5702,
@@ -369,7 +378,7 @@
      "quai": "Hôtel de Ville",
      "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     }
    ]
   },
@@ -383,7 +392,7 @@
      "quai": "Cuire",
      "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     },
     {
      "code": 582,
@@ -392,7 +401,7 @@
      "quai": "Hôtel de Ville",
      "nb_pannes": 1,
      "premiere_panne": "2026-09-09T00:00+02:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     },
     {
      "code": 5801,
@@ -401,7 +410,7 @@
      "quai": "Cuire",
      "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     }
    ]
   },
@@ -415,7 +424,7 @@
      "quai": "Gare de Vaise",
      "nb_pannes": 1,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     },
     {
      "code": 7302,
@@ -424,7 +433,7 @@
      "quai": "Gare de Vénissieux",
      "nb_pannes": 1,
      "premiere_panne": "2026-01-09T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     }
    ]
   },
@@ -438,7 +447,7 @@
      "quai": null,
      "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     },
     {
      "code": 7402,
@@ -447,7 +456,7 @@
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-11-27T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     }
    ]
   },
@@ -470,7 +479,7 @@
      "quai": "Gare de Vaise",
      "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     }
    ]
   },
@@ -539,7 +548,7 @@
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-08-12T00:00+02:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     }
    ]
   },
@@ -567,7 +576,16 @@
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-11-26T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
+    },
+    {
+     "code": 8408,
+     "type": "ESCALIER",
+     "libelle": "de la mezzanine sud (côté Point Contact) jusqu'à la sortie place de Paris",
+     "quai": null,
+     "nb_pannes": 1,
+     "premiere_panne": "2026-11-29T00:00+01:00",
+     "derniere_observation": "2026-11-30T00:09+01:00"
     }
    ]
   },
@@ -581,7 +599,7 @@
      "quai": null,
      "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     }
    ]
   },
@@ -595,7 +613,7 @@
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-11-29T00:00+01:00",
-     "derniere_observation": "2026-11-29T15:16+01:00"
+     "derniere_observation": "2026-11-30T00:09+01:00"
     }
    ]
   }
