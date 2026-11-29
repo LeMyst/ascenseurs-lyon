@@ -11,7 +11,7 @@
      "quai": "Vaulx-en-Velin La Soie",
      "nb_pannes": 1,
      "premiere_panne": "2026-11-21T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T04:45+01:00"
     },
     {
      "code": 1801,
@@ -29,7 +29,7 @@
      "quai": "Vaulx-en-Velin La Soie",
      "nb_pannes": 1,
      "premiere_panne": "2026-11-13T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T04:45+01:00"
     }
    ]
   },
@@ -43,7 +43,7 @@
      "quai": "Perrache",
      "nb_pannes": 1,
      "premiere_panne": "2026-05-22T00:00+02:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T04:45+01:00"
     }
    ]
   },
@@ -71,7 +71,7 @@
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-11-26T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T04:45+01:00"
     },
     {
      "code": 2607,
@@ -94,7 +94,7 @@
      "quai": "Vaulx-en-Velin La Soie",
      "nb_pannes": 1,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T04:45+01:00"
     }
    ]
   },
@@ -108,7 +108,7 @@
      "quai": "Charpennes",
      "nb_pannes": 1,
      "premiere_panne": "2026-03-03T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T04:45+01:00"
     }
    ]
   },
@@ -131,7 +131,7 @@
      "quai": "Charpennes",
      "nb_pannes": 1,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T04:45+01:00"
     },
     {
      "code": 4207,
@@ -154,7 +154,7 @@
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-10-01T00:00+02:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T04:45+01:00"
     }
    ]
   },
@@ -182,7 +182,7 @@
      "quai": "Charpennes",
      "nb_pannes": 1,
      "premiere_panne": "2026-11-03T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T04:45+01:00"
     },
     {
      "code": 4602,
@@ -205,7 +205,7 @@
      "quai": "Charpennes",
      "nb_pannes": 1,
      "premiere_panne": "2026-11-23T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T04:45+01:00"
     },
     {
      "code": 4701,
@@ -214,7 +214,7 @@
      "quai": "St-Genis-Laval Hôpital Lyon Sud",
      "nb_pannes": 1,
      "premiere_panne": "2026-03-03T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T04:45+01:00"
     },
     {
      "code": 4702,
@@ -223,7 +223,7 @@
      "quai": "Charpennes",
      "nb_pannes": 1,
      "premiere_panne": "2026-09-21T00:00+02:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T04:45+01:00"
     }
    ]
   },
@@ -237,7 +237,7 @@
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-10-31T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T04:45+01:00"
     },
     {
      "code": 4803,
@@ -246,7 +246,7 @@
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T04:45+01:00"
     }
    ]
   },
@@ -260,7 +260,7 @@
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T04:45+01:00"
     },
     {
      "code": 5105,
@@ -333,7 +333,7 @@
      "quai": "Hôtel de Ville",
      "nb_pannes": 1,
      "premiere_panne": "2026-09-09T00:00+02:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T04:45+01:00"
     },
     {
      "code": 5801,
@@ -356,7 +356,7 @@
      "quai": "Gare de Vaise",
      "nb_pannes": 1,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T04:45+01:00"
     },
     {
      "code": 7302,
@@ -365,7 +365,7 @@
      "quai": "Gare de Vénissieux",
      "nb_pannes": 1,
      "premiere_panne": "2026-01-09T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T04:45+01:00"
     }
    ]
   },
@@ -388,7 +388,7 @@
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-11-27T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T04:45+01:00"
     }
    ]
   },
@@ -471,7 +471,7 @@
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-08-12T00:00+02:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T04:45+01:00"
     }
    ]
   },
@@ -499,7 +499,7 @@
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-11-26T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T04:45+01:00"
     }
    ]
   },
