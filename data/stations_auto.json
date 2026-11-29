@@ -1,0 +1,22 @@
+{
+ "description": "Fichier généré par la collecte : lignes des stations absentes de stations.toml, déduites du jeu « Points d'arrêt du réseau Transports en Commun Lyonnais » (SYTRAL Mobilités), disponible sous Licence Ouverte. stations.toml est prioritaire.",
+ "source": "https://data.grandlyon.com/portail/fr/jeux-de-donnees/points-arret-reseau-transports-commun-lyonnais/info",
+ "licence": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
+ "stations": {
+  "24": {
+   "nom": "Hôtel de Ville L. Pradel",
+   "lignes": [
+    "A",
+    "C"
+   ],
+   "maj": "2026-11-29T15:16+01:00"
+  },
+  "97": {
+   "nom": "Manufacture Montluc",
+   "lignes": [
+    "T4"
+   ],
+   "maj": "2026-11-29T15:16+01:00"
+  }
+ }
+}

@@ -11,7 +11,7 @@
      "quai": "Vaulx-en-Velin La Soie",
      "nb_pannes": 1,
      "premiere_panne": "2026-11-21T00:00+01:00",
-     "derniere_observation": "2026-11-29T04:45+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     },
     {
      "code": 1801,
@@ -29,7 +29,7 @@
      "quai": "Vaulx-en-Velin La Soie",
      "nb_pannes": 1,
      "premiere_panne": "2026-11-13T00:00+01:00",
-     "derniere_observation": "2026-11-29T04:45+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     }
    ]
   },
@@ -43,7 +43,7 @@
      "quai": "Perrache",
      "nb_pannes": 1,
      "premiere_panne": "2026-05-22T00:00+02:00",
-     "derniere_observation": "2026-11-29T04:45+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     }
    ]
   },
@@ -61,6 +61,20 @@
     }
    ]
   },
+  "24": {
+   "nom": "Hôtel de Ville L. Pradel",
+   "equipements": [
+    {
+     "code": 2401,
+     "type": "ESCALIER",
+     "libelle": "du quai direction Perrache jusqu'à la sortie Opéra",
+     "quai": "Perrache",
+     "nb_pannes": 1,
+     "premiere_panne": "2026-11-29T00:00+01:00",
+     "derniere_observation": "2026-11-29T15:16+01:00"
+    }
+   ]
+  },
   "26": {
    "nom": "Bellecour",
    "equipements": [
@@ -71,7 +85,7 @@
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-11-26T00:00+01:00",
-     "derniere_observation": "2026-11-29T04:45+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     },
     {
      "code": 2607,
@@ -81,6 +95,15 @@
      "nb_pannes": 1,
      "premiere_panne": "2026-11-28T00:00+01:00",
      "derniere_observation": "2026-11-28T23:01+01:00"
+    },
+    {
+     "code": 2608,
+     "type": "ESCALIER",
+     "libelle": "de la mezzanine sud (côté Antonin Poncet) jusqu'à la sortie place Antonin Poncet (face à la Poste)",
+     "quai": null,
+     "nb_pannes": 1,
+     "premiere_panne": "2026-11-29T00:00+01:00",
+     "derniere_observation": "2026-11-29T15:16+01:00"
     }
    ]
   },
@@ -94,7 +117,7 @@
      "quai": "Vaulx-en-Velin La Soie",
      "nb_pannes": 1,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-29T04:45+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     }
    ]
   },
@@ -108,7 +131,7 @@
      "quai": "Charpennes",
      "nb_pannes": 1,
      "premiere_panne": "2026-03-03T00:00+01:00",
-     "derniere_observation": "2026-11-29T04:45+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     }
    ]
   },
@@ -123,6 +146,15 @@
      "nb_pannes": 1,
      "premiere_panne": "2026-11-28T00:00+01:00",
      "derniere_observation": "2026-11-28T23:01+01:00"
+    },
+    {
+     "code": 4204,
+     "type": "ESCALIER",
+     "libelle": "du quai direction Charpennes jusqu'à la mezzanine niveau centre commercial",
+     "quai": "Charpennes",
+     "nb_pannes": 1,
+     "premiere_panne": "2026-11-29T00:00+01:00",
+     "derniere_observation": "2026-11-29T15:16+01:00"
     },
     {
      "code": 4206,
@@ -148,13 +180,22 @@
    "nom": "Saxe - Gambetta",
    "equipements": [
     {
+     "code": 4402,
+     "type": "ESCALIER",
+     "libelle": "du quai direction Charpennes jusqu'à la mezzanine nord (niveau ligne D direction Gare de Vaise)",
+     "quai": "Charpennes",
+     "nb_pannes": 1,
+     "premiere_panne": "2026-11-29T00:00+01:00",
+     "derniere_observation": "2026-11-29T15:16+01:00"
+    },
+    {
      "code": 4406,
      "type": "ESCALIER",
      "libelle": "de la mezzanine sud jusqu'à la sortie avenue Jean Jaurès",
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-10-01T00:00+02:00",
-     "derniere_observation": "2026-11-29T04:45+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     }
    ]
   },
@@ -166,9 +207,9 @@
      "type": "ASCENSEUR",
      "libelle": "direction Charpennes et accès place Jean Macé",
      "quai": "Charpennes",
-     "nb_pannes": 1,
+     "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-28T15:55+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     }
    ]
   },
@@ -182,16 +223,16 @@
      "quai": "Charpennes",
      "nb_pannes": 1,
      "premiere_panne": "2026-11-03T00:00+01:00",
-     "derniere_observation": "2026-11-29T04:45+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     },
     {
      "code": 4602,
      "type": "ESCALIER",
      "libelle": "du quai direction Charpennes jusqu'à la sortie avenue Jean Jaures",
      "quai": "Charpennes",
-     "nb_pannes": 1,
+     "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     }
    ]
   },
@@ -205,7 +246,7 @@
      "quai": "Charpennes",
      "nb_pannes": 1,
      "premiere_panne": "2026-11-23T00:00+01:00",
-     "derniere_observation": "2026-11-29T04:45+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     },
     {
      "code": 4701,
@@ -214,7 +255,7 @@
      "quai": "St-Genis-Laval Hôpital Lyon Sud",
      "nb_pannes": 1,
      "premiere_panne": "2026-03-03T00:00+01:00",
-     "derniere_observation": "2026-11-29T04:45+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     },
     {
      "code": 4702,
@@ -223,7 +264,7 @@
      "quai": "Charpennes",
      "nb_pannes": 1,
      "premiere_panne": "2026-09-21T00:00+02:00",
-     "derniere_observation": "2026-11-29T04:45+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     }
    ]
   },
@@ -231,13 +272,22 @@
    "nom": "Stade de Gerland Le LOU",
    "equipements": [
     {
+     "code": 482,
+     "type": "ASCENSEUR",
+     "libelle": "correspondance entre la mezzanine et le quai direction Charpennes",
+     "quai": null,
+     "nb_pannes": 1,
+     "premiere_panne": "2026-11-29T00:00+01:00",
+     "derniere_observation": "2026-11-29T15:16+01:00"
+    },
+    {
      "code": 4802,
      "type": "ESCALIER",
      "libelle": "de la mezzanine niveau Point Contact jusqu'au quai direction Charpennes",
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-10-31T00:00+01:00",
-     "derniere_observation": "2026-11-29T04:45+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     },
     {
      "code": 4803,
@@ -246,7 +296,7 @@
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-29T04:45+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     }
    ]
   },
@@ -270,6 +320,15 @@
      "nb_pannes": 1,
      "premiere_panne": "2026-11-28T00:00+01:00",
      "derniere_observation": "2026-11-28T23:01+01:00"
+    },
+    {
+     "code": 5107,
+     "type": "ESCALIER",
+     "libelle": "entre la mezzanine supérieure et la place Anatole France côté rue Voltaire",
+     "quai": null,
+     "nb_pannes": 1,
+     "premiere_panne": "2026-11-29T00:00+01:00",
+     "derniere_observation": "2026-11-29T15:16+01:00"
     }
    ]
   },
@@ -281,36 +340,36 @@
      "type": "ASCENSEUR",
      "libelle": "direction Cuire, correspondance avec le quai direction Hôtel de Ville, et accès Bd de la Croix Rousse",
      "quai": "Cuire",
-     "nb_pannes": 1,
+     "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     },
     {
      "code": 572,
      "type": "ASCENSEUR",
      "libelle": "direction Hôtel de Ville, correspondance avec le quai direction Cuire",
      "quai": "Hôtel de Ville",
-     "nb_pannes": 1,
+     "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     },
     {
      "code": 5701,
      "type": "ESCALIER",
      "libelle": "du quai direction Cuire jusqu'à la mezzanine",
      "quai": "Cuire",
-     "nb_pannes": 1,
+     "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     },
     {
      "code": 5702,
      "type": "ESCALIER",
      "libelle": "du quai direction Hôtel de Ville jusqu'à la mezzanine",
      "quai": "Hôtel de Ville",
-     "nb_pannes": 1,
+     "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     }
    ]
   },
@@ -322,9 +381,9 @@
      "type": "ASCENSEUR",
      "libelle": "direction Cuire, accès Bd des Canuts",
      "quai": "Cuire",
-     "nb_pannes": 1,
+     "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     },
     {
      "code": 582,
@@ -333,16 +392,16 @@
      "quai": "Hôtel de Ville",
      "nb_pannes": 1,
      "premiere_panne": "2026-09-09T00:00+02:00",
-     "derniere_observation": "2026-11-29T04:45+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     },
     {
      "code": 5801,
      "type": "ESCALIER",
      "libelle": "du quai direction Cuire jusqu'à la sortie angle rue Hénon / boulevard des Canuts",
      "quai": "Cuire",
-     "nb_pannes": 1,
+     "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     }
    ]
   },
@@ -356,7 +415,7 @@
      "quai": "Gare de Vaise",
      "nb_pannes": 1,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-29T04:45+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     },
     {
      "code": 7302,
@@ -365,7 +424,7 @@
      "quai": "Gare de Vénissieux",
      "nb_pannes": 1,
      "premiere_panne": "2026-01-09T00:00+01:00",
-     "derniere_observation": "2026-11-29T04:45+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     }
    ]
   },
@@ -377,9 +436,9 @@
      "type": "ASCENSEUR",
      "libelle": "correspondance entre la mezzanine et le tramway T2",
      "quai": null,
-     "nb_pannes": 1,
+     "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     },
     {
      "code": 7402,
@@ -388,7 +447,7 @@
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-11-27T00:00+01:00",
-     "derniere_observation": "2026-11-29T04:45+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     }
    ]
   },
@@ -396,13 +455,22 @@
    "nom": "Monplaisir Lumière",
    "equipements": [
     {
+     "code": 751,
+     "type": "ASCENSEUR",
+     "libelle": "direction Gare de Vaise, accès cours Albert Thomas",
+     "quai": "Gare de Vaise",
+     "nb_pannes": 1,
+     "premiere_panne": "2026-11-29T00:00+01:00",
+     "derniere_observation": "2026-11-29T15:16+01:00"
+    },
+    {
      "code": 7501,
      "type": "ESCALIER",
      "libelle": "du quai direction Gare de Vaise jusqu'à la sortie place Ambroise Courtois",
      "quai": "Gare de Vaise",
-     "nb_pannes": 1,
+     "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     }
    ]
   },
@@ -453,7 +521,7 @@
      "quai": "Gare de Vaise",
      "nb_pannes": 1,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-28T15:55+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     },
     {
      "code": 828,
@@ -471,7 +539,7 @@
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-08-12T00:00+02:00",
-     "derniere_observation": "2026-11-29T04:45+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     }
    ]
   },
@@ -499,7 +567,7 @@
      "quai": null,
      "nb_pannes": 1,
      "premiere_panne": "2026-11-26T00:00+01:00",
-     "derniere_observation": "2026-11-29T04:45+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
     }
    ]
   },
@@ -511,9 +579,23 @@
      "type": "ASCENSEUR",
      "libelle": "Liaison entre les quais arrivée et départ et le Boulevard Laurent Bonnevay",
      "quai": null,
-     "nb_pannes": 1,
+     "nb_pannes": 2,
      "premiere_panne": "2026-11-28T00:00+01:00",
-     "derniere_observation": "2026-11-28T23:01+01:00"
+     "derniere_observation": "2026-11-29T15:16+01:00"
+    }
+   ]
+  },
+  "97": {
+   "nom": "Manufacture Montluc",
+   "equipements": [
+    {
+     "code": 9701,
+     "type": "ESCALIER",
+     "libelle": "Liaison entre les quais d'arrivée et de départ",
+     "quai": null,
+     "nb_pannes": 1,
+     "premiere_panne": "2026-11-29T00:00+01:00",
+     "derniere_observation": "2026-11-29T15:16+01:00"
     }
    ]
   }
