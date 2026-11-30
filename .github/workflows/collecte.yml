@@ -2,11 +2,17 @@ name: Collecte et publication
 
 on:
   schedule:
-    # Quatre collectes par jour. GitHub utilise l'heure UTC : 6 h 17, 12 h 17, 18 h 17 et
-    # 0 h 17 à Lyon en hiver (une heure de plus en été). Les horaires ne sont pas garantis
-    # à la minute près, ce qui n'a pas d'importance pour un historique.
-    - cron: "17 5,11,17,23 * * *"
-  workflow_dispatch: # bouton « Run workflow » pour lancer une collecte à la main
+    # Secours seulement : le rythme normal (toutes les 30 minutes, de 8 h à minuit) vient d'un
+    # déclencheur externe, voir README.md. Les horaires de GitHub (UTC, ici 9 h 17, 14 h 17 et
+    # 19 h 17 à Lyon en hiver) ont souvent plusieurs heures de retard.
+    - cron: "17 8,13,18 * * *"
+  # Appelé par le déclencheur externe, et bouton « Run workflow » pour une collecte à la main.
+  workflow_dispatch:
+    inputs:
+      forcer:
+        description: "Collecter même entre minuit et 8 h (le flux est alors peu fiable)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -19,12 +25,39 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # La nuit, des équipements en panne disparaissent du flux et des escaliers à l'arrêt y
+  # apparaissent : pas de relevé entre minuit et 8 h (heure de Lyon), même en retard.
+  plage:
+    runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      continuer: ${{ steps.heure.outputs.continuer }}
+    steps:
+      - id: heure
+        env:
+          EVENEMENT: ${{ github.event_name }}
+          FORCER: ${{ inputs.forcer }}
+        run: |
+          heure=$(TZ=Europe/Paris date +%-H)
+          if [ "$EVENEMENT" = "push" ] || [ "$FORCER" = "true" ] || [ "$heure" -ge 8 ]; then
+            echo "continuer=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Il est $heure h à Lyon : pas de relevé entre minuit et 8 h."
+            echo "continuer=false" >> "$GITHUB_OUTPUT"
+          fi
+
   collecte:
+    needs: plage
+    if: needs.plage.outputs.continuer == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write # pour enregistrer les données dans le dépôt
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Dernier état de main, et non le commit du déclenchement : une exécution mise en
+          # attente repartirait sinon d'un historique périmé.
+          ref: main
 
       - uses: actions/setup-python@v7
         with:

@@ -1,7 +1,7 @@
 from datetime import timedelta
 
-from ascenseurs_lyon.historique import Historique, ajouter_collecte, appliquer_releve
-from ascenseurs_lyon.site import date_longue, duree, ecart, generer
+from ascenseurs_lyon.historique import Collecte, Historique, ajouter_collecte, appliquer_releve
+from ascenseurs_lyon.site import collectes_affichees, date_longue, duree, ecart, generer
 from ascenseurs_lyon.stations import charger_lignes
 from ascenseurs_lyon.stats import calculer
 
@@ -42,6 +42,30 @@ def test_statistiques(releve):
     assert s.plus_longues[0].code_equipement == 7302  # Laennec, depuis le 9 janvier 2026
 
 
+def test_collectes_affichees():
+    maintenant = heure("2026-12-20T12:00")
+    # Toutes les 30 minutes, de 8 h à 23 h 30, sur 20 jours.
+    toutes = [
+        Collecte(heure(f"2026-12-{jour:02d}T{h:02d}:{minute:02d}"), 1, 2, 0)
+        for jour in range(1, 21)
+        for h in range(8, 24)
+        for minute in (0, 30)
+        if (jour, h, minute) <= (20, 12, 0)
+    ]
+    affichees = collectes_affichees(toutes, maintenant)
+    limite = maintenant - timedelta(days=7)
+    recentes = [c for c in affichees if c.horodatage >= limite]
+    anciennes = [c for c in affichees if c.horodatage < limite]
+    assert recentes == [c for c in toutes if c.horodatage >= limite]
+    assert len(anciennes) == 13  # du 1er au 13 décembre
+    assert anciennes[0].horodatage == heure("2026-12-01T23:30")  # la dernière du jour
+    assert anciennes[-1].horodatage == heure("2026-12-13T11:30")
+    assert affichees == sorted(affichees, key=lambda c: c.horodatage)
+    assert collectes_affichees([], maintenant) == []
+    # Après une longue interruption, il reste une collecte par jour.
+    assert collectes_affichees(toutes, heure("2027-12-01T00:00"))[-1] == toutes[-1]
+
+
 def test_generation_du_site(releve, referentiel, tmp_path):
     h = _historique(releve)
     lignes = charger_lignes(RACINE / "data" / "stations.toml")
@@ -68,6 +92,10 @@ def test_generation_du_site(releve, referentiel, tmp_path):
 
     stats_page = (tmp_path / "statistiques.html").read_text(encoding="utf-8")
     assert "<svg" in stats_page
+    for page in ("index.html", "methode.html"):
+        texte = (tmp_path / page).read_text(encoding="utf-8")
+        assert "toutes les 30&nbsp;minutes, de 8&nbsp;h à minuit" in texte
+        assert "quatre fois par jour, vers" not in texte
 
 
 def _texte_visible(html: str) -> str:

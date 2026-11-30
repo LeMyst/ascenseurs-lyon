@@ -41,7 +41,14 @@ La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PAS
   chronologie des annonces, graphique SVG.
 - `data/` : `indisponibilites.json` (source de vérité de l'historique), `stations_auto.json`, `collectes.csv`,
   `dernier_releve.json`, `stations.toml` (lignes, couleurs, stations, inventaires facultatifs).
-- `.github/workflows/collecte.yml` : collecte 4 fois par jour, commit de `data/`, publication.
+- `.github/workflows/collecte.yml` : collecte toutes les 30 minutes de 8 h à minuit, lancée par un
+  déclencheur externe (`workflow_dispatch`, voir `README.md`), commit de `data/`, publication. Le
+  `schedule` de GitHub, souvent en retard de plusieurs heures, n'est qu'un secours.
+- Pas de collecte entre minuit et 8 h (heure de Lyon), sauf entrée `forcer` : le flux est alors
+  trompeur (équipements en panne qui disparaissent, escaliers à l'arrêt). Le job `plage` s'en
+  charge. Ne pas élargir la plage sans revoir les règles d'épisode.
+- Le graphique et le tableau des statistiques ne gardent qu'une collecte par jour au-delà de
+  7 jours (`site.collectes_affichees`) ; `collectes.csv` reste complet.
 
 ## Règles métier (ne pas casser sans en discuter)
 

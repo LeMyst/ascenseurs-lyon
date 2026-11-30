@@ -18,7 +18,7 @@ disponible sous [Licence Mobilités](https://data.grandlyon.com/portail/fr/asset
 ## Fonctionnement
 
 ```
-4 fois par jour (GitHub Actions)
+Toutes les 30 minutes, de 8 h à minuit (GitHub Actions, déclencheur externe)
   └─ collecter : télécharge le flux SYTRAL (équipements hors service à cet instant)
                  compare avec l'historique et met à jour data/
                  enregistre les données dans le dépôt (commit)
@@ -46,6 +46,21 @@ git garde aussi chaque relevé brut (`data/dernier_releve.json`).
 4. **GitHub Pages** : *Settings → Pages → Build and deployment → Source : GitHub Actions*.
 5. **Première collecte** : onglet *Actions → Collecte et publication → Run workflow*.
    Le site est publié à l'adresse `https://<compte>.github.io/<dépôt>/`.
+
+6. **Déclencheur externe.** GitHub retarde ou saute souvent ses tâches planifiées. Un service de
+   planification appelle donc le workflow toutes les 30 minutes :
+   - créer un jeton GitHub *fine-grained* (*Settings → Developer settings → Personal access
+     tokens*), limité à ce seul dépôt, permission *Actions : Read and write*, avec une date
+     d'expiration. Il peut lancer et annuler des workflows, mais pas modifier le code. Une fois
+     expiré, il ne reste que les trois relevés de secours : prévoir son renouvellement ;
+   - créer une tâche dans un service de planification, fuseau `Europe/Paris`, toutes les 30 minutes
+     de 8 h à 23 h 30 (`*/30 8-23 * * *`) :
+     - `POST https://api.github.com/repos/<compte>/<dépôt>/actions/workflows/collecte.yml/dispatches`
+     - en-têtes `Authorization: Bearer <jeton>` et `Accept: application/vnd.github+json` ;
+     - corps `{"ref":"main"}`.
+
+   La réponse attendue est un code 2xx. Le jeton ne doit jamais figurer dans le dépôt. Entre minuit
+   et 8 h, le workflow s'arrête sans collecter, sauf si la case *forcer* est cochée à la main.
 
 Ensuite, tout est automatique. Si l'enregistrement des données échoue avec une erreur de droits,
 vérifier *Settings → Actions → General → Workflow permissions* (« Read and write permissions »).
@@ -123,8 +138,11 @@ Ces points relèvent d'une lecture attentive des textes, pas d'un avis juridique
 
 ## Limites connues
 
-- Quatre relevés par jour : une panne de quelques heures entre deux relevés n'est pas vue, et la
-  fin d'une panne est connue à quelques heures près.
+- Pas de relevé entre minuit et 8 h : une panne de nuit n'est pas vue, et une fin de nuit n'est
+  connue qu'à plusieurs heures près. En journée, la précision est de 30 minutes si le déclencheur
+  externe fonctionne ; sinon, il ne reste que les trois relevés de secours de GitHub, souvent en
+  retard.
+- Jusqu'à fin novembre 2026 : quatre relevés par jour au plus, donc des reports moins bien vus.
 - Le nombre de reports est un minimum (plusieurs changements entre deux relevés comptent pour un).
 - La date de début est fournie au jour près.
 - Les noms des actions GitHub (`actions/checkout@v7`, `actions/setup-python@v7`,

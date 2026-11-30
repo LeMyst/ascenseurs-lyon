@@ -111,6 +111,7 @@
 
 <section class="bloc" aria-labelledby="titre-evolution">
   <h2 id="titre-evolution">Évolution du nombre d'équipements hors service</h2>
+  <p>Toutes les collectes des 7&nbsp;derniers jours, puis la dernière de chaque jour.</p>
   {% if graphique %}
   <figure class="figure-graphique">
     <ul class="legende" aria-hidden="true">
@@ -126,10 +127,10 @@
   <p class="rien">Le graphique apparaîtra à partir de la deuxième collecte.</p>
   {% endif %}
   <details{% if not graphique %} open{% endif %}>
-    <summary>Voir les données de chaque collecte</summary>
+    <summary>Voir les données des collectes</summary>
     <div class="tableau-defilant" role="region" aria-labelledby="titre-collectes" tabindex="0">
     <table>
-      <caption id="titre-collectes">Équipements hors service à chaque collecte</caption>
+      <caption id="titre-collectes">Équipements hors service à chaque collecte (une seule par jour au-delà de 7&nbsp;jours)</caption>
       <thead><tr><th scope="col">Collecte</th><th scope="col">Ascenseurs</th><th scope="col">Escaliers mécaniques</th><th scope="col">Stations sans accès en ascenseur</th></tr></thead>
       <tbody>
         {% for c in collectes|reverse %}

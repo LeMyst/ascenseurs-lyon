@@ -27,6 +27,8 @@ from .stations import (
 
 #: Nom du site : volontairement neutre, sans marque.
 NOM_SITE = "Ascenseurs en panne à Lyon"
+#: Au-delà, le graphique et le tableau ne gardent qu'une collecte par jour.
+DUREE_COLLECTES_DETAILLEES = timedelta(days=7)
 #: État en temps réel publié par l'exploitant (lien simple, sans reprise de contenu).
 URL_TEMPS_REEL = (
     "https://www.tcl.fr/se-deplacer/disponibilite-des-ascenseurs-et-escaliers-mecaniques"
@@ -120,6 +122,16 @@ def pourcentage(valeur: float | None) -> str:
 
 
 # --- graphique --------------------------------------------------------------------------------
+def collectes_affichees(collectes: list[Collecte], maintenant: datetime) -> list[Collecte]:
+    """Toutes les collectes récentes, puis la dernière de chaque jour au-delà.
+
+    Sans ce tri, la page des statistiques grossirait de plus de 10 000 collectes par an.
+    """
+    limite = maintenant - DUREE_COLLECTES_DETAILLEES
+    anciennes = {c.horodatage.date(): c for c in collectes if c.horodatage < limite}
+    return [*anciennes.values(), *(c for c in collectes if c.horodatage >= limite)]
+
+
 def graphique_collectes(collectes: list[Collecte]) -> Markup | None:
     """Courbes en escalier du nombre d'équipements hors service à chaque collecte (SVG)."""
     if len(collectes) < 2:
@@ -156,6 +168,7 @@ def graphique_collectes(collectes: list[Collecte]) -> Markup | None:
         f'aria-labelledby="graphique-titre graphique-desc" preserveAspectRatio="xMidYMid meet">',
         '<title id="graphique-titre">Équipements hors service à chaque collecte</title>',
         f'<desc id="graphique-desc">Du {date_courte(debut)} au {date_courte(fin)}. '
+        "Une seule collecte par jour au-delà de 7 jours. "
         "Les valeurs détaillées figurent dans le tableau qui suit.</desc>",
     ]
     for valeur in range(0, plafond + 1, pas):
@@ -413,13 +426,14 @@ def generer(
     for station in statistiques.stations_ascenseurs:
         if station.code in referentiel:
             station.nom = referentiel[station.code].nom
+    affichees = collectes_affichees(historique.collectes, maintenant)
     ecrire(
         "statistiques.html",
         "statistiques.html",
         page="statistiques",
         stats=statistiques,
-        graphique=graphique_collectes(historique.collectes),
-        collectes=historique.collectes,
+        graphique=graphique_collectes(affichees),
+        collectes=affichees,
     )
     ecrire("methode.html", "methode.html", page="methode")
 
