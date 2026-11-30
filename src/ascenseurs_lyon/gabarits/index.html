@@ -6,7 +6,7 @@
 <p class="chapo">Ce site garde la mémoire des pannes d'ascenseurs et d'escaliers mécaniques du métro, des funiculaires et du tramway lyonnais : depuis quand un équipement est arrêté, et combien de fois sa remise en service a été repoussée.</p>
 <p class="maj">
   {% if derniere_collecte %}État relevé le <time datetime="{{ derniere_collecte|iso }}">{{ derniere_collecte|date_longue }}</time>.{% else %}Aucune collecte pour l'instant.{% endif %}
-  Les données sont relevées quatre fois par jour : avant un trajet, vérifiez l'état en temps réel sur le <a href="{{ URL_TEMPS_REEL }}">site officiel du réseau</a>.
+  Les données sont relevées en principe toutes les 30&nbsp;minutes, de 8&nbsp;h à minuit : avant un trajet, vérifiez l'état en temps réel sur le <a href="{{ URL_TEMPS_REEL }}">site officiel du réseau</a>.
 </p>
 
 <ul class="chiffres" aria-label="Chiffres clés de la dernière collecte">
