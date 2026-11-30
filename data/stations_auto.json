@@ -3,6 +3,20 @@
  "source": "https://data.grandlyon.com/portail/fr/jeux-de-donnees/points-arret-reseau-transports-commun-lyonnais/info",
  "licence": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
  "stations": {
+  "16": {
+   "nom": "Laurent Bonnevay",
+   "lignes": [
+    "A"
+   ],
+   "maj": "2026-11-30T05:16+01:00"
+  },
+  "23": {
+   "nom": "Foch",
+   "lignes": [
+    "A"
+   ],
+   "maj": "2026-11-30T05:16+01:00"
+  },
   "24": {
    "nom": "Hôtel de Ville L. Pradel",
    "lignes": [
@@ -10,6 +24,48 @@
     "C"
    ],
    "maj": "2026-11-29T15:16+01:00"
+  },
+  "25": {
+   "nom": "Cordeliers",
+   "lignes": [
+    "A"
+   ],
+   "maj": "2026-11-30T05:16+01:00"
+  },
+  "43": {
+   "nom": "Place Guichard",
+   "lignes": [
+    "B"
+   ],
+   "maj": "2026-11-30T05:16+01:00"
+  },
+  "50": {
+   "nom": "Gare d'Oullins",
+   "lignes": [
+    "B"
+   ],
+   "maj": "2026-11-30T05:16+01:00"
+  },
+  "70": {
+   "nom": "Gare de Vénissieux",
+   "lignes": [
+    "D"
+   ],
+   "maj": "2026-11-30T05:16+01:00"
+  },
+  "71": {
+   "nom": "Parilly",
+   "lignes": [
+    "D"
+   ],
+   "maj": "2026-11-30T05:16+01:00"
+  },
+  "72": {
+   "nom": "Mermoz - Pinel",
+   "lignes": [
+    "D"
+   ],
+   "maj": "2026-11-30T05:16+01:00"
   },
   "97": {
    "nom": "Manufacture Montluc",
