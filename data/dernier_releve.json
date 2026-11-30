@@ -1,5 +1,17 @@
 [
  {
+  "code_equipement": 181,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 18,
+  "nom_station": "Flachet",
+  "equipement": "direction Perrache, accès cours Emile Zola",
+  "cause": "Panne",
+  "consequence": "Pour accéder au quai : métro A direction Vaulx-en-Velin, changement de quai à Cusset. Pour sortir, poursuivre jusqu'à Gratte-ciel, faire demi-tour et utiliser l'ascenseur du quai opposé",
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-12-01T20:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
   "code_equipement": 182,
   "type_equipement": "ASCENSEUR",
   "code_station": 18,
@@ -9,19 +21,67 @@
   "consequence": "Pour accéder au quai : métro A direction Perrache, changement de quai à Gratte-ciel. Pour sortir, poursuivre jusqu'à Cusset, revenir direction Perrache et utiliser l'ascenseur du quai opposé",
   "debut_indispo": "2026-11-21T00:00+01:00",
   "fin_indispo": "2026-12-12T17:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
-  "code_equipement": 242,
+  "code_equipement": 191,
   "type_equipement": "ASCENSEUR",
-  "code_station": 24,
-  "nom_station": "Hôtel de Ville L. Pradel",
-  "equipement": "direction Vaulx-en-Velin La Soie, correspondance ligne A / ligne C direction Cuire, accès Mairie Annexe",
+  "code_station": 19,
+  "nom_station": "Gratte Ciel",
+  "equipement": "du quai direction Perrache, accès cours Emile Zola",
   "cause": "Panne",
-  "consequence": "Pour accéder au quai : métro A direction Perrache, changement de quai à Cordeliers. Pour sortir, poursuivre jusqu'à Foch, revenir direction Perrache et utiliser l'ascenseur du quai opposé",
-  "debut_indispo": "2026-11-29T00:00+01:00",
-  "fin_indispo": "2026-11-30T12:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "consequence": "Pour accéder au quai : A direction Vaulx-en-Velin, changement de quai à Flachet. Pour sortir, poursuivre jusqu'à République Villeurbanne, faire demi-tour et utiliser l'ascenseur du quai opposé",
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-12-01T17:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 212,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 21,
+  "nom_station": "Charpennes",
+  "equipement": "du quai direction Vaulx-en-Velin La Soie, correspondance ligne B direction Gare d'Oullins et accès cours Emile Zola",
+  "cause": "Panne",
+  "consequence": "Pour accéder au quai: métro A direction Perrache, changement de quai à Masséna. Pour sortir, poursuivre jusqu'à République Villeurbanne, faire demi-tour et utiliser l'ascenseur du quai opposé",
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-12-01T17:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 261,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 26,
+  "nom_station": "Bellecour",
+  "equipement": "direction Vaulx-en-Velin La Soie, correspondance ligne A direction Perrache et ligne D, direction Gare de Vénissieux ou Gare de Vaise",
+  "cause": "Panne",
+  "consequence": "Pour accéder au quai, sortez de la station par l'ascenseur 265 puis utilisez l'ascenseur 264. Pour sortir ou assurer une correspondance, empruntez les ascenseurs 264 puis 265.",
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 262,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 26,
+  "nom_station": "Bellecour",
+  "equipement": "direction Perrache, correspondance ligne D direction Gare de Vaise ou Gare de Vénissieux",
+  "cause": "Panne",
+  "consequence": "Pour accéder au quai : métro A direction Perrache, changement de quai à Ampère. Pour sortir, poursuivre jusqu'à Cordeliers, revenir direction Perrache et utiliser l'ascenseur du quai opposé",
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 263,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 26,
+  "nom_station": "Bellecour",
+  "equipement": "direction Gare de Vaise ou Gare de Vénissieux, correspondance Ligne A direction Perrache ou Vaulx-en-Velin La Soie",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 265,
@@ -33,7 +93,7 @@
   "consequence": "Pour accès et correspondances métros A et D, utiliser les autres ascenseurs en passant par la surface",
   "debut_indispo": "2026-11-30T00:00+01:00",
   "fin_indispo": "2026-12-02T17:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 412,
@@ -45,7 +105,19 @@
   "consequence": "Pour accéder à la station, prenez le C1, C2, C7 ou bus 70 jusqu'à Gare Part-dieu Viver-Merle et reprenez le métro B",
   "debut_indispo": "2026-03-03T00:00+01:00",
   "fin_indispo": "2026-12-04T17:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 442,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 44,
+  "nom_station": "Saxe - Gambetta",
+  "equipement": "direction Gare de Vaise ou Gare de Vénissieux, correspondance ligne B direction St-Genis-Laval Hôpital Lyon Sud, accès avenue Jean Jaurès",
+  "cause": "Panne",
+  "consequence": "Pour accéder au quai: D direction Gare de Vaise par l'ascenseur 443, changement de quai à Guillotière. Pour sortir: poursuivre jusqu'à Garibaldi, faire demi-tour et utiliser l'ascenseur du quai opposé",
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 462,
@@ -57,7 +129,7 @@
   "consequence": "Pour accéder au quai : métro B direction Saint-Genis-Laval, changement de quai à Debourg. Pour sortir, poursuivre jusqu'à Jean Macé, faire demi-touret utiliser l'ascenseur du quai opposé",
   "debut_indispo": "2026-11-03T00:00+01:00",
   "fin_indispo": "2026-12-09T17:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 472,
@@ -68,8 +140,8 @@
   "cause": "Entretien programmé",
   "consequence": "Pour accéder au quai : B direction Saint-Genis-Laval, changement de quai à Stade de Gerland. Pour sortir, poursuivre jusqu'à Place Jean Jaurès, faire demi-tour et utiliser l'ascenseur du quai opposé",
   "debut_indispo": "2026-11-23T00:00+01:00",
-  "fin_indispo": "2026-11-30T17:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "fin_indispo": "2026-12-01T17:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 482,
@@ -80,8 +152,8 @@
   "cause": "Panne",
   "consequence": "Pour accéder au quai, métro D direction Saint-Genis-Laval, changement de quai à Gare d'Oullins. Pour sortir, poursuivre jusqu'à Debourg, faire demi-tour et utiliser l'ascenseur du quai opposé",
   "debut_indispo": "2026-11-29T00:00+01:00",
-  "fin_indispo": "2026-11-30T17:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "fin_indispo": "2026-12-01T12:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 571,
@@ -93,7 +165,7 @@
   "consequence": null,
   "debut_indispo": "2026-11-30T00:00+01:00",
   "fin_indispo": "2027-03-30T20:30+02:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 572,
@@ -105,7 +177,7 @@
   "consequence": null,
   "debut_indispo": "2026-11-30T00:00+01:00",
   "fin_indispo": "2027-03-30T20:30+02:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 581,
@@ -117,7 +189,7 @@
   "consequence": "Pour aller direction Cuire, prenez le métro direction Hôtel de ville et changez de quai à Croix Rousse",
   "debut_indispo": "2026-11-30T00:00+01:00",
   "fin_indispo": "2027-03-30T20:30+02:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 582,
@@ -129,7 +201,103 @@
   "consequence": "Pour aller direction Hôtel de ville, prenez le métro C direction Cuire et faites demi-tour",
   "debut_indispo": "2026-09-09T00:00+02:00",
   "fin_indispo": "2027-01-31T20:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 701,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 70,
+  "nom_station": "Gare de Vénissieux",
+  "equipement": "direction Gare de Vaise, accès Gare Routière ou Gare SNCF",
+  "cause": "Panne",
+  "consequence": "Contacter un agent via une bone d'appel pour passer par le quai d'arrivée puis faire demi-tour avec la rame",
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 702,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 70,
+  "nom_station": "Gare de Vénissieux",
+  "equipement": "correspondance avec le quai de départ direction Gare de Vaise, accès Gare Routière ou Gare SNCF",
+  "cause": "Panne",
+  "consequence": "Contacter un agent via une borne d'appel située sur le quai ou dans la rame pour faire demi-tour et sortir par le quai de départ",
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 711,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 71,
+  "nom_station": "Parilly",
+  "equipement": "direction Gare de Vaise, accès rue du Marché",
+  "cause": "Panne",
+  "consequence": "Pour accéder au quai : métro D direction Gare de Vénissieux, changement de quai au terminus. Pour sortir, poursuivre jusqu'à Mermoz Pinel, faire demi-tour et utiliser l'ascenseur du quai opposé",
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 712,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 71,
+  "nom_station": "Parilly",
+  "equipement": "direction Gare de Vénissieux, accès rue de La Fontaine",
+  "cause": "Panne",
+  "consequence": "Pour accéder au quai : métro D direction Gare de Vaise, changement de quai à Mermoz-Pinel. Pour sortir, poursuivre jusqu'à Gare de Vénissieux, faire demi-tour et utiliser l'ascenseur du quai opposé",
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 722,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 72,
+  "nom_station": "Mermoz - Pinel",
+  "equipement": "direction Gare de Vénissieux, accès Bd Pinel par le plan incliné",
+  "cause": "Entretien programmé",
+  "consequence": "Pour accéder au quai : métro D direction Gare de Vaise, changement de quai à Laennec. Pour sortir, poursuivre jusqu'à Parilly, revenir direction Gare de Vaise et utiliser l'ascenseur du quai opposé",
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 731,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 73,
+  "nom_station": "Laennec",
+  "equipement": "direction Gare de Vaise, accès rue Guillaume Paradin",
+  "cause": "Panne",
+  "consequence": "Pour accéder au quai : métro D direction Gare de Vénissieux, changement de quai à Mermoz-Pinel. Pour sortir, poursuivre jusqu'à Grange Blanche, faire demi-tour et utiliser l'ascenseur du quai opposé",
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 741,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 74,
+  "nom_station": "Grange Blanche",
+  "equipement": "direction Gare de Vaise ou Gare de Vénissieux, accès mezzanine ou place d' Arsonval",
+  "cause": "Panne",
+  "consequence": "Pour accéder au métro D, prenez le bus C16 direction Charpennes jusqu'à Monplaisir Lumière. Pour sortir, prenez le métro direction Gare de Vaise, puis le bus C16 direction Surville Route de Vienne",
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 742,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 74,
+  "nom_station": "Grange Blanche",
+  "equipement": "correspondance entre la mezzanine et l'hôpital Edouard Herriot",
+  "cause": "Panne",
+  "consequence": "Utiliser les autres ascenseurs de surface",
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 743,
@@ -141,7 +309,103 @@
   "consequence": "Utiliser les autres ascenseurs de surface",
   "debut_indispo": "2026-11-30T00:00+01:00",
   "fin_indispo": "2026-12-04T17:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 752,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 75,
+  "nom_station": "Monplaisir Lumière",
+  "equipement": "direction Gare de Vénissieux, accès cours Albert Thomas",
+  "cause": "Panne",
+  "consequence": "Pour accéder au quai : métro D direction Gare de Vaise, changement de cas à Sans souci. Pour sortir, poursuivre jusqu'à Grange blanche, faire demi-tour et utiliser l'ascenseur du quai opposé",
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 761,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 76,
+  "nom_station": "Sans Souci",
+  "equipement": "direction Gare de Vaise, accès cours Albert Thomas",
+  "cause": "Panne",
+  "consequence": "Pour accéder au quai : métro D direction Gare de Vénissieux, changement de quai à Monplaisir Lumière. Pour sortir, poursuivre jusqu'à Garibaldi, faire demi-tour et utiliser l'ascenseur du quai opposé",
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 762,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 76,
+  "nom_station": "Sans Souci",
+  "equipement": "direction Gare de Vénissieux, accès cours Albert Thomas",
+  "cause": "Panne",
+  "consequence": "Pour accéder au quai, métro D, direction Gare de Vaise, changement de quai à Garibaldi. Pour sortir, poursuivre jusqu'à Monplaisir-Lumière, faire demi-tour et utilise l'ascenseur du cercle opposé",
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-12-01T01:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 771,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 77,
+  "nom_station": "Garibaldi",
+  "equipement": "direction Gare de Vaise, correspondance avec le quai direction Gare de Vénissieux",
+  "cause": "Panne",
+  "consequence": "Pour accéder : métro D direction Gare de Vénissieux, changement de quai à Sans Souci. Pour sortir, poursuivre jussqu'à Saxe-Gambetta, faire demi-tour et utiliser l'ascenseur du quai opposé",
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 772,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 77,
+  "nom_station": "Garibaldi",
+  "equipement": "direction Gare de Vénissieux, correspondance avec le quai direction Gare de Vaise, accès cours Albert Thomas",
+  "cause": "Panne",
+  "consequence": "Le bus C7 pourrait permettre de rejoindre le métro B a Jean-Macé (fréquence toutes les dix minutes environ en journée)",
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 792,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 79,
+  "nom_station": "Guillotière Gabriel Péri",
+  "equipement": "direction Gare de Vénissieux, correspondance quai direction Gare de Vaise",
+  "cause": "Entretien programmé",
+  "consequence": "Pour accéder au quai, métro D, direction Gare de Vaise, changement de quai à Bellecour. Pour sortir, poursuivre jusqu'à Saxe-Gambetta , faire demi-tour et utiliser l'ascenseur du quai opposé",
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-12-01T20:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 793,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 79,
+  "nom_station": "Guillotière Gabriel Péri",
+  "equipement": "correspondance entre la mezzanine et la Grande rue de la Guillotière",
+  "cause": "Panne",
+  "consequence": "Pour accéder au métro D, prenez le C12 itué à proximité de la station et rejoignez Saxe-Galbetta pour accéder aux quais de la station",
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-12-01T00:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 811,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 81,
+  "nom_station": "Vieux Lyon",
+  "equipement": "direction Gare de Vaise, correspondance entre la ligne D et les Funiculaires, accès Gare Routière ou Parc Relais",
+  "cause": "Panne",
+  "consequence": "Pour accéder au quai : métro D direction Gare de Vénissieux, changement de quai à Bellecour. Pour sortir, poursuivre jusqu'à Gorge de loup, faire demi-tour et utiliser l'ascenseur du quai opposé",
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-12-01T00:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 828,
@@ -152,8 +416,8 @@
   "cause": "Panne",
   "consequence": null,
   "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T06:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "fin_indispo": "2026-12-01T01:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 849,
@@ -165,19 +429,19 @@
   "consequence": null,
   "debut_indispo": "2026-11-26T00:00+01:00",
   "fin_indispo": "2028-11-26T22:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
-  "code_equipement": 1602,
-  "type_equipement": "ESCALIER",
-  "code_station": 16,
-  "nom_station": "Laurent Bonnevay",
-  "equipement": "de la passerelle piéton, venant de la gare routière bus, jusqu'à la mezzanine piéton",
+  "code_equipement": 961,
+  "type_equipement": "ASCENSEUR",
+  "code_station": 96,
+  "nom_station": "IUT Feyssine",
+  "equipement": "Liaison entre les quais arrivée et départ et le Boulevard Laurent Bonnevay",
   "cause": "Panne",
-  "consequence": null,
+  "consequence": "Liaison impossible",
   "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "fin_indispo": "2026-12-01T01:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 1802,
@@ -189,7 +453,7 @@
   "consequence": null,
   "debut_indispo": "2026-11-13T00:00+01:00",
   "fin_indispo": "2026-12-15T17:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 1901,
@@ -201,79 +465,79 @@
   "consequence": null,
   "debut_indispo": "2026-05-22T00:00+02:00",
   "fin_indispo": "2026-12-30T17:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
-  "code_equipement": 2302,
+  "code_equipement": 2001,
   "type_equipement": "ESCALIER",
-  "code_station": 23,
-  "nom_station": "Foch",
-  "equipement": "du quai direction Vaulx-en-Velin La Soie jusqu'à la sortie angle cours Franklin Roosevelt / avenue du Maréchal de Saxe",
+  "code_station": 20,
+  "nom_station": "République Villeurbanne",
+  "equipement": "du quai direction Perrache jusqu'à la sortie cours Emile Zola",
   "cause": "Panne",
   "consequence": null,
   "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
-  "code_equipement": 2401,
+  "code_equipement": 2002,
   "type_equipement": "ESCALIER",
-  "code_station": 24,
-  "nom_station": "Hôtel de Ville L. Pradel",
-  "equipement": "du quai direction Perrache jusqu'à la sortie Opéra",
-  "cause": "Panne",
-  "consequence": null,
-  "debut_indispo": "2026-11-29T00:00+01:00",
-  "fin_indispo": "2026-12-06T20:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 2403,
-  "type_equipement": "ESCALIER",
-  "code_station": 24,
-  "nom_station": "Hôtel de Ville L. Pradel",
-  "equipement": "du quai de montée ligne C jusqu'au quai ligne A direction Vaulx-en-Velin La Soie",
+  "code_station": 20,
+  "nom_station": "République Villeurbanne",
+  "equipement": "du quai direction Vaulx-en-Velin La Soie jusqu'à la sortie cours Emile Zola",
   "cause": "Panne",
   "consequence": null,
   "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
-  "code_equipement": 2501,
-  "type_equipement": "ESCALIER",
-  "code_station": 25,
-  "nom_station": "Cordeliers",
-  "equipement": "du quai direction Perrache jusqu'à la sortie rue de la République",
-  "cause": "Panne",
-  "consequence": null,
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 2502,
-  "type_equipement": "ESCALIER",
-  "code_station": 25,
-  "nom_station": "Cordeliers",
-  "equipement": "du quai direction Vaulx-en-Velin La Soie jusqu'à la sortie place des Cordeliers",
-  "cause": "Panne",
-  "consequence": null,
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 2606,
+  "code_equipement": 2601,
   "type_equipement": "ESCALIER",
   "code_station": 26,
   "nom_station": "Bellecour",
-  "equipement": "du quai central jusqu'à la mezzanine sud (côté Antonin Poncet)",
+  "equipement": "du quai direction Vaulx-en-Velin La Soie jusqu'à la sortie place Bellecour",
   "cause": "Panne",
   "consequence": null,
   "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 2602,
+  "type_equipement": "ESCALIER",
+  "code_station": 26,
+  "nom_station": "Bellecour",
+  "equipement": "du quai direction Vaulx-en-Velin La Soie jusqu'à la sortie rue de la République",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 2603,
+  "type_equipement": "ESCALIER",
+  "code_station": 26,
+  "nom_station": "Bellecour",
+  "equipement": "du by-pass de correspondance ligne D / ligne A jusqu'au quai ligne A direction Vaulx-en-Velin La Soie",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 2605,
+  "type_equipement": "ESCALIER",
+  "code_station": 26,
+  "nom_station": "Bellecour",
+  "equipement": "du quai central jusqu'à la mezzanine niveau Point Contact",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 2607,
@@ -284,68 +548,8 @@
   "cause": "Panne",
   "consequence": null,
   "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 2702,
-  "type_equipement": "ESCALIER",
-  "code_station": 27,
-  "nom_station": "Ampère Victor Hugo",
-  "equipement": "du quai direction Vaulx-en-Velin La Soie jusqu'à la sortie rue Victor HUGO",
-  "cause": "Panne",
-  "consequence": null,
-  "debut_indispo": "2026-11-28T00:00+01:00",
-  "fin_indispo": "2026-11-30T17:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 4101,
-  "type_equipement": "ESCALIER",
-  "code_station": 41,
-  "nom_station": "Brotteaux",
-  "equipement": "de la mezzanine jusqu'à la sortie Gare des Brotteaux",
-  "cause": "Panne",
-  "consequence": null,
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 4201,
-  "type_equipement": "ESCALIER",
-  "code_station": 42,
-  "nom_station": "Gare Part-Dieu V.Merle",
-  "equipement": "du quai direction St-Genis-Laval Hôpital Lyon Sud jusqu'à la mezzanine niveau centre commercial",
-  "cause": "Panne",
-  "consequence": null,
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 4202,
-  "type_equipement": "ESCALIER",
-  "code_station": 42,
-  "nom_station": "Gare Part-Dieu V.Merle",
-  "equipement": "de la mezzanine niveau centre commercial jusqu'au quai direction Charpennes",
-  "cause": "Panne",
-  "consequence": null,
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 4204,
-  "type_equipement": "ESCALIER",
-  "code_station": 42,
-  "nom_station": "Gare Part-Dieu V.Merle",
-  "equipement": "du quai direction Charpennes jusqu'à la mezzanine niveau centre commercial",
-  "cause": "Panne",
-  "consequence": null,
-  "debut_indispo": "2026-11-29T00:00+01:00",
-  "fin_indispo": "2026-11-30T19:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 4206,
@@ -356,56 +560,8 @@
   "cause": "Panne",
   "consequence": null,
   "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 4208,
-  "type_equipement": "ESCALIER",
-  "code_station": 42,
-  "nom_station": "Gare Part-Dieu V.Merle",
-  "equipement": "de la mezzanine niveau Point Contact jusqu'au quai direction Charpennes (par couloir de liaison)",
-  "cause": "Panne",
-  "consequence": null,
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 4209,
-  "type_equipement": "ESCALIER",
-  "code_station": 42,
-  "nom_station": "Gare Part-Dieu V.Merle",
-  "equipement": "de la mezzanine niveau Point Contact (par couloir de liaison) jusqu'à la sortie Gare de la Part Dieu",
-  "cause": "Panne",
-  "consequence": null,
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 4210,
-  "type_equipement": "ESCALIER",
-  "code_station": 42,
-  "nom_station": "Gare Part-Dieu V.Merle",
-  "equipement": "de la sortie de la gare de la Part Dieu jusqu'à la mezzanine niveau Point Contact (par couloir de liaison)",
-  "cause": "Panne",
-  "consequence": null,
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 4301,
-  "type_equipement": "ESCALIER",
-  "code_station": 43,
-  "nom_station": "Place Guichard",
-  "equipement": "du quai 1 direction St-Genis-Laval Hôpital Lyon Sud jusqu'à la sortie Bourse du Travail, rue de Créqui.",
-  "cause": "Panne",
-  "consequence": null,
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "fin_indispo": "2026-12-01T20:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 4406,
@@ -417,7 +573,7 @@
   "consequence": null,
   "debut_indispo": "2026-10-01T00:00+02:00",
   "fin_indispo": "2026-12-15T17:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 4602,
@@ -429,7 +585,7 @@
   "consequence": null,
   "debut_indispo": "2026-11-30T00:00+01:00",
   "fin_indispo": "2026-12-01T20:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 4701,
@@ -441,7 +597,7 @@
   "consequence": null,
   "debut_indispo": "2026-03-03T00:00+01:00",
   "fin_indispo": "2026-12-05T17:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 4702,
@@ -453,7 +609,7 @@
   "consequence": null,
   "debut_indispo": "2026-09-21T00:00+02:00",
   "fin_indispo": "2026-12-19T17:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 4802,
@@ -465,7 +621,7 @@
   "consequence": null,
   "debut_indispo": "2026-10-31T00:00+01:00",
   "fin_indispo": "2026-12-30T17:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 4803,
@@ -477,115 +633,7 @@
   "consequence": null,
   "debut_indispo": "2026-11-28T00:00+01:00",
   "fin_indispo": "2026-12-05T18:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 5001,
-  "type_equipement": "ESCALIER",
-  "code_station": 50,
-  "nom_station": "Gare d'Oullins",
-  "equipement": "correspondance entre le quai d'arrivée et la mezzanine",
-  "cause": "Panne",
-  "consequence": null,
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 5002,
-  "type_equipement": "ESCALIER",
-  "code_station": 50,
-  "nom_station": "Gare d'Oullins",
-  "equipement": "correspondance entre la mezzanine et le quai de départ direction Charpennes",
-  "cause": "Panne",
-  "consequence": null,
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 5101,
-  "type_equipement": "ESCALIER",
-  "code_station": 51,
-  "nom_station": "Oullins Centre",
-  "equipement": "du quai direction St-Genis-Laval Hôpital Lyon Sud vers la mezzanine inférieure",
-  "cause": "Panne",
-  "consequence": "utiliser l'ascenseur n°511, si disponible, reliant le quai et la mezzanine supérieure",
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 5102,
-  "type_equipement": "ESCALIER",
-  "code_station": 51,
-  "nom_station": "Oullins Centre",
-  "equipement": "du quai direction Charpennes vers la mezzanine inférieure",
-  "cause": "Panne",
-  "consequence": "utiliser l'ascenseur n°512, si disponible, reliant le quai et la mezzanine supérieure",
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 5103,
-  "type_equipement": "ESCALIER",
-  "code_station": 51,
-  "nom_station": "Oullins Centre",
-  "equipement": "entre la mezzanine inférieure et la mezzanine supérieure",
-  "cause": "Panne",
-  "consequence": "emprunter l'autre escalier mécanique si disponible (escalier n°5104 entre les deux mezzanines), ou utiliser les ascenseurs reliant les quais et la mezzanine supérieure si disponibles",
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 5104,
-  "type_equipement": "ESCALIER",
-  "code_station": 51,
-  "nom_station": "Oullins Centre",
-  "equipement": "entre la mezzanine inférieure et la mezzanine supérieure",
-  "cause": "Panne",
-  "consequence": "emprunter l'autre escalier mécanique si disponible (escalier n°5103 entre les deux mezzanines), ou utiliser les ascenseurs reliant les quais et la mezzanine supérieure si disponibles",
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 5105,
-  "type_equipement": "ESCALIER",
-  "code_station": 51,
-  "nom_station": "Oullins Centre",
-  "equipement": "entre la mezzanine supérieure et la place Anatole France côté rue de la République",
-  "cause": "Panne",
-  "consequence": "emprunter l'autre escalier mécanique si disponible (escalier n°5107 entre la mezzanine supérieure et la place Anatole France côté rue Voltaire)",
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 5107,
-  "type_equipement": "ESCALIER",
-  "code_station": 51,
-  "nom_station": "Oullins Centre",
-  "equipement": "entre la mezzanine supérieure et la place Anatole France côté rue Voltaire",
-  "cause": "Panne",
-  "consequence": "emprunter l'autre escalier mécanique si disponible (escalier n°5105 entre la mezzanine supérieure et la place Anatole France côté rue de la République)",
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 5202,
-  "type_equipement": "ESCALIER",
-  "code_station": 52,
-  "nom_station": "St-Genis Hôp. Lyon Sud",
-  "equipement": "du quai direction Charpennes vers la mezzanine",
-  "cause": "Panne",
-  "consequence": "utiliser l'ascenseur n°522, si disponible, reliant le quai et la surface",
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 5701,
@@ -597,7 +645,7 @@
   "consequence": null,
   "debut_indispo": "2026-11-30T00:00+01:00",
   "fin_indispo": "2027-03-30T20:30+02:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 5702,
@@ -609,7 +657,7 @@
   "consequence": null,
   "debut_indispo": "2026-11-30T00:00+01:00",
   "fin_indispo": "2027-03-30T20:30+02:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 5801,
@@ -621,7 +669,7 @@
   "consequence": null,
   "debut_indispo": "2026-11-30T00:00+01:00",
   "fin_indispo": "2027-03-30T20:30+02:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 7001,
@@ -632,8 +680,20 @@
   "cause": "Panne",
   "consequence": null,
   "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 7002,
+  "type_equipement": "ESCALIER",
+  "code_station": 70,
+  "nom_station": "Gare de Vénissieux",
+  "equipement": "du quai d'arrivée vers la mezzanine",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 7101,
@@ -644,8 +704,20 @@
   "cause": "Panne",
   "consequence": null,
   "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 7102,
+  "type_equipement": "ESCALIER",
+  "code_station": 71,
+  "nom_station": "Parilly",
+  "equipement": "du quai direction Gare de Vénissieux jusqu'à la sortie rue du Marché",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 7201,
@@ -656,8 +728,20 @@
   "cause": "Panne",
   "consequence": null,
   "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 7202,
+  "type_equipement": "ESCALIER",
+  "code_station": 72,
+  "nom_station": "Mermoz - Pinel",
+  "equipement": "du quai direction Gare de Vénissieux jusqu'à la mezzanine",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 7301,
@@ -665,11 +749,11 @@
   "code_station": 73,
   "nom_station": "Laennec",
   "equipement": "du quai direction Gare de Vaise jusqu'à la sortie rue Guillaume Paradin",
-  "cause": "Panne",
+  "cause": "Vandalisme",
   "consequence": null,
-  "debut_indispo": "2026-11-28T00:00+01:00",
-  "fin_indispo": "2026-12-28T14:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 7302,
@@ -677,11 +761,23 @@
   "code_station": 73,
   "nom_station": "Laennec",
   "equipement": "du quai direction Gare de Vénissieux jusqu'à la sortie rue Guillaume Paradin",
-  "cause": "Entretien programmé",
+  "cause": "Accès fermé pour travaux",
   "consequence": null,
-  "debut_indispo": "2026-01-09T00:00+01:00",
-  "fin_indispo": "2026-12-12T23:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-12-01T01:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 7401,
+  "type_equipement": "ESCALIER",
+  "code_station": 74,
+  "nom_station": "Grange Blanche",
+  "equipement": "de place d'Arsonval (descente de bus) jusqu'à la mezzanine face à la croissanterie",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 7402,
@@ -693,7 +789,187 @@
   "consequence": null,
   "debut_indispo": "2026-11-27T00:00+01:00",
   "fin_indispo": "2026-12-04T14:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 7404,
+  "type_equipement": "ESCALIER",
+  "code_station": 74,
+  "nom_station": "Grange Blanche",
+  "equipement": "du quai central jusqu'à la mezzanine",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 7405,
+  "type_equipement": "ESCALIER",
+  "code_station": 74,
+  "nom_station": "Grange Blanche",
+  "equipement": "de la mezzanine (face à l'ascenseur) jusqu'au quai central (direction Gare de Vénissieux ou Gare de Vaise)",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 7406,
+  "type_equipement": "ESCALIER",
+  "code_station": 74,
+  "nom_station": "Grange Blanche",
+  "equipement": "de la mezzanine jusqu'à la sortie place d' Arsonval (départ bus)",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 7501,
+  "type_equipement": "ESCALIER",
+  "code_station": 75,
+  "nom_station": "Monplaisir Lumière",
+  "equipement": "du quai direction Gare de Vaise jusqu'à la sortie place Ambroise Courtois",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 7502,
+  "type_equipement": "ESCALIER",
+  "code_station": 75,
+  "nom_station": "Monplaisir Lumière",
+  "equipement": "du quai direction Gare de Vénissieux jusqu'à la sortie cours Albert Thomas",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 7601,
+  "type_equipement": "ESCALIER",
+  "code_station": 76,
+  "nom_station": "Sans Souci",
+  "equipement": "du quai direction gare de Vaise jusqu'à la sortie rue des Tuiliers / cours Albert Thomas",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 7602,
+  "type_equipement": "ESCALIER",
+  "code_station": 76,
+  "nom_station": "Sans Souci",
+  "equipement": "du quai direction Gare de Vénissieux jusqu'à la sortie cours Albert Thomas",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 7701,
+  "type_equipement": "ESCALIER",
+  "code_station": 77,
+  "nom_station": "Garibaldi",
+  "equipement": "du quai direction Gare de Vaise jusqu'à la mezzanine",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 7702,
+  "type_equipement": "ESCALIER",
+  "code_station": 77,
+  "nom_station": "Garibaldi",
+  "equipement": "du quai direction Gare de Vénissieux jusqu'à la mezzanine",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 7703,
+  "type_equipement": "ESCALIER",
+  "code_station": 77,
+  "nom_station": "Garibaldi",
+  "equipement": "de la mezzanine jusqu'à la sortie rue Garibaldi",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 7704,
+  "type_equipement": "ESCALIER",
+  "code_station": 77,
+  "nom_station": "Garibaldi",
+  "equipement": "de la mezzanine jusqu'à la sortie cours Gambetta",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 7901,
+  "type_equipement": "ESCALIER",
+  "code_station": 79,
+  "nom_station": "Guillotière Gabriel Péri",
+  "equipement": "de la mezzanine (côté quai direction Gare de Vaise) jusqu'à la sortie cours Gambetta",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 7902,
+  "type_equipement": "ESCALIER",
+  "code_station": 79,
+  "nom_station": "Guillotière Gabriel Péri",
+  "equipement": "de la mezzanine (côté quai direction Gare de Vénissieux) jusqu'à la sortie cours Gambetta",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 7903,
+  "type_equipement": "ESCALIER",
+  "code_station": 79,
+  "nom_station": "Guillotière Gabriel Péri",
+  "equipement": "du quai direction Gare de Vaise jusqu'à la mezzanine",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
+ },
+ {
+  "code_equipement": 7904,
+  "type_equipement": "ESCALIER",
+  "code_station": 79,
+  "nom_station": "Guillotière Gabriel Péri",
+  "equipement": "du quai direction Gare de Vénissieux jusqu'à la mezzanine",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-11-30T00:00+01:00",
+  "fin_indispo": "2026-11-30T23:30+01:00",
+  "date_maj": "2026-11-30T23:24+01:00"
  },
  {
   "code_equipement": 8205,
@@ -705,78 +981,6 @@
   "consequence": "Escalier mécanique indisponible. Veuillez nous excuser pour la gêne occasionnée. Nous vous invitons à emprunter l'ascenseur 821.",
   "debut_indispo": "2026-08-12T00:00+02:00",
   "fin_indispo": "2026-12-31T09:30+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 8301,
-  "type_equipement": "ESCALIER",
-  "code_station": 83,
-  "nom_station": "Valmy",
-  "equipement": "du quai central jusqu'à la mezzanine (sortie côté rue Marietton)",
-  "cause": "Panne",
-  "consequence": null,
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 8302,
-  "type_equipement": "ESCALIER",
-  "code_station": 83,
-  "nom_station": "Valmy",
-  "equipement": "de la mezzanine jusqu'à la sortie place Valmy",
-  "cause": "Panne",
-  "consequence": null,
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 8303,
-  "type_equipement": "ESCALIER",
-  "code_station": 83,
-  "nom_station": "Valmy",
-  "equipement": "du quai central jusqu'à la mezzanine (sortie côté rue Sergent Michel Berthet)",
-  "cause": "Panne",
-  "consequence": null,
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 8402,
-  "type_equipement": "ESCALIER",
-  "code_station": 84,
-  "nom_station": "Gare de Vaise",
-  "equipement": "sortie rue du 24 mars 1852.",
-  "cause": "Panne",
-  "consequence": null,
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 8404,
-  "type_equipement": "ESCALIER",
-  "code_station": 84,
-  "nom_station": "Gare de Vaise",
-  "equipement": "de la mezzanine nord jusqu'à la Gare Routière",
-  "cause": "Panne",
-  "consequence": null,
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
- },
- {
-  "code_equipement": 9701,
-  "type_equipement": "ESCALIER",
-  "code_station": 97,
-  "nom_station": "Manufacture Montluc",
-  "equipement": "Liaison entre les quais d'arrivée et de départ",
-  "cause": "Vandalisme",
-  "consequence": null,
-  "debut_indispo": "2026-11-30T00:00+01:00",
-  "fin_indispo": "2026-11-30T07:00+01:00",
-  "date_maj": "2026-11-30T05:14+01:00"
+  "date_maj": "2026-11-30T23:24+01:00"
  }
 ]
