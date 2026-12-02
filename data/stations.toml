@@ -58,6 +58,30 @@ couleur = "#f191a3"
 nom = "Tramway T7"
 couleur = "#992358"
 
+# --- Interruptions de ligne ------------------------------------------------------------------
+# Ligne arrêtée (travaux, maintenance annuelle des funiculaires…) : ses ascenseurs et escaliers
+# fermés pendant l'arrêt ne sont pas des pannes. Un épisode est écarté des chiffres, des
+# statistiques et des stations sans accès quand TOUTES les lignes de l'équipement sont
+# interrompues (un équipement d'Hôtel de Ville qui sert aussi la ligne A reste compté) et
+# qu'il a commencé pendant l'interruption (une panne antérieure reste comptée).
+# `fin` (facultative) : date de reprise annoncée, à mettre à jour si elle change. Un équipement
+# encore fermé 48 h après est de nouveau compté, à partir de cette date.
+# Dates au format TOML : 2027-03-31 ou 2026-11-05T16:35:00+01:00.
+#
+# Exemple pour la maintenance des funiculaires :
+#
+#   [[interruptions]]
+#   lignes = ["F1", "F2"]
+#   debut = 2027-06-01
+#   fin = 2027-06-22
+#   motif = "Maintenance annuelle"
+
+[[interruptions]]
+lignes = ["C"]
+debut = 2026-11-05T16:35:00+01:00
+fin = 2027-03-31
+motif = "Travaux"
+
 # --- Stations --------------------------------------------------------------------------------
 # La clé est le `code_station` du flux SYTRAL (ce n'est pas un code public : on le relève
 # dans les données). Une station absente d'ici reste affichée ; sa ligne est alors déduite
@@ -93,6 +117,10 @@ lignes = ["A"]
 [stations.20]
 nom = "République Villeurbanne"
 lignes = ["A"]
+
+[stations.24]
+nom = "Hôtel de Ville Louis Pradel"
+lignes = ["A", "C"]
 
 [stations.26]
 nom = "Bellecour"

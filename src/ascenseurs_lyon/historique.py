@@ -344,8 +344,14 @@ def appliquer_releve(
     return bilan
 
 
-def ajouter_collecte(historique: Historique, maintenant: datetime, stations_sans_acces: int):
-    en_cours = historique.en_cours
+def ajouter_collecte(
+    historique: Historique,
+    maintenant: datetime,
+    stations_sans_acces: int,
+    en_cours: list[Indisponibilite] | None = None,
+):
+    """Ajoute une collecte. ``en_cours`` : épisodes à compter (par défaut, tous ceux en cours)."""
+    en_cours = historique.en_cours if en_cours is None else en_cours
     historique.collectes.append(
         Collecte(
             horodatage=maintenant,

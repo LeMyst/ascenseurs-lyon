@@ -240,6 +240,13 @@ class EtatStation:
         return self.ascenseurs + self.escaliers
 
 
+def lignes_indispo(indispo: Indisponibilite, referentiel: dict[int, StationRef]) -> list[str]:
+    """Lignes concernées par l'équipement (« ? » si rien ne permet de le savoir)."""
+    ref = referentiel.get(indispo.code_station)
+    lignes_station = list(ref.lignes) if ref and ref.lignes else []
+    return lignes_equipement(indispo.equipement, lignes_station) or ["?"]
+
+
 def lignes_de(code: int, indispos: list[Indisponibilite], referentiel: dict[int, StationRef]):
     if code in referentiel and referentiel[code].lignes:
         return referentiel[code].lignes
