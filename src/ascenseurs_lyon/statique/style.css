@@ -73,18 +73,31 @@ h4 { font-size: 1.05rem; }
 .navigation a:hover { text-decoration: underline; }
 .navigation a[aria-current="page"] { color: var(--texte); font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; }
 
-/* Bouton de thème : affiché par theme.js ; seule l'action possible est visible */
+/* Interrupteur de thème (soleil / lune), affiché par theme.js. Le curseur est sur la lune
+   en thème sombre, sur le soleil en thème clair : l'état ne dépend pas que de la couleur. */
 .bouton-theme {
-  font: inherit; font-size: 0.95rem; color: var(--texte); background: var(--fond);
-  border: 1px solid var(--texte-2); border-radius: 999px; padding: 0.3rem 0.85rem; cursor: pointer;
+  position: relative; flex: none; display: inline-flex; align-items: center; justify-content: space-between;
+  width: calc(3.4rem + 2px); height: calc(1.7rem + 2px); padding: 0 0.35rem;
+  color: var(--texte-2); background: var(--fond); border: 1px solid var(--texte-2); border-radius: 999px;
+  cursor: pointer;
 }
-.bouton-theme:hover { border-color: var(--texte); }
 .bouton-theme[hidden] { display: none; }
-.bouton-theme > span { display: inline-flex; align-items: center; gap: 0.4rem; }
-.bouton-theme svg { width: 1.1em; height: 1.1em; flex: none; }
-.bouton-theme .vers-sombre { display: none; }
-:root:has(> head > meta[name="color-scheme"][content="light"]) .bouton-theme .vers-clair { display: none; }
-:root:has(> head > meta[name="color-scheme"][content="light"]) .bouton-theme .vers-sombre { display: inline-flex; }
+.bouton-theme:hover { border-color: var(--texte); }
+.bouton-theme::before {
+  content: ""; position: absolute; top: 0.15rem; left: calc(100% - 1.55rem);
+  width: 1.4rem; height: 1.4rem; border-radius: 50%;
+  background: var(--texte); border: 2px solid transparent; /* visible en contraste élevé */
+  transition: left 0.2s ease;
+}
+.bouton-theme svg { position: relative; width: 1rem; height: 1rem; }
+.bouton-theme .lune { color: var(--fond); }
+:root:has(> head > meta[name="color-scheme"][content="light"]) .bouton-theme {
+  &::before { left: 0.15rem; }
+  .soleil { color: var(--fond); }
+  .lune { color: var(--texte-2); }
+}
+@media (prefers-reduced-motion: reduce) { .bouton-theme::before { transition: none; } }
+@media (forced-colors: active) { .bouton-theme svg { color: CanvasText; } }
 
 /* Textes d'introduction */
 .chapo { font-size: 1.15rem; max-width: 46rem; }
