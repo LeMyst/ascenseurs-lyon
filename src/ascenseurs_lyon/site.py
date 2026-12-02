@@ -495,7 +495,7 @@ def generer(
             ),
         )
 
-    for nom in ("style.css", "graphique.js"):
+    for nom in ("style.css", "graphique.js", "theme.js"):
         cible = sortie / nom
         cible.write_bytes(resources.files("ascenseurs_lyon").joinpath("statique", nom).read_bytes())
         fichiers.append(cible)

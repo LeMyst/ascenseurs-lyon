@@ -1,52 +1,34 @@
 /* Ascenseurs en panne à Lyon. Feuille de style unique, sans dépendance. */
 
+/* Thème sombre par défaut ; thème clair si le visiteur le choisit (bouton de l'en-tête,
+   qui passe <meta name="color-scheme"> à « light ») et à l'impression.
+   light-dark(clair, sombre) suit la propriété color-scheme. */
 :root {
-  color-scheme: light dark;
-  --fond: #ffffff;
-  --fond-2: #f4f5f7;
-  --texte: #191919;
-  --texte-2: #575757;
-  --bordure: #cfd3d9;
-  --lien: #1757ac;
-  --focus: #1757ac;
-  --critique-texte: #9b1c1c;
-  --critique-fond: #fdecec;
-  --critique-bord: #dc3c3d;
-  --attention-texte: #6e4500;
-  --attention-fond: #fff4d6;
-  --attention-bord: #f2a600;
-  --gene-texte: #34404f;
-  --gene-fond: #eef1f5;
-  --gene-bord: #8b97a6;
-  --serie-ascenseurs: #257de0;
-  --serie-escaliers: #f47230;
-  --grille: #e3e3e3;
+  color-scheme: dark;
+  --fond: light-dark(#ffffff, #191919);
+  --fond-2: light-dark(#f4f5f7, #242424);
+  --texte: light-dark(#191919, #efefef);
+  --texte-2: light-dark(#575757, #b3b3b3);
+  --bordure: light-dark(#cfd3d9, #3d3d3d);
+  --lien: light-dark(#1757ac, #84b9f3);
+  --focus: light-dark(#1757ac, #84b9f3);
+  --critique-texte: light-dark(#9b1c1c, #ffc2c2);
+  --critique-fond: light-dark(#fdecec, #3a1717);
+  --critique-bord: light-dark(#dc3c3d, #eb6263);
+  --attention-texte: light-dark(#6e4500, #ffd98f);
+  --attention-fond: light-dark(#fff4d6, #33280f);
+  --attention-bord: light-dark(#f2a600, #d28e05);
+  --gene-texte: light-dark(#34404f, #cfd8e3);
+  --gene-fond: light-dark(#eef1f5, #252b33);
+  --gene-bord: light-dark(#8b97a6, #6f7b8a);
+  --serie-ascenseurs: light-dark(#257de0, #338ced);
+  --serie-escaliers: light-dark(#f47230, #e76624);
+  --grille: light-dark(#e3e3e3, #333333);
+  --bord-pastille: light-dark(rgb(0 0 0 / 0.18), rgb(255 255 255 / 0.3));
   --largeur: 62rem;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fond: #191919;
-    --fond-2: #242424;
-    --texte: #efefef;
-    --texte-2: #b3b3b3;
-    --bordure: #3d3d3d;
-    --lien: #84b9f3;
-    --focus: #84b9f3;
-    --critique-texte: #ffc2c2;
-    --critique-fond: #3a1717;
-    --critique-bord: #eb6263;
-    --attention-texte: #ffd98f;
-    --attention-fond: #33280f;
-    --attention-bord: #d28e05;
-    --gene-texte: #cfd8e3;
-    --gene-fond: #252b33;
-    --gene-bord: #6f7b8a;
-    --serie-ascenseurs: #338ced;
-    --serie-escaliers: #e76624;
-    --grille: #333333;
-  }
-}
+:root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+@media print { :root { color-scheme: light; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -91,6 +73,19 @@ h4 { font-size: 1.05rem; }
 .navigation a:hover { text-decoration: underline; }
 .navigation a[aria-current="page"] { color: var(--texte); font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; }
 
+/* Bouton de thème : affiché par theme.js ; seule l'action possible est visible */
+.bouton-theme {
+  font: inherit; font-size: 0.95rem; color: var(--texte); background: var(--fond);
+  border: 1px solid var(--texte-2); border-radius: 999px; padding: 0.3rem 0.85rem; cursor: pointer;
+}
+.bouton-theme:hover { border-color: var(--texte); }
+.bouton-theme[hidden] { display: none; }
+.bouton-theme > span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.bouton-theme svg { width: 1.1em; height: 1.1em; flex: none; }
+.bouton-theme .vers-sombre { display: none; }
+:root:has(> head > meta[name="color-scheme"][content="light"]) .bouton-theme .vers-clair { display: none; }
+:root:has(> head > meta[name="color-scheme"][content="light"]) .bouton-theme .vers-sombre { display: inline-flex; }
+
 /* Textes d'introduction */
 .chapo { font-size: 1.15rem; max-width: 46rem; }
 .maj, .note, .fil { color: var(--texte-2); font-size: 0.95rem; }
@@ -131,10 +126,9 @@ h4 { font-size: 1.05rem; }
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 1.9em; height: 1.55em; padding: 0 0.35em; border-radius: 4px;
   background: var(--fond-ligne, #575757); color: var(--texte-ligne, #ffffff);
-  border: 1px solid rgb(0 0 0 / 0.18);
+  border: 1px solid var(--bord-pastille);
   font-size: 0.85rem; font-weight: 700; line-height: 1; white-space: nowrap;
 }
-@media (prefers-color-scheme: dark) { .pastille-ligne { border-color: rgb(255 255 255 / 0.3); } }
 h3 .pastille-ligne { font-size: 1rem; }
 .lignes-touchees { margin: 0.25rem 0 0.5rem; }
 .vh {
@@ -215,6 +209,6 @@ details summary { cursor: pointer; color: var(--lien); margin: 0.5rem 0; }
 .pied { margin-top: 4rem; border-top: 1px solid var(--bordure); background: var(--fond-2); font-size: 0.92rem; color: var(--texte-2); padding: 1rem 0 2rem; }
 
 @media print {
-  .entete nav, .evitement, .sauts, details summary { display: none; }
+  .entete nav, .bouton-theme, .evitement, .sauts, details summary { display: none; }
   .equipement, .carte { break-inside: avoid; }
 }

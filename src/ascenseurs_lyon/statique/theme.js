@@ -1,0 +1,32 @@
+// Bouton de thème. Le site est en thème sombre par défaut ; le thème clair, s'il est choisi,
+// est retenu dans le navigateur (clé « theme », valeur « clair »). Le thème est porté par
+// <meta name="color-scheme"> ; la feuille de style en déduit la propriété color-scheme.
+// Sans JavaScript, le bouton reste masqué et le site s'affiche en thème sombre.
+(() => {
+  const CLE = "theme";
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const bouton = document.querySelector(".bouton-theme");
+  if (!meta || !bouton) return;
+
+  const appliquer = (theme) => {
+    meta.content = theme === "clair" ? "light" : "dark";
+  };
+
+  bouton.addEventListener("click", () => {
+    const clair = meta.content !== "light";
+    appliquer(clair ? "clair" : "sombre");
+    try {
+      if (clair) localStorage.setItem(CLE, "clair");
+      else localStorage.removeItem(CLE);
+    } catch {
+      // Stockage indisponible : le thème change quand même, pour cette page.
+    }
+  });
+
+  // Choix fait dans un autre onglet.
+  addEventListener("storage", (evenement) => {
+    if (evenement.key === CLE || evenement.key === null) appliquer(evenement.newValue);
+  });
+
+  bouton.hidden = false;
+})();

@@ -76,6 +76,11 @@ def test_generation_du_site(releve, referentiel, tmp_path):
 
     accueil = (tmp_path / "index.html").read_text(encoding="utf-8")
     assert '<html lang="fr">' in accueil
+    assert '<meta name="color-scheme" content="dark">' in accueil  # thème sombre par défaut
+    assert 'class="bouton-theme" hidden' in accueil  # affiché par theme.js
+    assert "theme.js" in noms
+    fiche = (tmp_path / "equipements" / "582.html").read_text(encoding="utf-8")
+    assert 'src="../theme.js"' in fiche
     section = accueil.split('id="titre-sans-acces"')[1].split('id="titre-demi-tour"')[0]
     assert "Brotteaux" not in section  # un seul quai touché : demi-tour
     for station in ("Hénon", "Croix-Rousse", "Guillotière Gabriel Péri"):
