@@ -262,7 +262,8 @@ def recompter_collectes(
     referentiel: dict,
     quais: dict,
 ) -> int:
-    """Recalcule les collectes pendant lesquelles un épisode écarté était en cours.
+    """Recalcule les collectes pendant lesquelles un épisode écarté, ou un ascenseur doublé
+    d'un détour à pied (``detours`` dans ``stations.toml``), était en cours.
 
     Les autres collectes ne changent pas. Tout est recalculé depuis l'historique : relancer
     la commande donne le même résultat. Renvoie le nombre de collectes modifiées.
@@ -278,7 +279,7 @@ def recompter_collectes(
             if i.premiere_observation <= instant <= i.derniere_observation
         ]
         comptees, ecartees = separer(actifs, interruptions, lignes_de, instant)
-        if not ecartees:
+        if not ecartees and not any(_a_un_detour(i, referentiel) for i in comptees):
             continue
         valeurs = (
             sum(1 for i in comptees if i.est_ascenseur),
@@ -293,3 +294,8 @@ def recompter_collectes(
             collecte.ascenseurs, collecte.escaliers, collecte.stations_sans_acces = valeurs
             modifiees += 1
     return modifiees
+
+
+def _a_un_detour(indispo: Indisponibilite, referentiel: dict) -> bool:
+    ref = referentiel.get(indispo.code_station)
+    return bool(ref and indispo.est_ascenseur and indispo.code_equipement in ref.detours)
