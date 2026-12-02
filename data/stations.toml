@@ -96,6 +96,11 @@ motif = "Travaux"
 # `quai_unique = true` : un seul quai (central) dessert les deux sens. Faire demi-tour ne
 # permet donc pas de sortir quand son ascenseur est en panne.
 #
+# `[[stations.N.detours]]` : un chemin sans marches remplace l'ascenseur `ascenseur`, au prix
+# d'un détour à pied de `distance` mètres (trajet complet). Sa panne classe la station
+# « détour » et non « sans accès ». `itineraire` est affiché tel quel : mettre une espace
+# insécable ( ) entre un nombre et son unité.
+#
 # Les ascenseurs déjà vus en panne, avec le quai déduit de leur localisation, sont listés
 # dans data/equipements.json (fichier généré par la collecte) : utile pour écrire `quais`.
 #
@@ -215,3 +220,10 @@ lignes = ["D"]
 [stations.96]
 nom = "IUT Feyssine"
 lignes = ["T1"]
+
+# 961 : quais (de plain-pied) <-> boulevard Laurent Bonnevay, en hauteur, et parc de la
+# Feyssine. Sans lui, un chemin sans marches fait le tour par l'ouest (mesuré : 474 m).
+[[stations.96.detours]]
+ascenseur = 961
+distance = 470
+itineraire = "pour rejoindre le boulevard Laurent Bonnevay et le parc de la Feyssine, longer le boulevard Laurent Bonnevay vers l'ouest sur environ 220 m jusqu'au carrefour, puis revenir vers la station par le boulevard Niels Bohr (et inversement)."

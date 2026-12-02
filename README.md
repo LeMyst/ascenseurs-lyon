@@ -169,6 +169,10 @@ le site applique une détection automatique, signalée comme telle :
 - ou l'alternative indiquée par l'exploitant renvoie vers une autre station (bus) ou est
   « impossible ».
 
+Quand un chemin sans marches, plus long, remplace un ascenseur (IUT Feyssine : quais ->
+boulevard Laurent Bonnevay), on le déclare dans `[[stations.N.detours]]` (ascenseur, distance,
+itinéraire) : sa panne classe la station « détour à pied » et non « sans accès ».
+
 Les plans des stations publiés par l'exploitant, ou une demande au producteur des données
 (adresse de contact indiquée sur la fiche du jeu de données), permettent de compléter cet
 inventaire.

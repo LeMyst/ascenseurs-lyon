@@ -15,6 +15,10 @@ Deux niveaux de certitude :
    Si l'historique a déjà montré deux ascenseurs sur un même quai (``equipements.py``), ce
    quai n'est bloqué que lorsque tous deux sont hors service.
 
+Un ascenseur peut avoir un **détour à pied** déclaré dans ``stations.toml`` (``detours``) :
+sa panne n'empêche pas d'entrer ni de sortir, elle allonge le trajet. La station est alors
+classée « détour » plutôt que « sans accès » (sauf si d'autres ascenseurs la bloquent).
+
 Seuls les ascenseurs comptent : un escalier mécanique ne permet pas un accès en fauteuil.
 """
 
@@ -28,9 +32,10 @@ from .historique import Indisponibilite
 
 SANS_ACCES = "sans_acces"
 DEMI_TOUR = "demi_tour"
+DETOUR = "detour"
 GENE = "gene"
 
-ORDRE_NIVEAUX = {SANS_ACCES: 0, DEMI_TOUR: 1, GENE: 2}
+ORDRE_NIVEAUX = {SANS_ACCES: 0, DEMI_TOUR: 1, DETOUR: 2, GENE: 3}
 
 #: Terminus -> ligne, pour déduire la ligne quand une station manque au référentiel.
 LIGNES_PAR_TERMINUS = {
@@ -187,6 +192,22 @@ def ligne_affichee(code: str, lignes: dict[str, Ligne]) -> Ligne:
 
 
 # --- référentiel ------------------------------------------------------------------------------
+@dataclass(frozen=True, slots=True)
+class Detour:
+    """Chemin de plain-pied qui remplace un ascenseur, au prix d'un détour à pied."""
+
+    ascenseur: int
+    distance: int  # en mètres, trajet complet sans l'ascenseur
+    itineraire: str  # texte affiché, après « Itinéraire : »
+
+    def raison(self) -> str:
+        return (
+            f"L'ascenseur n°{self.ascenseur} est hors service, mais un chemin sans marches "
+            f"le remplace, au prix d'un détour à pied d'environ {self.distance}\u00a0m. "
+            f"Itinéraire : {self.itineraire}"
+        )
+
+
 @dataclass(slots=True)
 class StationRef:
     code: int
@@ -196,6 +217,8 @@ class StationRef:
     quais: dict[str, list[list[int]]] = field(default_factory=dict)
     #: Un seul quai (central) pour les deux sens : faire demi-tour ne sert à rien.
     quai_unique: bool = False
+    #: Ascenseurs dont la panne n'impose qu'un détour à pied, par numéro.
+    detours: dict[int, Detour] = field(default_factory=dict)
 
     @property
     def inventaire_verifie(self) -> bool:
@@ -219,6 +242,14 @@ def charger_referentiel(chemin: Path) -> dict[int, StationRef]:
             lignes=list(valeurs.get("lignes") or []),
             quais=quais,
             quai_unique=bool(valeurs.get("quai_unique", False)),
+            detours={
+                int(d["ascenseur"]): Detour(
+                    ascenseur=int(d["ascenseur"]),
+                    distance=int(d["distance"]),
+                    itineraire=str(d["itineraire"]),
+                )
+                for d in valeurs.get("detours") or []
+            },
         )
     return referentiel
 
@@ -277,14 +308,27 @@ def etats_stations(
             (i for i in indispos if not i.est_ascenseur), key=lambda i: i.code_equipement
         )
         ref = referentiel.get(code)
+        # Un ascenseur doublé d'un détour à pied ne bloque pas la station.
+        detours = [
+            ref.detours[i.code_equipement]
+            for i in ascenseurs
+            if ref is not None and i.code_equipement in ref.detours
+        ]
+        bloquants = [i for i in ascenseurs if not ref or i.code_equipement not in ref.detours]
         if ref is not None and ref.inventaire_verifie:
-            niveau, raisons = _selon_inventaire(ref, {i.code_equipement for i in ascenseurs})
+            niveau, raisons = _selon_inventaire(ref, {i.code_equipement for i in bloquants})
             verifie = True
         else:
             niveau, raisons = _selon_signaux(
-                ascenseurs, quais_connus.get(code), quai_unique=bool(ref and ref.quai_unique)
+                bloquants, quais_connus.get(code), quai_unique=bool(ref and ref.quai_unique)
             )
             verifie = False
+        if detours:
+            if niveau == GENE:
+                niveau = DETOUR
+                raisons = [d.raison() for d in detours] + raisons
+            else:
+                raisons += [d.raison() for d in detours]
         if not ascenseurs and escaliers:
             raisons.append("Seuls des escaliers mécaniques sont hors service.")
         etats.append(
