@@ -13,11 +13,14 @@ on:
         description: "Collecter même entre minuit et 8 h (le flux est alors peu fiable)"
         type: boolean
         default: false
+  # Code ou données modifiés à la main (ex. recompter-collectes) : site régénéré sans collecte.
+  # Les commits de collecte, poussés avec GITHUB_TOKEN, ne déclenchent pas ce workflow.
   push:
     branches: [main]
     paths:
       - "src/**"
       - "data/stations.toml"
+      - "data/collectes.csv"
       - ".github/workflows/collecte.yml"
 
 concurrency:
