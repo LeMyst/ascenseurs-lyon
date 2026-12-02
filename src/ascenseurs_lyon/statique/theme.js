@@ -1,15 +1,18 @@
-// Bouton de thème. Le site est en thème sombre par défaut ; le thème clair, s'il est choisi,
-// est retenu dans le navigateur (clé « theme », valeur « clair »). Le thème est porté par
+// Interrupteur de thème (soleil / lune). Le site est en thème sombre par défaut ; le thème
+// clair, s'il est choisi, est retenu dans le navigateur (clé « theme », valeur « clair »). Le thème est porté par
 // <meta name="color-scheme"> ; la feuille de style en déduit la propriété color-scheme.
-// Sans JavaScript, le bouton reste masqué et le site s'affiche en thème sombre.
+// Sans JavaScript, l'interrupteur reste masqué et le site s'affiche en thème sombre.
 (() => {
   const CLE = "theme";
   const meta = document.querySelector('meta[name="color-scheme"]');
   const bouton = document.querySelector(".bouton-theme");
   if (!meta || !bouton) return;
 
+  // Interrupteur « Thème sombre » : coché en sombre.
+  const afficher = () => bouton.setAttribute("aria-checked", String(meta.content !== "light"));
   const appliquer = (theme) => {
     meta.content = theme === "clair" ? "light" : "dark";
+    afficher();
   };
 
   bouton.addEventListener("click", () => {
@@ -28,5 +31,6 @@
     if (evenement.key === CLE || evenement.key === null) appliquer(evenement.newValue);
   });
 
+  afficher();
   bouton.hidden = false;
 })();

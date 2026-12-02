@@ -51,8 +51,8 @@ La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PAS
 - Pas de collecte entre minuit et 8 h (heure de Lyon), sauf entrée `forcer` : le flux est alors
   trompeur (équipements en panne qui disparaissent, escaliers à l'arrêt). Le job `plage` s'en
   charge. Ne pas élargir la plage sans revoir les règles d'épisode.
-- Thème sombre par défaut ; bouton « Passer en thème clair » dans l'en-tête (`statique/theme.js`,
-  choix retenu dans `localStorage`). Le thème est porté par `<meta name="color-scheme">` ; les
+- Thème sombre par défaut ; interrupteur soleil / lune dans l'en-tête (`role="switch"`, nom
+  « Thème sombre » ; `statique/theme.js`, choix retenu dans `localStorage`). Le thème est porté par `<meta name="color-scheme">` ; les
   couleurs sont des `light-dark(clair, sombre)` dans `style.css`. Impression en thème clair.
 - Le graphique et le tableau des statistiques ne gardent qu'une collecte par jour au-delà de
   7 jours (`site.collectes_affichees`) ; `collectes.csv` reste complet.

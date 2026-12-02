@@ -77,7 +77,7 @@ def test_generation_du_site(releve, referentiel, tmp_path):
     accueil = (tmp_path / "index.html").read_text(encoding="utf-8")
     assert '<html lang="fr">' in accueil
     assert '<meta name="color-scheme" content="dark">' in accueil  # thème sombre par défaut
-    assert 'class="bouton-theme" hidden' in accueil  # affiché par theme.js
+    assert 'class="bouton-theme" role="switch" aria-checked="true" hidden' in accueil
     assert "theme.js" in noms
     fiche = (tmp_path / "equipements" / "582.html").read_text(encoding="utf-8")
     assert 'src="../theme.js"' in fiche
