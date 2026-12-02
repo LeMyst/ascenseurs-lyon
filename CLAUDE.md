@@ -40,7 +40,8 @@ La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PAS
 - `interruptions.py` : lignes arrêtées déclarées dans `stations.toml` (`[[interruptions]]`) ;
   écarte à la lecture les équipements fermés pendant l'arrêt (collecte, site, statistiques).
   `indisponibilites.json` n'est pas modifié. `recompter-collectes` (sous-commande ponctuelle)
-  applique une interruption nouvellement déclarée aux lignes déjà écrites de `collectes.csv`.
+  applique une interruption ou un détour nouvellement déclarés aux lignes déjà écrites de
+  `collectes.csv`.
 - `stats.py` : statistiques. `site.py` : génération Jinja2 (`gabarits/`, `statique/`),
   chronologie des annonces, graphique SVG.
 - `data/` : `indisponibilites.json` (source de vérité de l'historique), `stations_auto.json`, `collectes.csv`,

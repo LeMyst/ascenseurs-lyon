@@ -25,6 +25,7 @@ from ascenseurs_lyon.site import generer
 from ascenseurs_lyon.stations import (
     DEMI_TOUR,
     GENE,
+    SANS_ACCES,
     charger_lignes,
     etats_stations,
     lignes_indispo,
@@ -177,7 +178,7 @@ def test_stations_de_la_ligne_c(h, referentiel, lignes_de):
 def test_recompter_collectes(releve, referentiel, lignes_de):
     h = Historique()
     t0 = heure("2026-11-28T12:00")
-    appliquer_releve(h, sans(releve, *FERMES_C), t0)
+    appliquer_releve(h, sans(releve, *FERMES_C, 961), t0)  # 961 : détour déclaré
     ajouter_collecte(h, t0, 99)  # valeur arbitraire : ne doit pas changer
     appliquer_releve(h, releve, T1)
     ajouter_collecte(h, T1, 5)
@@ -191,6 +192,24 @@ def test_recompter_collectes(releve, referentiel, lignes_de):
 
     assert recompter_collectes(h, [LIGNE_C], lignes_de, referentiel, {}) == 0
     assert [(c.ascenseurs, c.escaliers, c.stations_sans_acces) for c in h.collectes] == apres
+
+
+def test_recompter_collectes_avec_detour(releve, referentiel, lignes_de):
+    # IUT Feyssine : le 961 a un détour déclaré, la station n'est plus sans accès.
+    h = Historique()
+    t0 = heure("2026-11-28T12:00")
+    appliquer_releve(h, sans(releve, *FERMES_C, 961), t0)
+    ajouter_collecte(h, t0, 99)  # sans le 961 : ne doit pas changer
+    appliquer_releve(h, sans(releve, *FERMES_C), T1)
+    # Valeur enregistrée avant la déclaration du détour.
+    sans_detour = {**referentiel, 96: replace(referentiel[96], detours={})}
+    avant = sum(1 for e in etats_stations(h.en_cours, sans_detour) if e.niveau == SANS_ACCES)
+    ajouter_collecte(h, T1, avant)
+
+    assert recompter_collectes(h, [LIGNE_C], lignes_de, referentiel, {}) == 1
+    assert h.collectes[0].stations_sans_acces == 99
+    assert h.collectes[1].stations_sans_acces == avant - 1
+    assert recompter_collectes(h, [LIGNE_C], lignes_de, referentiel, {}) == 0
 
 
 def test_ligne_de_commande(tmp_path, capsys):

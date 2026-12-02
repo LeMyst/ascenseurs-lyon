@@ -131,7 +131,7 @@ def _referentiel(args):
 
 
 def recompter_collectes(args) -> int:
-    """Applique les interruptions de ligne aux collectes déjà enregistrées."""
+    """Applique les interruptions de ligne et les détours aux collectes déjà enregistrées."""
     hist = historique.charger(args.donnees)
     chemin, referentiel = _referentiel(args)
     quais = equipements.quais_connus(equipements.inventaire(hist.indisponibilites))
@@ -195,7 +195,10 @@ def main(argv: list[str] | None = None) -> int:
 
     r = commandes.add_parser(
         "recompter-collectes",
-        help="appliquer les interruptions de ligne de stations.toml aux collectes enregistrées",
+        help=(
+            "appliquer les interruptions de ligne et les détours de stations.toml "
+            "aux collectes enregistrées"
+        ),
     )
     r.set_defaults(fonction=recompter_collectes)
 
