@@ -64,6 +64,18 @@
   <p>Les escaliers mécaniques ne sont pas pris en compte dans ce calcul : ils ne permettent pas un accès en fauteuil roulant. Leurs pannes restent bien sûr listées.</p>
 </section>
 
+<section class="bloc texte" aria-labelledby="m-interruptions">
+  <h2 id="m-interruptions">Les lignes interrompues</h2>
+  <p>Quand une ligne est arrêtée pour longtemps (travaux, maintenance des funiculaires…), la base signale ses ascenseurs et escaliers mécaniques comme indisponibles. Sans circulation, ce ne sont pas des pannes. Ces arrêts sont déclarés à la main dans le référentiel du site, avec leurs dates ; pendant un arrêt :</p>
+  <ul>
+    <li>un équipement dont <strong>toutes</strong> les lignes sont interrompues, et fermé pendant l'interruption, n'est compté ni dans les chiffres, ni dans le graphique, ni dans les statistiques. Sa page reste consultable ;</li>
+    <li>un équipement qui sert aussi une autre ligne (dans une station de correspondance) reste compté ;</li>
+    <li>un équipement déjà en panne avant l'interruption reste compté : c'est une vraie panne ;</li>
+    <li>une station desservie seulement par des lignes interrompues n'est jamais classée « sans accès » ni « demi-tour », puisqu'aucune rame ne s'y arrête.</li>
+  </ul>
+  <p>Un équipement encore hors service 48&nbsp;heures après la reprise annoncée de la ligne est de nouveau compté comme une panne, à partir de la date de reprise.</p>
+</section>
+
 <section class="bloc texte" aria-labelledby="m-avant">
   <h2 id="m-avant">Avant de vous déplacer</h2>
   <p>Ce site sert à garder une trace et à mesurer. Pour un trajet, consultez l'état en temps réel sur le <a href="{{ URL_TEMPS_REEL }}">site officiel du réseau</a>, ou appelez le service client au {{ TELEPHONE_RESEAU }} (touche 0, tous les jours de 6 h à 22 h).</p>

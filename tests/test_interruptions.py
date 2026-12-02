@@ -1,0 +1,244 @@
+import shutil
+from dataclasses import replace
+from datetime import timedelta
+
+import pytest
+
+from ascenseurs_lyon import historique as hist_module
+from ascenseurs_lyon.__main__ import main
+from ascenseurs_lyon.historique import (
+    Historique,
+    Prevision,
+    ajouter_collecte,
+    appliquer_releve,
+)
+from ascenseurs_lyon.interruptions import (
+    Interruption,
+    alertes_reouverture,
+    charger,
+    etats_comptes,
+    neutraliser_stations,
+    recompter_collectes,
+    separer,
+)
+from ascenseurs_lyon.site import generer
+from ascenseurs_lyon.stations import (
+    DEMI_TOUR,
+    GENE,
+    charger_lignes,
+    etats_stations,
+    lignes_indispo,
+)
+
+from .conftest import FIXTURES, RACINE, heure, sans
+
+T1 = heure("2026-11-28T18:17")
+LIGNE_C = Interruption(("C",), heure("2026-11-05T16:35"), heure("2027-03-31T00:00"), "Travaux")
+FERMES_C = {571, 572, 581, 5701, 5702, 5801}
+
+
+def _hotel_de_ville(releve):
+    """Équipements d'Hôtel de Ville (lignes A et C), absents de l'extrait du 28/11."""
+    modele = next(a for a in releve if a.code_equipement == 582)
+    libelles = {
+        242: "direction Vaulx-en-Velin La Soie, correspondance ligne A / ligne C direction "
+        "Cuire, accès Mairie Annexe",
+        2401: "du quai direction Perrache jusqu'à la sortie Opéra",
+        2403: "du quai de montée ligne C jusqu'au quai ligne A direction Vaulx-en-Velin La Soie",
+    }
+    return [
+        replace(
+            modele,
+            code_equipement=code,
+            type_equipement="ASCENSEUR" if code < 1000 else "ESCALIER",
+            code_station=24,
+            nom_station="Hôtel de Ville L. Pradel",
+            equipement=libelle,
+            cause="Panne",
+            debut_indispo=heure("2026-11-28T00:00"),
+        )
+        for code, libelle in libelles.items()
+    ]
+
+
+@pytest.fixture
+def lignes_de(referentiel):
+    return lambda indispo: lignes_indispo(indispo, referentiel)
+
+
+@pytest.fixture
+def h(releve):
+    h = Historique()
+    appliquer_releve(h, releve + _hotel_de_ville(releve), T1)
+    return h
+
+
+def _episode(h, code):
+    (indispo,) = [i for i in h.indisponibilites if i.code_equipement == code]
+    return indispo
+
+
+# --- lecture ----------------------------------------------------------------------------------
+def test_charger_le_referentiel():
+    (interruption,) = charger(RACINE / "data" / "stations.toml")
+    assert interruption.lignes == ("C",)
+    assert interruption.debut == heure("2026-11-05T16:35")
+    assert interruption.fin == heure("2027-03-31T00:00")
+    assert interruption.active(T1)
+    assert not interruption.active(heure("2027-04-01T08:00"))
+
+
+def test_charger_sans_fin(tmp_path):
+    chemin = tmp_path / "stations.toml"
+    chemin.write_text(
+        '[[interruptions]]\nligne = "F1"\ndebut = 2027-06-01\n\n'
+        '[[interruptions]]\nlignes = ["F1", "F2"]\ndebut = 2027-07-01T06:00:00\nfin = 2027-07-20\n',
+        encoding="utf-8",
+    )
+    premiere, seconde = charger(chemin)
+    assert premiere.lignes == ("F1",) and premiere.fin is None
+    assert premiere.debut == heure("2027-06-01T00:00")
+    assert seconde.debut == heure("2027-07-01T06:00") and seconde.nom_lignes == "lignes F1 et F2"
+    assert charger(tmp_path / "absent.toml") == []
+
+
+# --- épisodes ---------------------------------------------------------------------------------
+def test_equipements_de_la_ligne_c_ecartes(h, lignes_de):
+    comptees, ecartees = separer(h.en_cours, [LIGNE_C], lignes_de, T1)
+    assert {i.code_equipement for i, _ in ecartees} == FERMES_C
+    codes = {i.code_equipement for i in comptees}
+    assert 582 in codes  # en panne depuis le 09/09, avant l'interruption
+    assert {242, 2401, 2403} <= codes  # Hôtel de Ville : servent aussi la ligne A
+    assert len(comptees) + len(ecartees) == len(h.en_cours)
+    assert separer(h.en_cours, [], lignes_de, T1) == (h.en_cours, [])
+
+
+def test_episode_commence_apres_la_reprise(h, lignes_de):
+    indispo = replace(_episode(h, 571), debut_indispo=heure("2027-04-05T00:00"))
+    indispo.premiere_observation = heure("2027-04-05T08:00")
+    comptees, ecartees = separer([indispo], [LIGNE_C], lignes_de, heure("2027-04-05T10:00"))
+    assert comptees == [indispo] and ecartees == []
+
+
+def test_reouverture(h, lignes_de):
+    fin = LIGNE_C.fin
+    indispo = _episode(h, 571)
+    indispo.previsions = [
+        Prevision(heure("2027-01-31T20:30"), T1),
+        Prevision(heure("2027-03-30T20:30"), T1 + timedelta(days=1)),  # report pendant l'arrêt
+        Prevision(heure("2027-04-10T17:30"), fin + timedelta(hours=1)),  # report après
+    ]
+    assert indispo.nb_reports == 2
+
+    avant = fin + timedelta(hours=47)
+    comptees, ecartees = separer([indispo], [LIGNE_C], lignes_de, avant)
+    assert comptees == [] and len(ecartees) == 1
+    (message,) = alertes_reouverture([indispo], [LIGNE_C], lignes_de, avant)
+    assert "n°571" in message and "stations.toml" in message
+    assert alertes_reouverture([indispo], [LIGNE_C], lignes_de, fin - timedelta(hours=1)) == []
+
+    apres = fin + timedelta(hours=49)
+    (compte,), ecartees = separer([indispo], [LIGNE_C], lignes_de, apres)
+    assert ecartees == []
+    assert compte.debut == fin and compte.duree(apres) == timedelta(hours=49)
+    assert compte.nb_reports == 1  # seul le report après la reprise compte
+    assert compte.fin_prevue == heure("2027-04-10T17:30")
+    assert indispo.debut == heure("2026-11-28T00:00")  # l'original n'est pas modifié
+    assert len(indispo.previsions) == 3
+    assert alertes_reouverture([indispo], [LIGNE_C], lignes_de, apres) == []
+
+    # Terminé avant la fin des 48 h : reste écarté.
+    indispo.fin_constatee = fin + timedelta(hours=10)
+    indispo.derniere_observation = fin + timedelta(hours=9)
+    assert separer([indispo], [LIGNE_C], lignes_de, apres)[0] == []
+
+
+# --- stations ---------------------------------------------------------------------------------
+def test_stations_de_la_ligne_c(h, referentiel, lignes_de):
+    comptees, _ = separer(h.en_cours, [LIGNE_C], lignes_de, T1)
+    brut = {e.nom: e for e in etats_stations(comptees, referentiel)}
+    assert "Croix-Rousse" not in brut  # tous ses équipements sont écartés
+    assert brut["Hénon"].niveau == DEMI_TOUR  # 582 seul
+
+    etats = {e.nom: e for e in etats_comptes(comptees, referentiel, {}, [LIGNE_C], T1)}
+    assert etats["Hénon"].niveau == GENE
+    assert "aucune rame ne dessert la station" in etats["Hénon"].raisons[0]
+    hotel_de_ville = etats["Hôtel de Ville Louis Pradel"]
+    assert not any("aucune rame" in r for r in hotel_de_ville.raisons)
+
+    # Une fois la ligne rouverte, la station est de nouveau évaluée.
+    apres = neutraliser_stations(
+        etats_stations(comptees, referentiel), [LIGNE_C], heure("2027-04-01T08:00")
+    )
+    assert {e.nom: e for e in apres}["Hénon"].niveau == DEMI_TOUR
+
+
+# --- collectes --------------------------------------------------------------------------------
+def test_recompter_collectes(releve, referentiel, lignes_de):
+    h = Historique()
+    t0 = heure("2026-11-28T12:00")
+    appliquer_releve(h, sans(releve, *FERMES_C), t0)
+    ajouter_collecte(h, t0, 99)  # valeur arbitraire : ne doit pas changer
+    appliquer_releve(h, releve, T1)
+    ajouter_collecte(h, T1, 5)
+    avant = [(c.ascenseurs, c.escaliers, c.stations_sans_acces) for c in h.collectes]
+
+    assert recompter_collectes(h, [LIGNE_C], lignes_de, referentiel, {}) == 1
+    apres = [(c.ascenseurs, c.escaliers, c.stations_sans_acces) for c in h.collectes]
+    assert apres[0] == avant[0]
+    assert apres[1][0] == avant[1][0] - 3 and apres[1][1] == avant[1][1] - 3
+    assert apres[1][2] < avant[1][2]  # Croix-Rousse n'est plus sans accès
+
+    assert recompter_collectes(h, [LIGNE_C], lignes_de, referentiel, {}) == 0
+    assert [(c.ascenseurs, c.escaliers, c.stations_sans_acces) for c in h.collectes] == apres
+
+
+def test_ligne_de_commande(tmp_path, capsys):
+    shutil.copy(RACINE / "data" / "stations.toml", tmp_path / "stations.toml")
+    commun = ["--donnees", str(tmp_path), "--maintenant", "2026-11-28T18:00"]
+    fichier = ["--fichier", str(FIXTURES / "releve_2026-11-28.csv"), "--sans-arrets"]
+    assert main([*commun, "collecter", *fichier]) == 0
+    assert "6 équipement(s) fermé(s)" in capsys.readouterr().out
+    (collecte,) = hist_module.charger(tmp_path).collectes
+    assert (
+        len(hist_module.charger(tmp_path).en_cours) == collecte.ascenseurs + collecte.escaliers + 6
+    )
+
+    assert main([*commun, "recompter-collectes"]) == 0
+    assert "0 collecte(s) recalculée(s) sur 1" in capsys.readouterr().out
+
+
+# --- site -------------------------------------------------------------------------------------
+def test_site_avec_interruption(h, referentiel, tmp_path):
+    lignes = charger_lignes(RACINE / "data" / "stations.toml")
+    ajouter_collecte(h, T1, 0)
+    generer(h, referentiel, tmp_path, T1, lignes, [LIGNE_C])
+
+    accueil = (tmp_path / "index.html").read_text(encoding="utf-8")
+    encadre = accueil.split('id="titre-interruptions"')[1].split('id="titre-sans-acces"')[0]
+    assert "Ligne C interrompue depuis le jeudi 5 novembre 2026 à 16 h 35" in encadre
+    for code in FERMES_C:
+        assert f"equipements/{code}.html" in encadre
+    assert "equipements/582.html" not in encadre
+    sans_acces = accueil.split('id="titre-sans-acces"')[1].split('id="titre-demi-tour"')[0]
+    assert "Croix-Rousse" not in sans_acces and "Hénon" not in sans_acces
+    demi_tour = accueil.split('id="titre-demi-tour"')[1].split('id="titre-reportees"')[0]
+    assert "Hénon" not in demi_tour
+    chiffre = accueil.split('class="chiffres"')[1].split("</ul>")[0]
+    nb_ascenseurs = sum(1 for i in h.en_cours if i.est_ascenseur) - 3
+    assert f'<span class="chiffre">{nb_ascenseurs}</span>' in chiffre
+
+    croix_rousse = (tmp_path / "equipements" / "571.html").read_text(encoding="utf-8")
+    assert "Fermé pendant l'interruption de la ligne C" in croix_rousse
+    henon = (tmp_path / "equipements" / "582.html").read_text(encoding="utf-8")
+    assert "interruption" not in henon
+
+    historique = (tmp_path / "historique.html").read_text(encoding="utf-8")
+    assert "6 fermetures ne sont pas listées" in historique or (
+        "6 fermetures ne sont pas listées" in historique
+    )
+    assert "equipements/571.html" not in historique
+
+    for page in tmp_path.rglob("*.html"):
+        texte = page.read_text(encoding="utf-8")
+        assert "TCL" not in texte.replace("tcl.fr", ""), page.name

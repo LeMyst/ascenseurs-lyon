@@ -15,6 +15,23 @@
   <li class="chiffre-alerte"><span class="chiffre">{{ sans_acces|length }}</span> {{ "station sans accès en ascenseur" if sans_acces|length < 2 else "stations sans accès en ascenseur" }}</li>
 </ul>
 
+{% if interruptions_actives %}
+<section class="bloc" aria-labelledby="titre-interruptions">
+  <h2 id="titre-interruptions">{{ "Ligne interrompue" if interruptions_actives|length == 1 and interruptions_actives[0][0].lignes|length == 1 else "Lignes interrompues" }}</h2>
+  {% for interruption, fermes in interruptions_actives %}
+  <p>{{ pastilles(interruption.lignes|list) }} {{ interruption.libelle() }}.{% if interruption.motif %} Motif : {{ interruption.motif|lower }}.{% endif %}</p>
+  <p>Sans circulation, il est normal que les ascenseurs et escaliers mécaniques de la ligne soient fermés : ceux qui ont été fermés pendant l'interruption ne sont comptés ni dans les chiffres ci-dessus, ni dans les statistiques. Un équipement qui sert aussi une autre ligne, ou déjà en panne avant l'interruption, reste compté. <a href="methode.html#m-interruptions">En savoir plus</a></p>
+  {% if fermes %}
+  <ul class="compact" aria-label="{{ pluriel(fermes|length, 'équipement fermé non compté', 'équipements fermés non comptés') }}">
+    {% for i in fermes %}
+    <li><a href="equipements/{{ i.code_equipement }}.html">{{ i|type_libelle }} n°{{ i.code_equipement }}</a>, {{ nom_station(i) }} ({{ i.equipement }})</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% endfor %}
+</section>
+{% endif %}
+
 <section class="bloc bloc-alerte" aria-labelledby="titre-sans-acces">
   <h2 id="titre-sans-acces">Stations où l'on ne peut pas sortir en ascenseur</h2>
   <p>Une personne en fauteuil roulant ne peut ni entrer ni sortir à ces stations, même en faisant demi-tour pour arriver par l'autre quai.</p>

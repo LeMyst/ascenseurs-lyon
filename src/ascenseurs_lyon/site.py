@@ -9,9 +9,10 @@ from pathlib import Path
 from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescape
 from markupsafe import Markup, escape
 
-from . import FUSEAU, equipements, stats
+from . import FUSEAU, equipements, interruptions, stats
 from .arrets import URL_FICHE_ARRETS, URL_LICENCE_OUVERTE
 from .historique import URL_FICHE_SOURCE, URL_LICENCE, Collecte, Historique, Indisponibilite
+from .interruptions import Interruption
 from .stations import (
     DEMI_TOUR,
     SANS_ACCES,
@@ -19,10 +20,9 @@ from .stations import (
     Ligne,
     StationRef,
     cle_ligne,
-    etats_stations,
     ligne_affichee,
     lignes_de,
-    lignes_equipement,
+    lignes_indispo,
 )
 
 #: Nom du site : volontairement neutre, sans marque.
@@ -245,9 +245,7 @@ class Contexte:
 
     def lignes_de(self, indispo: Indisponibilite) -> list[str]:
         """Lignes concernées par l'équipement (« ? » si rien ne permet de le savoir)."""
-        return lignes_equipement(indispo.equipement, self.lignes_station(indispo.code_station)) or [
-            "?"
-        ]
+        return lignes_indispo(indispo, self.referentiel)
 
     def nom_station(self, indispo: Indisponibilite) -> str:
         ref = self.referentiel.get(indispo.code_station)
@@ -374,8 +372,14 @@ def generer(
     sortie: Path,
     maintenant: datetime,
     lignes: dict[str, Ligne] | None = None,
+    arrets_lignes: list[Interruption] | None = None,
 ) -> list[Path]:
-    """Écrit le site complet dans ``sortie`` et renvoie la liste des fichiers produits."""
+    """Écrit le site complet dans ``sortie`` et renvoie la liste des fichiers produits.
+
+    ``arrets_lignes`` : interruptions de ligne ; les équipements fermés pendant l'une d'elles
+    sont écartés des chiffres, des stations sans accès et des statistiques.
+    """
+    arrets_lignes = arrets_lignes or []
     sortie = Path(sortie)
     if sortie.exists():
         shutil.rmtree(sortie)
@@ -384,9 +388,22 @@ def generer(
     env = environnement(contexte)
     fichiers: list[Path] = []
 
-    en_cours = historique.en_cours
     quais = equipements.quais_connus(equipements.inventaire(historique.indisponibilites))
-    etats = etats_stations(en_cours, referentiel, quais)
+    comptees, ecartees = interruptions.separer(
+        historique.indisponibilites, arrets_lignes, contexte.lignes_de, maintenant
+    )
+    # Vue des épisodes comptés : accueil, historique et statistiques n'utilisent qu'elle.
+    vue = Historique(comptees, historique.collectes)
+    en_cours = vue.en_cours
+    etats = interruptions.etats_comptes(en_cours, referentiel, quais, arrets_lignes, maintenant)
+    ecarte = {indispo.id: interruption for indispo, interruption in ecartees}
+    comptes = {i.id: i for i in comptees}  # copies tronquées comprises
+    tronque = {
+        i.id: interruption
+        for i in historique.indisponibilites
+        if i.id not in ecarte
+        and (interruption := interruptions.interruption_de(i, contexte.lignes_de(i), arrets_lignes))
+    }
     commun = {
         "maintenant": maintenant,
         "genere_le": maintenant,
@@ -413,16 +430,29 @@ def generer(
             reverse=True,
         ),
         par_ligne=_par_ligne(etats, contexte),
+        interruptions_actives=[
+            (
+                interruption,
+                sorted(
+                    (i for i, x in ecartees if x == interruption and i.en_cours),
+                    key=lambda i: (contexte.nom_station(i), i.code_equipement),
+                ),
+            )
+            for interruption in arrets_lignes
+            if interruption.active(maintenant)
+            or any(x == interruption and i.en_cours for i, x in ecartees)
+        ],
     )
     ecrire(
         "historique.html",
         "historique.html",
         page="historique",
         indisponibilites=sorted(
-            historique.indisponibilites, key=lambda i: (i.debut, i.code_equipement), reverse=True
+            vue.indisponibilites, key=lambda i: (i.debut, i.code_equipement), reverse=True
         ),
+        nb_ecartees=len(ecartees),
     )
-    statistiques = stats.calculer(historique, maintenant)
+    statistiques = stats.calculer(vue, maintenant)
     for station in statistiques.stations_ascenseurs:
         if station.code in referentiel:
             station.nom = referentiel[station.code].nom
@@ -448,10 +478,21 @@ def generer(
             recent=recent,
             lignes_station=lignes_de(recent.code_station, episodes, referentiel),
             episodes=[
-                (i, chronologie(i), episodes[rang + 1] if rang + 1 < len(episodes) else None)
+                (
+                    i,
+                    chronologie(i),
+                    episodes[rang + 1] if rang + 1 < len(episodes) else None,
+                    ecarte.get(i.id),
+                    tronque.get(i.id),
+                )
                 for rang, i in enumerate(episodes)
             ],
-            duree_cumulee=sum((i.duree(maintenant) for i in episodes), timedelta(0)),
+            nb_ecartes=sum(1 for i in episodes if i.id in ecarte),
+            avec_interruption=any(i.id in ecarte or i.id in tronque for i in episodes),
+            duree_cumulee=sum(
+                (comptes[i.id].duree(maintenant) for i in episodes if i.id in comptes),
+                timedelta(0),
+            ),
         )
 
     for nom in ("style.css", "graphique.js"):

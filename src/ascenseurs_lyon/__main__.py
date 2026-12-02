@@ -6,8 +6,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from . import FUSEAU, arrets, equipements, historique, site, source
-from .stations import SANS_ACCES, charger_lignes, charger_referentiel, etats_stations
+from . import FUSEAU, arrets, equipements, historique, interruptions, site, source
+from .stations import SANS_ACCES, charger_lignes, charger_referentiel, lignes_indispo
 
 VAR_IDENTIFIANT = "DATAGRANDLYON_IDENTIFIANT"
 VAR_MOT_DE_PASSE = "DATAGRANDLYON_MOT_DE_PASSE"
@@ -51,17 +51,30 @@ def collecter(args) -> int:
     auto, messages = _lignes_automatiques(args, alertes, manuel, maintenant)
     referentiel = arrets.completer_referentiel(manuel, auto)
     connus = equipements.inventaire(hist.indisponibilites)
-    sans_acces = sum(
-        1
-        for e in etats_stations(hist.en_cours, referentiel, equipements.quais_connus(connus))
-        if e.niveau == SANS_ACCES
+    arrets_lignes = interruptions.charger(chemin)
+
+    def lignes_de(indispo):
+        return lignes_indispo(indispo, referentiel)
+
+    comptees, ecartees = interruptions.separer(hist.en_cours, arrets_lignes, lignes_de, maintenant)
+    etats = interruptions.etats_comptes(
+        comptees, referentiel, equipements.quais_connus(connus), arrets_lignes, maintenant
     )
-    historique.ajouter_collecte(hist, maintenant, sans_acces)
+    sans_acces = sum(1 for e in etats if e.niveau == SANS_ACCES)
+    historique.ajouter_collecte(hist, maintenant, sans_acces, en_cours=comptees)
     historique.enregistrer(hist, args.donnees, alertes)
     equipements.enregistrer(connus, args.donnees)
 
     print(f"Collecte du {maintenant:%d/%m/%Y %H:%M} : {len(alertes)} équipements hors service.")
     print(bilan.resume())
+    if ecartees:
+        print(
+            f"{len(ecartees)} équipement(s) fermé(s) pendant une interruption de ligne, "
+            "non comptés."
+        )
+    messages += interruptions.alertes_reouverture(
+        hist.en_cours, arrets_lignes, lignes_de, maintenant
+    )
     inconnues = sorted({a.code_station for a in alertes} - set(manuel))
     if inconnues:
         print(f"Stations absentes du référentiel : {', '.join(map(str, inconnues))}")
@@ -109,14 +122,44 @@ def _lignes_automatiques(args, alertes, manuel, maintenant):
     return gardees, messages
 
 
-def generer(args) -> int:
-    hist = historique.charger(args.donnees)
+def _referentiel(args):
     chemin = Path(args.donnees) / "stations.toml"
     referentiel = arrets.completer_referentiel(
         charger_referentiel(chemin), arrets.charger(args.donnees)
     )
+    return chemin, referentiel
+
+
+def recompter_collectes(args) -> int:
+    """Applique les interruptions de ligne aux collectes déjà enregistrées."""
+    hist = historique.charger(args.donnees)
+    chemin, referentiel = _referentiel(args)
+    quais = equipements.quais_connus(equipements.inventaire(hist.indisponibilites))
+    modifiees = interruptions.recompter_collectes(
+        hist,
+        interruptions.charger(chemin),
+        lambda indispo: lignes_indispo(indispo, referentiel),
+        referentiel,
+        quais,
+    )
+    if modifiees:
+        historique.enregistrer(hist, args.donnees)
+    print(f"{modifiees} collecte(s) recalculée(s) sur {len(hist.collectes)}.")
+    return 0
+
+
+def generer(args) -> int:
+    hist = historique.charger(args.donnees)
+    chemin, referentiel = _referentiel(args)
     maintenant = _maintenant(args.maintenant)
-    fichiers = site.generer(hist, referentiel, args.sortie, maintenant, charger_lignes(chemin))
+    fichiers = site.generer(
+        hist,
+        referentiel,
+        args.sortie,
+        maintenant,
+        charger_lignes(chemin),
+        interruptions.charger(chemin),
+    )
     print(f"{len(fichiers)} fichiers générés dans {args.sortie}/")
     return 0
 
@@ -149,6 +192,12 @@ def main(argv: list[str] | None = None) -> int:
     g = commandes.add_parser("generer", help="générer le site statique")
     g.add_argument("--sortie", type=Path, default=Path("_site"), help="dossier de sortie")
     g.set_defaults(fonction=generer)
+
+    r = commandes.add_parser(
+        "recompter-collectes",
+        help="appliquer les interruptions de ligne de stations.toml aux collectes enregistrées",
+    )
+    r.set_defaults(fonction=recompter_collectes)
 
     args = analyseur.parse_args(argv)
     return args.fonction(args)

@@ -37,6 +37,10 @@ La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PAS
   Résultat dans `data/stations_auto.json` (généré). `stations.toml` reste prioritaire, et les
   noms affichés n'en viennent jamais (le jeu contient des noms commerciaux). Un échec du
   téléchargement n'arrête pas la collecte ; `--sans-arrets` le désactive.
+- `interruptions.py` : lignes arrêtées déclarées dans `stations.toml` (`[[interruptions]]`) ;
+  écarte à la lecture les équipements fermés pendant l'arrêt (collecte, site, statistiques).
+  `indisponibilites.json` n'est pas modifié. `recompter-collectes` (sous-commande ponctuelle)
+  applique une interruption nouvellement déclarée aux lignes déjà écrites de `collectes.csv`.
 - `stats.py` : statistiques. `site.py` : génération Jinja2 (`gabarits/`, `statique/`),
   chronologie des annonces, graphique SVG.
 - `data/` : `indisponibilites.json` (source de vérité de l'historique), `stations_auto.json`, `collectes.csv`,
@@ -78,6 +82,13 @@ La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PAS
     (`data/equipements.json`) : deux ascenseurs connus sur un même quai -> la panne de l'un
     ne bloque pas ce quai.
   - Les escaliers mécaniques n'entrent pas dans ce calcul.
+- **Interruptions de ligne** (ligne C du 05/11/2026 au 31/03/2027, maintenance des
+  funiculaires) : déclaration manuelle, pas de détection automatique. Un épisode est écarté
+  (chiffres, graphique, statistiques, stations sans accès) si **toutes** les lignes de
+  l'équipement sont interrompues (Hôtel de Ville A + C reste compté) et s'il a commencé pendant
+  l'interruption (à un jour près ; une panne antérieure, comme le 582 à Hénon, reste comptée).
+  Encore en cours 48 h après la fin déclarée : de nouveau compté, à partir de cette fin. Une
+  station dont toutes les lignes sont interrompues n'est ni « sans accès » ni « demi-tour ».
 - Compatibilité : `indisponibilites.json` doit rester relisible. Tout nouveau champ doit avoir
   une valeur par défaut au chargement (voir `debuts`).
 
