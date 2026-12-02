@@ -15,6 +15,8 @@
 <span class="niveau niveau-sans-acces"><span aria-hidden="true">⛔</span> Sans accès en ascenseur</span>
 {% elif etat.niveau == "demi_tour" %}
 <span class="niveau niveau-demi-tour"><span aria-hidden="true">↩</span> Demi-tour nécessaire</span>
+{% elif etat.niveau == "detour" %}
+<span class="niveau niveau-detour"><span aria-hidden="true">↷</span> Détour à pied</span>
 {% else %}
 <span class="niveau niveau-gene"><span aria-hidden="true">⚠</span> Gêne</span>
 {% endif %}

@@ -4,8 +4,10 @@ from ascenseurs_lyon.equipements import inventaire, quais_connus
 from ascenseurs_lyon.historique import Historique, appliquer_releve
 from ascenseurs_lyon.stations import (
     DEMI_TOUR,
+    DETOUR,
     GENE,
     SANS_ACCES,
+    Detour,
     StationRef,
     alternative_hors_station,
     charger_lignes,
@@ -105,7 +107,6 @@ def test_stations_sans_acces_du_28_novembre(releve, referentiel):
         "Croix-Rousse",
         "Guillotière Gabriel Péri",
         "Hénon",
-        "IUT Feyssine",
     }
     assert etats["Hénon"].lignes == ["C"]
     assert not etats["Hénon"].verifie
@@ -114,6 +115,26 @@ def test_stations_sans_acces_du_28_novembre(releve, referentiel):
     assert etats["Brotteaux"].niveau == DEMI_TOUR
     assert etats["Bellecour"].niveau == GENE
     assert etats["Laennec"].niveau == GENE  # escaliers uniquement
+
+
+def test_detour_a_pied_plutot_que_sans_acces(releve, referentiel):
+    # IUT Feyssine : le 961 (quais <-> boulevard en hauteur) se contourne à pied.
+    etat = _etats(releve, referentiel)["IUT Feyssine"]
+    assert etat.niveau == DETOUR
+    assert "détour à pied d'environ 470 m" in etat.raisons[0]
+    assert "parc de la Feyssine" in etat.raisons[0]
+    # Sans détour déclaré, la liaison « impossible » rend la station sans accès.
+    referentiel = dict(referentiel)
+    referentiel[96] = StationRef(96, "IUT Feyssine", ["T1"])
+    assert _etats(releve, referentiel)["IUT Feyssine"].niveau == SANS_ACCES
+
+
+def test_detour_n_efface_pas_les_autres_ascenseurs(releve, referentiel):
+    referentiel = dict(referentiel)
+    referentiel[58] = StationRef(58, "Hénon", ["C"], detours={581: Detour(581, 300, "test.")})
+    etat = _etats(releve, referentiel)["Hénon"]
+    assert etat.niveau == DEMI_TOUR  # le 582 reste bloquant
+    assert any("n°581" in r and "300 m" in r for r in etat.raisons)
 
 
 def test_un_seul_quai_touche_donne_un_demi_tour(releve, referentiel):

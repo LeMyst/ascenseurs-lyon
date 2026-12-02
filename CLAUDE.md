@@ -84,6 +84,10 @@ La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PAS
   - `equipements.py` recalcule à chaque collecte l'inventaire des équipements déjà vus
     (`data/equipements.json`) : deux ascenseurs connus sur un même quai -> la panne de l'un
     ne bloque pas ce quai.
+  - `[[stations.N.detours]]` (stations.toml) : un chemin sans marches remplace l'ascenseur,
+    au prix d'un détour à pied (IUT Feyssine, 961 : environ 470 m par les boulevards Laurent
+    Bonnevay et Niels Bohr). Sa panne donne le niveau `detour` (« Détour à pied », listé avec
+    les demi-tours), jamais « sans accès », même si la liaison est déclarée impossible.
   - Les escaliers mécaniques n'entrent pas dans ce calcul.
 - **Interruptions de ligne** (ligne C du 05/11/2026 au 31/03/2027, maintenance des
   funiculaires) : déclaration manuelle, pas de détection automatique. Un épisode est écarté

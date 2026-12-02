@@ -15,6 +15,7 @@ from .historique import URL_FICHE_SOURCE, URL_LICENCE, Collecte, Historique, Ind
 from .interruptions import Interruption
 from .stations import (
     DEMI_TOUR,
+    DETOUR,
     SANS_ACCES,
     EtatStation,
     Ligne,
@@ -423,7 +424,7 @@ def generer(
         nb_ascenseurs=sum(1 for i in en_cours if i.est_ascenseur),
         nb_escaliers=sum(1 for i in en_cours if not i.est_ascenseur),
         sans_acces=[e for e in etats if e.niveau == SANS_ACCES],
-        demi_tour=[e for e in etats if e.niveau == DEMI_TOUR],
+        demi_tour=[e for e in etats if e.niveau in (DEMI_TOUR, DETOUR)],
         reportees=sorted(
             (i for i in en_cours if i.nb_reports or i.nb_debuts_modifies),
             key=_cle_decalages,

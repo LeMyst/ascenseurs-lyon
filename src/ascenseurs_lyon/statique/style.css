@@ -129,7 +129,7 @@ h4 { font-size: 1.05rem; }
 /* Niveaux : toujours texte + symbole, jamais la couleur seule */
 .niveau { display: inline-block; font-weight: 700; font-size: 0.9rem; padding: 0.15rem 0.55rem; border-radius: 4px; border: 1px solid; }
 .niveau-sans-acces { color: var(--critique-texte); background: var(--critique-fond); border-color: var(--critique-bord); }
-.niveau-demi-tour { color: var(--attention-texte); background: var(--attention-fond); border-color: var(--attention-bord); }
+.niveau-demi-tour, .niveau-detour { color: var(--attention-texte); background: var(--attention-fond); border-color: var(--attention-bord); }
 .niveau-gene { color: var(--gene-texte); background: var(--gene-fond); border-color: var(--gene-bord); }
 
 /* Pastilles de lignes : simple repère coloré (rectangle arrondi), texte noir ou blanc

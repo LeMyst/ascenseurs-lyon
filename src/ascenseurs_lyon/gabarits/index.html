@@ -60,8 +60,8 @@
 </section>
 
 <section class="bloc" aria-labelledby="titre-demi-tour">
-  <h2 id="titre-demi-tour">Stations où il faut faire demi-tour</h2>
-  <p>Un quai n'a plus d'ascenseur : pour sortir, il faut continuer jusqu'à la station suivante, puis revenir par l'autre quai.</p>
+  <h2 id="titre-demi-tour">Stations où il faut faire demi-tour ou un détour</h2>
+  <p>Un quai n'a plus d'ascenseur : pour sortir, il faut continuer jusqu'à la station suivante, puis revenir par l'autre quai. Ou bien un chemin sans marches remplace l'ascenseur, au prix d'un détour à pied.</p>
   {% if demi_tour %}
   <ul class="liste-stations">
     {% for etat in demi_tour %}
@@ -130,6 +130,11 @@
       {% set ancres.vues = ancres.vues + [etat.code] %}
       <h4>{{ etat.nom }}{% if etat.lignes|length > 1 %} <span class="lignes">(station desservie par {{ etat.lignes|lignes_texte }})</span>{% endif %}</h4>
       <p>{{ niveau_station(etat) }}</p>
+      {% if etat.niveau == "detour" %}
+      <ul class="raisons">
+        {% for raison in etat.raisons %}<li>{{ raison }}</li>{% endfor %}
+      </ul>
+      {% endif %}
       <ul class="equipements">
         {% for i in equipements %}{{ equipement(i, maintenant) }}{% endfor %}
       </ul>
