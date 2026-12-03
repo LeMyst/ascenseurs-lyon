@@ -120,6 +120,25 @@ def test_aucune_marque_dans_le_texte_affiche(releve, referentiel, tmp_path):
         assert "LOU" not in texte, page.name  # nom commercial retiré du nom de station
 
 
+def test_tableaux_dans_une_region_defilante(releve, referentiel, tmp_path):
+    """Reflow à 320 px (WCAG 1.4.10) : chaque tableau défile dans sa propre région,
+    nommée par sa légende ; les noms des régions sont uniques sur la page."""
+    import re
+
+    h = _historique(releve)
+    generer(h, referentiel, tmp_path, T3, charger_lignes(RACINE / "data" / "stations.toml"))
+    for page in tmp_path.rglob("*.html"):
+        html = page.read_text(encoding="utf-8")
+        regions = re.findall(
+            r'<div class="tableau-defilant" role="region" aria-labelledby="([^"]+)" tabindex="0">'
+            r'\s*<table[^>]*>\s*<caption id="([^"]+)">',
+            html,
+        )
+        assert len(regions) == html.count("<table"), page.name
+        assert all(region == legende for region, legende in regions), page.name
+        assert len({region for region, _ in regions}) == len(regions), page.name
+
+
 def test_lignes_affichees(releve, referentiel, tmp_path):
     h = _historique(releve)
     generer(h, referentiel, tmp_path, T3, charger_lignes(RACINE / "data" / "stations.toml"))

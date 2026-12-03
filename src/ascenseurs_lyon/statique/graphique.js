@@ -42,5 +42,9 @@
       zone.addEventListener("pointerenter", () => montrer(zone));
     }
     svg.addEventListener("pointerleave", cacher);
+    // WCAG 1.4.13 : l'infobulle se ferme avec Échap, sans déplacer le pointeur.
+    document.addEventListener("keydown", (evenement) => {
+      if (evenement.key === "Escape" && !bulle.hidden) cacher();
+    });
   }
 })();
