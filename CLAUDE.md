@@ -55,6 +55,9 @@ La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PAS
 - Thème sombre par défaut ; interrupteur soleil / lune dans l'en-tête (`role="switch"`, nom
   « Thème sombre » ; `statique/theme.js`, choix retenu dans `localStorage`). Le thème est porté par `<meta name="color-scheme">` ; les
   couleurs sont des `light-dark(clair, sombre)` dans `style.css`. Impression en thème clair.
+  Sans `light-dark()` (Safari < 17.5…), un bloc `@supports not` redonne les mêmes valeurs
+  (sombres à l'écran, claires à l'impression) et l'interrupteur reste masqué ; toute couleur
+  modifiée l'est aux deux endroits (`tests/test_style.py` le vérifie).
 - Le graphique et le tableau des statistiques ne gardent qu'une collecte par jour au-delà de
   7 jours (`site.collectes_affichees`) ; `collectes.csv` reste complet.
 

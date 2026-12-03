@@ -4,7 +4,7 @@
   for (const cadre of document.querySelectorAll(".cadre-graphique")) {
     const svg = cadre.querySelector("svg");
     const bulle = cadre.querySelector(".infobulle");
-    const reticule = svg.querySelector(".reticule");
+    const reticule = svg?.querySelector(".reticule");
     if (!svg || !bulle || !reticule) continue;
 
     const ligne = (texte) => {
