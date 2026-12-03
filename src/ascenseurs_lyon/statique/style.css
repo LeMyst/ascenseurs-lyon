@@ -22,7 +22,7 @@
   --gene-fond: light-dark(#eef1f5, #252b33);
   --gene-bord: light-dark(#8b97a6, #6f7b8a);
   --serie-ascenseurs: light-dark(#257de0, #338ced);
-  --serie-escaliers: light-dark(#f47230, #e76624);
+  --serie-escaliers: light-dark(#d9580f, #e76624);
   --grille: light-dark(#e3e3e3, #333333);
   --bord-pastille: light-dark(rgb(0 0 0 / 0.18), rgb(255 255 255 / 0.3));
   --largeur: 62rem;
@@ -75,7 +75,7 @@
       --gene-fond: #eef1f5;
       --gene-bord: #8b97a6;
       --serie-ascenseurs: #257de0;
-      --serie-escaliers: #f47230;
+      --serie-escaliers: #d9580f;
       --grille: #e3e3e3;
       --bord-pastille: rgb(0 0 0 / 0.18);
     }
@@ -158,7 +158,7 @@ h4 { font-size: 1.05rem; }
 .texte { max-width: 46rem; }
 
 /* Chiffres clés */
-.chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.75rem; list-style: none; padding: 0; margin: 1.25rem 0; }
+.chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: 0.75rem; list-style: none; padding: 0; margin: 1.25rem 0; }
 .chiffres li { background: var(--fond-2); border: 1px solid var(--bordure); border-radius: 6px; padding: 0.75rem 1rem; }
 .chiffre { display: block; font-size: 2rem; font-weight: 700; line-height: 1.1; }
 .chiffre-alerte { border-left: 6px solid var(--critique-bord) !important; }
@@ -169,7 +169,7 @@ h4 { font-size: 1.05rem; }
 .bloc-alerte > h2 { margin-top: 0.2em; }
 
 /* Cartes des stations sans accès */
-.cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; list-style: none; padding: 0; }
+.cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1rem; list-style: none; padding: 0; }
 .carte { border: 1px solid var(--bordure); border-radius: 6px; padding: 0.9rem 1rem; background: var(--fond); }
 .carte h3 { margin: 0 0 0.4rem; }
 .carte-sans-acces { border-top: 4px solid var(--critique-bord); }
@@ -189,7 +189,7 @@ h4 { font-size: 1.05rem; }
 .pastilles { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; vertical-align: middle; }
 .pastille-ligne {
   display: inline-flex; align-items: center; justify-content: center;
-  min-width: 1.9em; height: 1.55em; padding: 0 0.35em; border-radius: 4px;
+  min-width: 1.9em; min-height: 1.55em; padding: 0 0.35em; border-radius: 4px;
   background: var(--fond-ligne, #575757); color: var(--texte-ligne, #ffffff);
   border: 1px solid var(--bord-pastille);
   font-size: 0.85rem; font-weight: 700; line-height: 1; white-space: nowrap;
@@ -256,7 +256,8 @@ details summary { cursor: pointer; color: var(--lien); margin: 0.5rem 0; }
 .graphique .axe { fill: var(--texte-2); font-size: 12px; }
 .graphique .serie { fill: none; stroke-width: 2; stroke-linejoin: round; }
 .graphique .serie.serie-ascenseurs { stroke: var(--serie-ascenseurs); }
-.graphique .serie.serie-escaliers { stroke: var(--serie-escaliers); }
+/* Tirets pour les escaliers : les deux courbes se distinguent sans la couleur. */
+.graphique .serie.serie-escaliers { stroke: var(--serie-escaliers); stroke-dasharray: 7 4; }
 .graphique .point { stroke: var(--fond); stroke-width: 2; }
 .graphique .point.serie-ascenseurs { fill: var(--serie-ascenseurs); }
 .graphique .point.serie-escaliers { fill: var(--serie-escaliers); }
@@ -264,9 +265,10 @@ details summary { cursor: pointer; color: var(--lien); margin: 0.5rem 0; }
 .graphique .zone { fill: transparent; }
 .graphique .reticule { stroke: var(--texte-2); stroke-width: 1; stroke-dasharray: 3 3; pointer-events: none; }
 .legende { display: flex; gap: 1.25rem; list-style: none; padding: 0; margin: 0 0 0.5rem; font-size: 0.95rem; }
-.pastille { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; vertical-align: -0.05rem; }
-.pastille.serie-ascenseurs { background: var(--serie-ascenseurs); }
-.pastille.serie-escaliers { background: var(--serie-escaliers); }
+/* Échantillon de trait, plein ou en tirets comme la courbe. */
+.pastille { display: inline-block; width: 1.6rem; border-top: 3px solid; vertical-align: 0.3em; margin-right: 0.2rem; }
+.pastille.serie-ascenseurs { border-top-color: var(--serie-ascenseurs); }
+.pastille.serie-escaliers { border-top-color: var(--serie-escaliers); border-top-style: dashed; }
 .infobulle { position: absolute; top: 0.5rem; display: grid; gap: 0.1rem; background: var(--fond); color: var(--texte); border: 1px solid var(--bordure); border-radius: 6px; padding: 0.5rem 0.7rem; font-size: 0.9rem; box-shadow: 0 2px 8px rgb(0 0 0 / 0.15); pointer-events: none; white-space: nowrap; }
 .infobulle[hidden] { display: none; }
 

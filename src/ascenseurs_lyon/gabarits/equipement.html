@@ -2,7 +2,7 @@
 {% from "macros.html" import pastilles %}
 {% block titre %}{{ recent|type_libelle }} n°{{ recent.code_equipement }}, {{ nom_station(recent) }}{% endblock %}
 {% block contenu %}
-<p class="fil"><a href="../index.html">En ce moment</a> › <a href="../historique.html">Historique</a></p>
+<nav aria-label="Fil d'Ariane"><p class="fil"><a href="../index.html">En ce moment</a> <span aria-hidden="true">›</span> <a href="../historique.html">Historique</a></p></nav>
 <h1>{{ recent|type_libelle }} n°{{ recent.code_equipement }}, {{ nom_station(recent) }}</h1>
 <p class="chapo">{{ recent.equipement }}</p>
 <p class="lignes-touchees"><span class="etiquette">{{ "Ligne concernée :" if lignes_de(recent)|length == 1 else "Lignes concernées :" }}</span> {{ pastilles(lignes_de(recent), avec_noms=True) }}{% if lignes_station|length > 1 %} <span class="lignes">(station desservie par {{ lignes_station|lignes_texte }})</span>{% endif %}</p>

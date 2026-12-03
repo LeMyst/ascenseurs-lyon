@@ -19,8 +19,9 @@
 
 <section class="bloc" aria-labelledby="titre-durees">
   <h2 id="titre-durees">Combien de temps dure une panne ?</h2>
+  <div class="tableau-defilant" role="region" aria-labelledby="legende-durees" tabindex="0">
   <table>
-    <caption>Durée des indisponibilités terminées, par type d'équipement</caption>
+    <caption id="legende-durees">Durée des indisponibilités terminées, par type d'équipement</caption>
     <thead>
       <tr><th scope="col">Type</th><th scope="col">Relevées</th><th scope="col">Terminées</th><th scope="col">Durée médiane</th><th scope="col">Durée moyenne</th><th scope="col">La plus longue</th></tr>
     </thead>
@@ -30,11 +31,13 @@
       {% endfor %}
     </tbody>
   </table>
+  </div>
   <p class="note">La médiane est la durée qui sépare les pannes en deux moitiés : la moitié a duré moins, l'autre plus. Le début est donné par l'exploitant au jour près.</p>
 
   <h3>Les plus longues indisponibilités</h3>
+  <div class="tableau-defilant" role="region" aria-labelledby="legende-plus-longues" tabindex="0">
   <table>
-    <caption>Les {{ stats.plus_longues|length }} indisponibilités les plus longues (en cours comprises)</caption>
+    <caption id="legende-plus-longues">Les {{ stats.plus_longues|length }} indisponibilités les plus longues (en cours comprises)</caption>
     <thead><tr><th scope="col">Équipement</th><th scope="col">Ligne</th><th scope="col">Station</th><th scope="col">Depuis le</th><th scope="col">Durée</th><th scope="col">Statut</th></tr></thead>
     <tbody>
       {% for i in stats.plus_longues %}
@@ -46,6 +49,7 @@
       {% endfor %}
     </tbody>
   </table>
+  </div>
 </section>
 
 <section class="bloc" aria-labelledby="titre-reports">
@@ -57,8 +61,9 @@
     <li><span class="chiffre">{{ stats.debuts_modifies_total }}</span> {{ "date de début modifiée" if stats.debuts_modifies_total < 2 else "dates de début modifiées" }} sans remise en service ({{ pluriel(stats.avec_debut_modifie, "panne", "pannes") }})</li>
   </ul>
   {% if stats.plus_reportees %}
+  <div class="tableau-defilant" role="region" aria-labelledby="legende-plus-reportees" tabindex="0">
   <table>
-    <caption>Les dates de remise en service les plus souvent repoussées</caption>
+    <caption id="legende-plus-reportees">Les dates de remise en service les plus souvent repoussées</caption>
     <thead><tr><th scope="col">Équipement</th><th scope="col">Ligne</th><th scope="col">Station</th><th scope="col">Reports</th><th scope="col">Première date annoncée</th><th scope="col">Dernière date annoncée</th><th scope="col">Décalage</th><th scope="col">Début modifié</th></tr></thead>
     <tbody>
       {% for i in stats.plus_reportees %}
@@ -70,6 +75,7 @@
       {% endfor %}
     </tbody>
   </table>
+  </div>
   {% else %}
   <p class="rien">Aucun report constaté pour l'instant : il faut au moins deux collectes pour en voir un.</p>
   {% endif %}
@@ -84,8 +90,9 @@
 
 <section class="bloc" aria-labelledby="titre-stations">
   <h2 id="titre-stations">Les stations les plus touchées par les pannes d'ascenseur</h2>
+  <div class="tableau-defilant" role="region" aria-labelledby="legende-stations" tabindex="0">
   <table>
-    <caption>Durée cumulée des indisponibilités d'ascenseurs, par station</caption>
+    <caption id="legende-stations">Durée cumulée des indisponibilités d'ascenseurs, par station</caption>
     <thead><tr><th scope="col">Station</th><th scope="col">Indisponibilités</th><th scope="col">Durée cumulée</th></tr></thead>
     <tbody>
       {% for s in stats.stations_ascenseurs %}
@@ -93,13 +100,15 @@
       {% endfor %}
     </tbody>
   </table>
+  </div>
   <p class="note">La durée cumulée additionne les pannes de tous les ascenseurs de la station : deux ascenseurs arrêtés dix jours font vingt jours.</p>
 </section>
 
 <section class="bloc" aria-labelledby="titre-causes">
   <h2 id="titre-causes">Causes indiquées</h2>
+  <div class="tableau-defilant" role="region" aria-labelledby="legende-causes" tabindex="0">
   <table>
-    <caption>Nombre d'indisponibilités par cause (dernière cause indiquée)</caption>
+    <caption id="legende-causes">Nombre d'indisponibilités par cause (dernière cause indiquée)</caption>
     <thead><tr><th scope="col">Cause</th><th scope="col">Indisponibilités</th></tr></thead>
     <tbody>
       {% for cause, nombre in stats.causes %}
@@ -107,6 +116,7 @@
       {% endfor %}
     </tbody>
   </table>
+  </div>
 </section>
 
 <section class="bloc" aria-labelledby="titre-evolution">
