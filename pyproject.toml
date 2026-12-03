@@ -10,7 +10,8 @@ dependencies = ["jinja2>=3.1"]
 ascenseurs-lyon = "ascenseurs_lyon.__main__:main"
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.8"]
+# tzdata : Windows n'a pas de base des fuseaux horaires (zoneinfo, Europe/Paris).
+dev = ["pytest>=8", "ruff>=0.8", "tzdata>=2026.6; sys_platform == 'win32'"]
 
 [build-system]
 requires = ["uv_build>=0.9,<0.13"]
