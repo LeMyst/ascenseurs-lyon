@@ -30,6 +30,58 @@
 :root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
 @media print { :root { color-scheme: light; } }
 
+/* Navigateurs sans light-dark() (Safari < 17.5, Chrome < 123, Firefox < 120) : les mêmes
+   couleurs, données directement. theme.js y laisse l'interrupteur masqué : thème sombre à
+   l'écran, clair à l'impression. Valeurs identiques à celles de :root (test_style.py). */
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --fond: #191919;
+    --fond-2: #242424;
+    --texte: #efefef;
+    --texte-2: #b3b3b3;
+    --bordure: #3d3d3d;
+    --lien: #84b9f3;
+    --focus: #84b9f3;
+    --critique-texte: #ffc2c2;
+    --critique-fond: #3a1717;
+    --critique-bord: #eb6263;
+    --attention-texte: #ffd98f;
+    --attention-fond: #33280f;
+    --attention-bord: #d28e05;
+    --gene-texte: #cfd8e3;
+    --gene-fond: #252b33;
+    --gene-bord: #6f7b8a;
+    --serie-ascenseurs: #338ced;
+    --serie-escaliers: #e76624;
+    --grille: #333333;
+    --bord-pastille: rgb(255 255 255 / 0.3);
+  }
+  @media print {
+    :root {
+      --fond: #ffffff;
+      --fond-2: #f4f5f7;
+      --texte: #191919;
+      --texte-2: #575757;
+      --bordure: #cfd3d9;
+      --lien: #1757ac;
+      --focus: #1757ac;
+      --critique-texte: #9b1c1c;
+      --critique-fond: #fdecec;
+      --critique-bord: #dc3c3d;
+      --attention-texte: #6e4500;
+      --attention-fond: #fff4d6;
+      --attention-bord: #f2a600;
+      --gene-texte: #34404f;
+      --gene-fond: #eef1f5;
+      --gene-bord: #8b97a6;
+      --serie-ascenseurs: #257de0;
+      --serie-escaliers: #f47230;
+      --grille: #e3e3e3;
+      --bord-pastille: rgb(0 0 0 / 0.18);
+    }
+  }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html { font-size: 106.25%; -webkit-text-size-adjust: 100%; }
