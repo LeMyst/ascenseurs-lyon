@@ -82,6 +82,46 @@ debut = 2026-11-05T16:35:00+01:00
 fin = 2027-03-31
 motif = "Travaux"
 
+# Mouvement social du 05/12/2026. Ligne B arrêtée toute la journée ; lignes A, F1 et F2
+# jusqu'à 14 h, ligne D jusqu'à 17 h.
+[[interruptions]]
+lignes = ["B"]
+debut = 2026-12-05T04:30:00+01:00
+fin = 2026-12-06T02:30:00+01:00
+motif = "Mouvement social"
+
+[[interruptions]]
+lignes = ["A", "F1", "F2"]
+debut = 2026-12-05T04:30:00+01:00
+fin = 2026-12-05T14:00:00+01:00
+motif = "Mouvement social"
+
+[[interruptions]]
+lignes = ["D"]
+debut = 2026-12-05T04:30:00+01:00
+fin = 2026-12-05T17:00:00+01:00
+motif = "Mouvement social"
+
+# Mouvement social du 06/12/2026 : premiers départs retardés. Ces arrêts tombent avant la
+# première collecte (8 h) : un équipement vu à 8 h n'est pas écarté pour autant.
+[[interruptions]]
+lignes = ["A"]
+debut = 2026-12-06T04:30:00+01:00
+fin = 2026-12-06T06:00:00+01:00
+motif = "Mouvement social"
+
+[[interruptions]]
+lignes = ["B"]
+debut = 2026-12-06T04:30:00+01:00
+fin = 2026-12-06T05:50:00+01:00
+motif = "Mouvement social"
+
+[[interruptions]]
+lignes = ["D"]
+debut = 2026-12-06T04:30:00+01:00
+fin = 2026-12-06T06:00:00+01:00
+motif = "Mouvement social"
+
 # --- Stations --------------------------------------------------------------------------------
 # La clé est le `code_station` du flux SYTRAL (ce n'est pas un code public : on le relève
 # dans les données). Une station absente d'ici reste affichée ; sa ligne est alors déduite
@@ -95,6 +135,10 @@ motif = "Travaux"
 #
 # `quai_unique = true` : un seul quai (central) dessert les deux sens. Faire demi-tour ne
 # permet donc pas de sortir quand son ascenseur est en panne.
+#
+# `quais_sans_demi_tour = ["…"]` (avec `quais`) : quais d'où faire demi-tour ne mène à aucun
+# autre quai de la même ligne (terminus à quai unique). Leur blocage rend la station sans
+# accès, même si les quais des autres lignes restent accessibles.
 #
 # `[[stations.N.detours]]` : un chemin sans marches remplace l'ascenseur `ascenseur`, au prix
 # d'un détour à pied de `distance` mètres (trajet complet). Sa panne classe la station
@@ -122,6 +166,19 @@ lignes = ["A"]
 [stations.20]
 nom = "République Villeurbanne"
 lignes = ["A"]
+
+[stations.21]
+nom = "Charpennes"
+lignes = ["A", "B"]
+# Terminus de la ligne B : un seul quai, pas de demi-tour possible.
+quais_sans_demi_tour = ["de la ligne B"]
+
+# 212 et 213 sont du même côté : chacun suffit pour sortir du quai A direction Vaulx-en-Velin
+# et du quai de la ligne B. Le quai A direction Perrache n'a que le 211.
+[stations.21.quais]
+"direction Perrache (ligne A)" = [211]
+"direction Vaulx-en-Velin La Soie (ligne A)" = [212, 213]
+"de la ligne B" = [212, 213]
 
 [stations.24]
 nom = "Hôtel de Ville Louis Pradel"

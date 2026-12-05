@@ -19,7 +19,7 @@
 <section class="bloc" aria-labelledby="titre-interruptions">
   <h2 id="titre-interruptions">{{ "Ligne interrompue" if interruptions_actives|length == 1 and interruptions_actives[0][0].lignes|length == 1 else "Lignes interrompues" }}</h2>
   {% for interruption, fermes in interruptions_actives %}
-  <p>{{ pastilles(interruption.lignes|list) }} {{ interruption.libelle() }}.{% if interruption.motif %} Motif : {{ interruption.motif|lower }}.{% endif %}</p>
+  <p>{{ pastilles(interruption.lignes|list) }} {{ interruption.libelle(maintenant) }}.{% if interruption.motif %} Motif : {{ interruption.motif|lower }}.{% endif %}</p>
   <p>Sans circulation, il est normal que les ascenseurs et escaliers mécaniques de la ligne soient fermés : ceux qui ont été fermés pendant l'interruption ne sont comptés ni dans les chiffres ci-dessus, ni dans les statistiques. Un équipement qui sert aussi une autre ligne, ou déjà en panne avant l'interruption, reste compté. <a href="methode.html#m-interruptions">En savoir plus</a></p>
   {% if fermes %}
   <ul class="compact" aria-label="{{ pluriel(fermes|length, 'équipement fermé non compté', 'équipements fermés non comptés') }}">

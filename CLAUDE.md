@@ -85,6 +85,9 @@ La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PAS
     « impossible ». Un seul quai touché = demi-tour, même si l'exploitant propose un bus ;
   - `quai_unique = true` (stations.toml) : quai central pour les deux sens (Grange Blanche),
     sa panne rend la station sans accès ;
+  - `quais_sans_demi_tour` (stations.toml, avec un inventaire `quais`) : quai seul de sa ligne
+    dans la station (ligne B à Charpennes, terminus) ; bloqué, il rend la station sans accès
+    même si les quais des autres lignes restent accessibles ;
   - `equipements.py` recalcule à chaque collecte l'inventaire des équipements déjà vus
     (`data/equipements.json`) : deux ascenseurs connus sur un même quai -> la panne de l'un
     ne bloque pas ce quai.
@@ -94,10 +97,14 @@ La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PAS
     les demi-tours), jamais « sans accès », même si la liaison est déclarée impossible.
   - Les escaliers mécaniques n'entrent pas dans ce calcul.
 - **Interruptions de ligne** (ligne C du 05/11/2026 au 31/03/2027, maintenance des
-  funiculaires) : déclaration manuelle, pas de détection automatique. Un épisode est écarté
-  (chiffres, graphique, statistiques, stations sans accès) si **toutes** les lignes de
-  l'équipement sont interrompues (Hôtel de Ville A + C reste compté) et s'il a commencé pendant
-  l'interruption (à un jour près ; une panne antérieure, comme le 582 à Hénon, reste comptée).
+  funiculaires, mouvement social du 05/12/2026 sur A, B, D, F1 et F2) : déclaration manuelle,
+  pas de détection automatique. Un épisode est écarté (chiffres, graphique, statistiques,
+  stations sans accès) si **toutes** les lignes de l'équipement sont interrompues (Hôtel de
+  Ville A + C reste compté quand seule C est arrêtée) et s'il a commencé pendant l'interruption
+  (à un jour près ; une panne antérieure, comme le 582 à Hénon, reste comptée ; un équipement vu
+  pour la première fois après la fin est compté, même daté de minuit). Plusieurs interruptions
+  se cumulent pour un équipement de correspondance (Charpennes A + B le 05/12) : l'écart dure
+  jusqu'à la première reprise.
   Encore en cours 48 h après la fin déclarée : de nouveau compté, à partir de cette fin. Une
   station dont toutes les lignes sont interrompues n'est ni « sans accès » ni « demi-tour ».
 - Compatibilité : `indisponibilites.json` doit rester relisible. Tout nouveau champ doit avoir

@@ -435,13 +435,13 @@ def generer(
             (
                 interruption,
                 sorted(
-                    (i for i, x in ecartees if x == interruption and i.en_cours),
+                    (i for i, x in ecartees if x.comprend(interruption) and i.en_cours),
                     key=lambda i: (contexte.nom_station(i), i.code_equipement),
                 ),
             )
             for interruption in arrets_lignes
             if interruption.active(maintenant)
-            or any(x == interruption and i.en_cours for i, x in ecartees)
+            or any(x.comprend(interruption) and i.en_cours for i, x in ecartees)
         ],
     )
     ecrire(
