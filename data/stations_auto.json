@@ -3,6 +3,13 @@
  "source": "https://data.grandlyon.com/portail/fr/jeux-de-donnees/points-arret-reseau-transports-commun-lyonnais/info",
  "licence": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
  "stations": {
+  "15": {
+   "nom": "Vaulx-en-Velin La Soie",
+   "lignes": [
+    "A"
+   ],
+   "maj": "2026-12-05T08:00+01:00"
+  },
   "16": {
    "nom": "Laurent Bonnevay",
    "lignes": [
@@ -94,6 +101,13 @@
     "D"
    ],
    "maj": "2026-11-30T23:29+01:00"
+  },
+  "91": {
+   "nom": "Fourvière",
+   "lignes": [
+    "F2"
+   ],
+   "maj": "2026-12-05T08:00+01:00"
   },
   "92": {
    "nom": "Minimes Théatres Romains",
