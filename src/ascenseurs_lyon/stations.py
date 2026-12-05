@@ -217,6 +217,10 @@ class StationRef:
     quais: dict[str, list[list[int]]] = field(default_factory=dict)
     #: Un seul quai (central) pour les deux sens : faire demi-tour ne sert à rien.
     quai_unique: bool = False
+    #: Quais de l'inventaire d'où faire demi-tour ne mène à aucun autre quai de la même ligne
+    #: (terminus à quai unique, comme la ligne B à Charpennes) : leur blocage rend la station
+    #: sans accès pour les voyageurs de cette ligne.
+    quais_sans_demi_tour: tuple[str, ...] = ()
     #: Ascenseurs dont la panne n'impose qu'un détour à pied, par numéro.
     detours: dict[int, Detour] = field(default_factory=dict)
 
@@ -236,12 +240,19 @@ def charger_referentiel(chemin: Path) -> dict[int, StationRef]:
             quai: [[r] if isinstance(r, int) else [int(x) for x in r] for r in itineraires]
             for quai, itineraires in (valeurs.get("quais") or {}).items()
         }
+        sans_demi_tour = tuple(valeurs.get("quais_sans_demi_tour") or ())
+        if inconnus := [q for q in sans_demi_tour if q not in quais]:
+            raise ValueError(
+                f"stations.{code}.quais_sans_demi_tour : quai absent de l'inventaire : "
+                + ", ".join(inconnus)
+            )
         referentiel[int(code)] = StationRef(
             code=int(code),
             nom=valeurs.get("nom", f"Station {code}"),
             lignes=list(valeurs.get("lignes") or []),
             quais=quais,
             quai_unique=bool(valeurs.get("quai_unique", False)),
+            quais_sans_demi_tour=sans_demi_tour,
             detours={
                 int(d["ascenseur"]): Detour(
                     ascenseur=int(d["ascenseur"]),
@@ -355,6 +366,12 @@ def _selon_inventaire(ref: StationRef, hors_service: set[int]) -> tuple[str, lis
     ]
     if bloques and len(bloques) == len(ref.quais):
         return SANS_ACCES, ["Aucun quai ne permet de rejoindre la surface en ascenseur."]
+    if impasses := [quai for quai in bloques if quai in ref.quais_sans_demi_tour]:
+        return SANS_ACCES, [
+            f"Pas de sortie en ascenseur depuis le quai {quai}, seul quai de sa ligne dans la "
+            "station : faire demi-tour ne permet pas de sortir."
+            for quai in impasses
+        ]
     if bloques:
         return DEMI_TOUR, [
             f"Pas de sortie en ascenseur depuis le quai {quai} : il faut faire demi-tour "

@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import pytest
 
 from ascenseurs_lyon.equipements import inventaire, quais_connus
@@ -11,6 +13,7 @@ from ascenseurs_lyon.stations import (
     StationRef,
     alternative_hors_station,
     charger_lignes,
+    charger_referentiel,
     contraste,
     direction_quai,
     etats_stations,
@@ -170,6 +173,59 @@ def test_inventaire_itineraire_en_serie(releve, referentiel):
     etats = _etats(releve, referentiel)
     assert etats["Guillotière"].niveau == SANS_ACCES  # le 793 (mezzanine -> rue) bloque tout
     assert etats["Guillotière"].verifie
+
+
+def _charpennes(releve, *codes):
+    """Ascenseurs de Charpennes hors service, absents de l'extrait du 28/11."""
+    modele = next(a for a in releve if a.code_equipement == 582)
+    libelles = {
+        211: "du quai direction Perrache, correspondance ligne B direction St-Genis-Laval "
+        "Hôp. Sud et accès cours Emile Zola",
+        212: "du quai direction Vaulx-en-Velin La Soie, correspondance ligne B direction "
+        "Gare d'Oullins et accès cours Emile Zola",
+        213: "du quai direction St-Genis-Laval Hôpital Lyon Sud, correspondance ligne A "
+        "direction Perrache par le couloir de liaison, accès Place Charles Hernu.",
+    }
+    return [
+        replace(
+            modele,
+            code_equipement=code,
+            code_station=21,
+            nom_station="Charpennes",
+            equipement=libelles[code],
+        )
+        for code in codes
+    ]
+
+
+@pytest.mark.parametrize(
+    ("codes", "niveau"),
+    [
+        ((213,), GENE),  # le 212 dessert les mêmes quais
+        ((212,), GENE),
+        # Quai A direction Perrache accessible par le 211, mais le quai de la ligne B
+        # (terminus, seul quai de la ligne) est bloqué : pas de demi-tour possible.
+        ((212, 213), SANS_ACCES),
+        ((211,), DEMI_TOUR),
+        ((211, 213), DEMI_TOUR),
+        ((211, 212, 213), SANS_ACCES),
+    ],
+)
+def test_charpennes_212_et_213_du_meme_cote(releve, referentiel, codes, niveau):
+    etats = _etats(sans(releve, *range(211, 214)) + _charpennes(releve, *codes), referentiel)
+    assert etats["Charpennes"].verifie
+    assert etats["Charpennes"].niveau == niveau
+
+
+def test_quai_sans_demi_tour_hors_inventaire(tmp_path):
+    chemin = tmp_path / "stations.toml"
+    chemin.write_text(
+        '[stations.21]\nquais_sans_demi_tour = ["ligne B"]\n\n'
+        '[stations.21.quais]\n"de la ligne B" = [212, 213]\n',
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="ligne B"):
+        charger_referentiel(chemin)
 
 
 def test_station_absente_du_referentiel(releve):

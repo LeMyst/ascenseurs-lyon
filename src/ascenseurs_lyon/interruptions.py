@@ -13,8 +13,11 @@ fermés. Les interruptions sont déclarées à la main dans ``stations.toml`` :
 
 Un épisode est **écarté** (ni compté, ni pris en compte pour les stations sans accès) quand :
 - toutes les lignes de l'équipement sont interrompues (à Hôtel de Ville, un ascenseur qui
-  sert aussi la ligne A reste compté) ;
-- l'épisode a commencé pendant l'interruption (une panne antérieure reste une panne).
+  sert aussi la ligne A reste compté). Plusieurs interruptions peuvent se cumuler : lors
+  d'une grève qui arrête les lignes A et B, un ascenseur de Charpennes (A et B) est écarté ;
+- l'épisode a commencé pendant l'interruption (une panne antérieure reste une panne), et
+  l'équipement a été vu hors service avant sa fin (un équipement apparu après la reprise
+  est en panne, même si l'exploitant date le début au matin).
 
 Un épisode écarté encore en cours 48 h après la fin déclarée redevient une panne, comptée à
 partir de la fin de l'interruption (``tronquer``).
@@ -48,6 +51,12 @@ class Interruption:
     debut: datetime
     fin: datetime | None = None
     motif: str = ""
+    #: Interruptions déclarées dont celle-ci est le cumul (équipement de correspondance).
+    parties: tuple[Interruption, ...] = ()
+
+    def comprend(self, declaree: Interruption) -> bool:
+        """Vrai si ``declaree`` est cette interruption, ou l'une de celles qu'elle cumule."""
+        return self == declaree or declaree in self.parties
 
     def active(self, instant: datetime) -> bool:
         return self.debut <= instant and (self.fin is None or instant < self.fin)
@@ -64,13 +73,29 @@ class Interruption:
             return f"ligne {self.lignes[0]}"
         return "lignes " + ", ".join(self.lignes[:-1]) + " et " + self.lignes[-1]
 
-    def libelle(self) -> str:
-        """« Ligne C interrompue depuis le … jusqu'au … »."""
+    @property
+    def de_lignes(self) -> str:
+        """« de la ligne C », « des lignes A et B »."""
+        return ("de la " if len(self.lignes) == 1 else "des ") + self.nom_lignes
+
+    def libelle(self, maintenant: datetime | None = None) -> str:
+        """« Ligne C interrompue depuis le … jusqu'au … », ou « … du … au … » une fois
+        l'interruption terminée à ``maintenant``."""
         from .site import date_longue  # import tardif : site importe ce module
 
+        if self.parties:
+            textes = [p.libelle(maintenant) for p in self.parties]
+            return " ; ".join([textes[0]] + [t[0].lower() + t[1:] for t in textes[1:]])
         accord = "interrompue" if len(self.lignes) == 1 else "interrompues"
         nom = self.nom_lignes
-        texte = f"{nom[0].upper()}{nom[1:]} {accord} depuis le {date_longue(self.debut)}"
+        texte = f"{nom[0].upper()}{nom[1:]} {accord}"
+        if self.fin is not None and maintenant is not None and self.fin <= maintenant:
+            debut, fin = date_longue(self.debut), date_longue(self.fin)
+            if self.debut.date() == self.fin.date() and " à " in debut and " à " in fin:
+                jour, heure_debut = debut.rsplit(" à ", 1)
+                return f"{texte} le {jour}, de {heure_debut} à {fin.rsplit(' à ', 1)[1]}"
+            return f"{texte} du {debut} au {fin}"
+        texte += f" depuis le {date_longue(self.debut)}"
         if self.fin is not None:
             texte += f", jusqu'au {date_longue(self.fin)} selon l'annonce actuelle"
         return texte
@@ -117,19 +142,47 @@ def concerne(lignes_equipement: Iterable[str], interruption: Interruption) -> bo
     return bool(lignes) and "?" not in lignes and lignes <= set(interruption.lignes)
 
 
+def pendant(indispo: Indisponibilite, interruption: Interruption) -> bool:
+    """L'épisode a-t-il commencé pendant l'interruption ?"""
+    if indispo.debut < interruption.debut - MARGE_DEBUT:
+        return False  # panne antérieure à l'interruption
+    fin = interruption.fin
+    # La date de début annoncée est souvent minuit : la première observation départage.
+    return fin is None or (indispo.debut <= fin and indispo.premiere_observation <= fin)
+
+
+def cumuler(interruptions: list[Interruption], lignes: list[str]) -> Interruption:
+    """Interruption cumulée qui couvre ``lignes`` : elle commence quand la dernière ligne
+    s'arrête et finit dès que la première reprend."""
+    fins = [i.fin for i in interruptions if i.fin is not None]
+    return Interruption(
+        lignes=tuple(dict.fromkeys(lignes)),
+        debut=max(i.debut for i in interruptions),
+        fin=min(fins) if len(fins) == len(interruptions) else None,
+        motif=" ; ".join(dict.fromkeys(i.motif for i in interruptions if i.motif)),
+        parties=tuple(interruptions),
+    )
+
+
 def interruption_de(
     indispo: Indisponibilite, lignes_equipement: list[str], interruptions: list[Interruption]
 ) -> Interruption | None:
-    """Interruption pendant laquelle l'épisode a commencé, si l'équipement n'en sert pas d'autre."""
-    for interruption in interruptions:
-        if not concerne(lignes_equipement, interruption):
-            continue
-        if indispo.debut < interruption.debut - MARGE_DEBUT:
-            continue  # panne antérieure à l'interruption
-        if interruption.fin is not None and indispo.debut > interruption.fin:
-            continue
-        return interruption
-    return None
+    """Interruption pendant laquelle l'épisode a commencé, si l'équipement ne sert aucune
+    ligne en circulation.
+
+    Quand aucune interruption ne couvre seule toutes les lignes de l'équipement, celles qui
+    le couvrent ensemble sont cumulées (``cumuler``).
+    """
+    lignes = set(lignes_equipement)
+    if not lignes or "?" in lignes:
+        return None
+    touchees = [i for i in interruptions if lignes & set(i.lignes) and pendant(indispo, i)]
+    for interruption in touchees:
+        if concerne(lignes, interruption):
+            return interruption
+    if not lignes <= {ligne for i in touchees for ligne in i.lignes}:
+        return None
+    return cumuler(touchees, lignes_equipement)
 
 
 def ecartee(indispo: Indisponibilite, interruption: Interruption, instant: datetime) -> bool:
@@ -210,8 +263,8 @@ def alertes_reouverture(
         if interruption.fin <= instant <= interruption.retour_compte:
             messages.append(
                 f"Équipement n°{indispo.code_equipement} ({indispo.nom_station}) toujours "
-                f"hors service après la fin annoncée de l'interruption de la "
-                f"{interruption.nom_lignes} : il sera compté comme une panne à partir du "
+                f"hors service après la fin annoncée de l'interruption "
+                f"{interruption.de_lignes} : il sera compté comme une panne à partir du "
                 f"{date_longue(interruption.retour_compte)}. Si l'interruption est prolongée, "
                 "modifier sa date de fin dans stations.toml."
             )
@@ -235,7 +288,7 @@ def neutraliser_stations(
         if couvrantes and lignes <= {ligne for i in couvrantes for ligne in i.lignes}:
             etat.niveau = GENE
             etat.raisons = [
-                f"{i.libelle()} : aucune rame ne dessert la station." for i in couvrantes
+                f"{i.libelle(instant)} : aucune rame ne dessert la station." for i in couvrantes
             ]
     etats.sort(key=lambda e: (ORDRE_NIVEAUX[e.niveau], normaliser(e.nom)))
     return etats

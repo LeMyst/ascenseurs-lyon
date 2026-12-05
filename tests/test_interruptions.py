@@ -81,7 +81,9 @@ def _episode(h, code):
 
 # --- lecture ----------------------------------------------------------------------------------
 def test_charger_le_referentiel():
-    (interruption,) = charger(RACINE / "data" / "stations.toml")
+    interruption, *greve = charger(RACINE / "data" / "stations.toml")
+    assert {i.motif for i in greve} == {"Mouvement social"}
+    assert {ligne for i in greve for ligne in i.lignes} == {"A", "B", "D", "F1", "F2"}
     assert interruption.lignes == ("C",)
     assert interruption.debut == heure("2026-11-05T16:35")
     assert interruption.fin == heure("2027-03-31T00:00")
@@ -152,6 +154,73 @@ def test_reouverture(h, lignes_de):
     indispo.fin_constatee = fin + timedelta(hours=10)
     indispo.derniere_observation = fin + timedelta(hours=9)
     assert separer([indispo], [LIGNE_C], lignes_de, apres)[0] == []
+
+
+GREVE_B = Interruption(
+    ("B",), heure("2026-12-05T04:30"), heure("2026-12-06T02:30"), "Mouvement social"
+)
+GREVE_A = Interruption(
+    ("A", "F1"), heure("2026-12-05T04:30"), heure("2026-12-05T14:00"), "Mouvement social"
+)
+SOIR_GREVE = heure("2026-12-05T21:30")
+
+
+def _pendant_la_greve(h, lignes, premiere="2026-12-05T08:00", debut="2026-12-05T00:00"):
+    """Épisode encore en cours le soir de la grève, sur un équipement des ``lignes``."""
+    indispo = replace(
+        _episode(h, 571),
+        debut_indispo=heure(debut),
+        premiere_observation=heure(premiere),
+        derniere_observation=SOIR_GREVE,
+        previsions=[],
+        debuts=[],
+    )
+    return indispo, lambda _: list(lignes)
+
+
+def test_greve_lignes_cumulees(h):
+    """Charpennes (A et B) : écarté tant que les deux lignes sont arrêtées ensemble."""
+    indispo, lignes_de = _pendant_la_greve(h, ["A", "B"])
+    greves = [GREVE_B, GREVE_A]
+    comptees, ((ecarte, interruption),) = separer([indispo], greves, lignes_de, SOIR_GREVE)
+    assert comptees == [] and ecarte is indispo
+    assert interruption.lignes == ("A", "B") and interruption.de_lignes == "des lignes A et B"
+    assert interruption.fin == GREVE_A.fin  # la ligne A circule de nouveau
+    assert interruption.comprend(GREVE_A) and interruption.comprend(GREVE_B)
+    assert not interruption.comprend(LIGNE_C)
+    assert interruption.libelle(SOIR_GREVE) == (
+        "Ligne B interrompue depuis le samedi 5 décembre 2026 à 4 h 30, jusqu'au "
+        "dimanche 6 décembre 2026 à 2 h 30 selon l'annonce actuelle ; lignes A et F1 "
+        "interrompues le samedi 5 décembre 2026, de 4 h 30 à 14 h 00"
+    )
+
+    # Une seule des deux lignes arrêtée : compté.
+    assert separer([indispo], [GREVE_B], lignes_de, SOIR_GREVE) == ([indispo], [])
+    # Ligne A et C (Hôtel de Ville) : les deux interruptions se cumulent aussi.
+    indispo_c, lignes_c = _pendant_la_greve(h, ["A", "C"])
+    ((_, cumul),) = separer([indispo_c], [LIGNE_C, GREVE_A], lignes_c, SOIR_GREVE)[1]
+    assert cumul.parties == (LIGNE_C, GREVE_A) and cumul.fin == GREVE_A.fin
+
+    # Encore fermé 48 h après la reprise de la ligne A : compté depuis cette reprise.
+    plus_tard = heure("2026-12-07T15:00")
+    indispo.derniere_observation = plus_tard
+    (compte,), ecartees = separer([indispo], greves, lignes_de, plus_tard)
+    assert ecartees == [] and compte.debut == GREVE_A.fin
+
+
+def test_greve_panne_apres_la_reprise(h):
+    """Vu pour la première fois après la reprise : c'est une panne, même daté de minuit."""
+    apres, lignes_de = _pendant_la_greve(h, ["A"], premiere="2026-12-05T15:00")
+    pendant, _ = _pendant_la_greve(h, ["A"])
+    comptees, ecartees = separer([apres, pendant], [GREVE_A], lignes_de, SOIR_GREVE)
+    assert comptees == [apres] and [i for i, _ in ecartees] == [pendant]
+    assert ecartees[0][1].libelle(SOIR_GREVE).endswith("de 4 h 30 à 14 h 00")
+
+    # Panne de la veille, avant la grève : comptée.
+    veille, lignes_b = _pendant_la_greve(
+        h, ["B"], premiere="2026-12-04T12:00", debut="2026-12-04T00:00"
+    )
+    assert separer([veille], [GREVE_B], lignes_b, SOIR_GREVE) == ([veille], [])
 
 
 # --- stations ---------------------------------------------------------------------------------
