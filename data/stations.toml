@@ -122,6 +122,27 @@ debut = 2026-12-06T04:30:00+01:00
 fin = 2026-12-06T06:00:00+01:00
 motif = "Mouvement social"
 
+# Mouvement social du 08/12/2026. Ligne B arrêtée toute la journée ; ligne A jusqu'à 12 h 30
+# (premiers départs vers 12 h de Vaulx-en-Velin La Soie, 12 h 26 de Perrache) ; funiculaires
+# F1 et F2 jusqu'à 14 h.
+[[interruptions]]
+lignes = ["B"]
+debut = 2026-12-08T04:30:00+01:00
+fin = 2026-12-09T02:30:00+01:00
+motif = "Mouvement social"
+
+[[interruptions]]
+lignes = ["A"]
+debut = 2026-12-08T04:30:00+01:00
+fin = 2026-12-08T12:30:00+01:00
+motif = "Mouvement social"
+
+[[interruptions]]
+lignes = ["F1", "F2"]
+debut = 2026-12-08T04:30:00+01:00
+fin = 2026-12-08T14:00:00+01:00
+motif = "Mouvement social"
+
 # --- Stations --------------------------------------------------------------------------------
 # La clé est le `code_station` du flux SYTRAL (ce n'est pas un code public : on le relève
 # dans les données). Une station absente d'ici reste affichée ; sa ligne est alors déduite
