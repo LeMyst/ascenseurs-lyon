@@ -13,7 +13,7 @@
    "equipement": "direction Vaulx-en-Velin La Soie, accès cours Emile Zola",
    "debut_indispo": "2026-11-21T00:00+01:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -152,7 +152,7 @@
    "equipement": "du quai direction Charpennes, accès mezzanine de correspondance avec le quai direction St-Genis-Laval Hôpital Lyon Sud et accès place Jules Ferry",
    "debut_indispo": "2026-03-03T00:00+01:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -216,7 +216,7 @@
    "equipement": "direction Charpennes et accès avenue Jean Jaurès",
    "debut_indispo": "2026-11-03T00:00+01:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -244,7 +244,7 @@
    "equipement": "direction Charpennes et accès avenue Jean Jaurès",
    "debut_indispo": "2026-11-23T00:00+01:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Entretien programmé"
@@ -408,7 +408,7 @@
    "equipement": "direction Hôtel de Ville, accès rue Hénon",
    "debut_indispo": "2026-09-09T00:00+02:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -584,7 +584,7 @@
    "equipement": "Parc Relais, ascenseur de gauche",
    "debut_indispo": "2026-11-26T00:00+01:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -676,7 +676,7 @@
    "equipement": "du quai direction Vaulx-en-Velin La Soie jusqu'à la sortie cours Emile Zola",
    "debut_indispo": "2026-11-13T00:00+01:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -704,7 +704,7 @@
    "equipement": "du quai direction Perrache jusqu'à la sortie cours Emile Zola",
    "debut_indispo": "2026-05-22T00:00+02:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Entretien programmé"
@@ -796,7 +796,7 @@
    "equipement": "de la mezzanine sud jusqu'à la sortie avenue Jean Jaurès",
    "debut_indispo": "2026-10-01T00:00+02:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -852,7 +852,7 @@
    "equipement": "du quai direction St-Genis-Laval Hôpital Lyon Sud jusqu'à la sortie avenue Jean Jaures",
    "debut_indispo": "2026-03-03T00:00+01:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -884,7 +884,7 @@
    "equipement": "du quai direction Charpennes jusqu'à la sortie avenue Jean Jaures",
    "debut_indispo": "2026-09-21T00:00+02:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Entretien programmé"
@@ -912,7 +912,7 @@
    "equipement": "de la mezzanine niveau Point Contact jusqu'au quai direction Charpennes",
    "debut_indispo": "2026-10-31T00:00+01:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -1227,7 +1227,7 @@
    "equipement": "de la mezzanine côté hôpital Edouard Herriot jusqu'à la sortie Hôpital Edouard Herriot",
    "debut_indispo": "2026-11-27T00:00+01:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Entretien programmé"
@@ -1315,7 +1315,7 @@
    "equipement": "sortie Place Basse (côté agence commerciale) niveau Parc Relais, jusqu'à la mezzanine niveau départ gare de bus, rue Sergent Michel Berthet",
    "debut_indispo": "2026-08-12T00:00+02:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Entretien programmé"
@@ -1575,7 +1575,7 @@
    "equipement": "direction Cuire, correspondance avec le quai direction Hôtel de Ville, et accès Bd de la Croix Rousse",
    "debut_indispo": "2026-11-29T00:00+01:00",
    "premiere_observation": "2026-11-29T15:16+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux"
@@ -1635,7 +1635,7 @@
    "equipement": "direction Hôtel de Ville, correspondance avec le quai direction Cuire",
    "debut_indispo": "2026-11-29T00:00+01:00",
    "premiere_observation": "2026-11-29T15:16+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux"
@@ -1695,7 +1695,7 @@
    "equipement": "direction Cuire, accès Bd des Canuts",
    "debut_indispo": "2026-11-29T00:00+01:00",
    "premiere_observation": "2026-11-29T15:16+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux"
@@ -1976,7 +1976,7 @@
    "equipement": "du quai direction Charpennes jusqu'à la sortie avenue Jean Jaures",
    "debut_indispo": "2026-11-29T00:00+01:00",
    "premiere_observation": "2026-11-29T15:16+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux",
@@ -2065,7 +2065,7 @@
    "equipement": "du quai direction Cuire jusqu'à la mezzanine",
    "debut_indispo": "2026-11-29T00:00+01:00",
    "premiere_observation": "2026-11-29T15:16+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux"
@@ -2125,7 +2125,7 @@
    "equipement": "du quai direction Hôtel de Ville jusqu'à la mezzanine",
    "debut_indispo": "2026-11-29T00:00+01:00",
    "premiere_observation": "2026-11-29T15:16+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux"
@@ -2185,7 +2185,7 @@
    "equipement": "du quai direction Cuire jusqu'à la sortie angle rue Hénon / boulevard des Canuts",
    "debut_indispo": "2026-11-29T00:00+01:00",
    "premiere_observation": "2026-11-29T15:16+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux"
@@ -4654,7 +4654,7 @@
    "equipement": "Liaison entre les quais arrivée et départ et le Boulevard Laurent Bonnevay",
    "debut_indispo": "2026-11-30T00:00+01:00",
    "premiere_observation": "2026-11-30T23:29+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -5440,6 +5440,10 @@
     {
      "fin_prevue": "2026-12-07T13:30+01:00",
      "observee_le": "2026-12-07T11:30+01:00"
+    },
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
     }
    ],
    "debuts": [
@@ -6535,7 +6539,7 @@
    "equipement": "du quai direction Gare de Vénissieux jusqu'à la sortie rue Guillaume Paradin",
    "debut_indispo": "2026-12-01T00:00+01:00",
    "premiere_observation": "2026-12-01T10:30+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Entretien programmé"
@@ -8841,7 +8845,7 @@
    "equipement": "direction Perrache, accès cours Emile Zola",
    "debut_indispo": "2026-12-02T00:00+01:00",
    "premiere_observation": "2026-12-02T18:00+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -10963,7 +10967,7 @@
    "equipement": "correspondance entre la mezzanine et la rue côté Quai 1",
    "debut_indispo": "2026-12-04T00:00+01:00",
    "premiere_observation": "2026-12-04T11:30+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -11083,7 +11087,7 @@
    "equipement": "direction St-Genis-Laval Hôpital Lyon Sud et accès place Jean Macé",
    "debut_indispo": "2026-12-04T00:00+01:00",
    "premiere_observation": "2026-12-04T12:00+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -26727,7 +26731,7 @@
    "equipement": "Liaison entre les quais d'arrivée et de départ",
    "debut_indispo": "2026-12-05T00:00+01:00",
    "premiere_observation": "2026-12-05T17:30+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -26925,6 +26929,10 @@
     {
      "fin_prevue": "2026-12-07T13:30+01:00",
      "observee_le": "2026-12-07T11:30+01:00"
+    },
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
     }
    ],
    "debuts": [
@@ -27331,7 +27339,7 @@
    "equipement": "correspondance entre la mezzanine et l'avenue Jean Jaurès",
    "debut_indispo": "2026-12-06T00:00+01:00",
    "premiere_observation": "2026-12-06T10:00+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -27427,7 +27435,7 @@
    "equipement": "direction Charpennes, correspondance avec la gare SNCF et accès Bd Vivier Merle",
    "debut_indispo": "2026-12-06T00:00+01:00",
    "premiere_observation": "2026-12-06T10:30+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -27912,7 +27920,7 @@
    "equipement": "entre la mezzanine et la surface",
    "debut_indispo": "2026-12-06T00:00+01:00",
    "premiere_observation": "2026-12-06T17:30+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -28228,7 +28236,7 @@
    "equipement": "direction Vaulx-en-Velin La Soie, correspondance ligne A / ligne C direction Cuire, accès Mairie Annexe",
    "debut_indispo": "2026-12-07T00:00+01:00",
    "premiere_observation": "2026-12-07T08:00+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -28260,8 +28268,8 @@
    "equipement": "correspondance entre la ligne C et la ligne A direction Vaulx-en-Velin La Soie, accès Mairie Annexe",
    "debut_indispo": "2026-12-07T00:00+01:00",
    "premiere_observation": "2026-12-07T08:00+01:00",
-   "derniere_observation": "2026-12-07T10:30+01:00",
-   "fin_constatee": "2026-12-07T11:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
    "causes": [
     "Panne"
    ],
@@ -28270,6 +28278,10 @@
     {
      "fin_prevue": "2026-12-07T12:30+01:00",
      "observee_le": "2026-12-07T08:00+01:00"
+    },
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
     }
    ],
    "debuts": [
@@ -28288,7 +28300,7 @@
    "equipement": "Parc relais ascenseur gauche",
    "debut_indispo": "2026-12-07T00:00+01:00",
    "premiere_observation": "2026-12-07T08:00+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -28326,6 +28338,10 @@
     {
      "fin_prevue": "2026-12-07T13:30+01:00",
      "observee_le": "2026-12-07T11:30+01:00"
+    },
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
     }
    ],
    "debuts": [
@@ -28428,7 +28444,7 @@
    "equipement": "de la mezzanine jusqu'à la sortie place Valmy",
    "debut_indispo": "2026-12-07T00:00+01:00",
    "premiere_observation": "2026-12-07T08:00+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -28466,6 +28482,10 @@
     {
      "fin_prevue": "2026-12-07T13:30+01:00",
      "observee_le": "2026-12-07T11:30+01:00"
+    },
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
     }
    ],
    "debuts": [
@@ -28568,7 +28588,7 @@
    "equipement": "du quai central jusqu'à la mezzanine (sortie côté rue Marietton)",
    "debut_indispo": "2026-12-07T00:00+01:00",
    "premiere_observation": "2026-12-07T09:30+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -28586,6 +28606,10 @@
     {
      "fin_prevue": "2026-12-07T13:30+01:00",
      "observee_le": "2026-12-07T11:30+01:00"
+    },
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
     }
    ],
    "debuts": [
@@ -28604,7 +28628,7 @@
    "equipement": "du quai direction Perrache jusqu'à la sortie cours Emile Zola",
    "debut_indispo": "2026-12-07T00:00+01:00",
    "premiere_observation": "2026-12-07T10:30+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -28632,7 +28656,7 @@
    "equipement": "du quai direction Gare de Vénissieux jusqu'à la mezzanine",
    "debut_indispo": "2026-12-07T00:00+01:00",
    "premiere_observation": "2026-12-07T11:00+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -28664,7 +28688,7 @@
    "equipement": "de la mezzanine niveau Point Contact, accès rue du Doyenné, jusqu'à la mezzanine niveau funiculaires direction St Just (par Minimes) ou Fourvière",
    "debut_indispo": "2026-12-07T00:00+01:00",
    "premiere_observation": "2026-12-07T11:00+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Vandalisme"
@@ -28692,7 +28716,7 @@
    "equipement": "direction Perrache et accès place des Cordeliers",
    "debut_indispo": "2026-12-07T00:00+01:00",
    "premiere_observation": "2026-12-07T11:30+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -28702,6 +28726,10 @@
     {
      "fin_prevue": "2026-12-07T13:30+01:00",
      "observee_le": "2026-12-07T11:30+01:00"
+    },
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
     }
    ],
    "debuts": [
@@ -28720,7 +28748,7 @@
    "equipement": "du quai direction Gare de Vénissieux jusqu'à la sortie rue du Marché",
    "debut_indispo": "2026-12-07T00:00+01:00",
    "premiere_observation": "2026-12-07T11:30+01:00",
-   "derniere_observation": "2026-12-07T11:30+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Entretien programmé"
@@ -28736,6 +28764,1042 @@
     {
      "debut": "2026-12-07T00:00+01:00",
      "observe_le": "2026-12-07T11:30+01:00"
+    }
+   ]
+  },
+  {
+   "id": "151-20261207T1200",
+   "code_equipement": 151,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 15,
+   "nom_station": "Vaulx-en-Velin La Soie",
+   "equipement": "du quai direction Perrache, correspondance avec la Gare Routière",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Contacter un agent via une bone d'appel pour passer par le quai d'arrivée puis faire demi-tour avec la rame",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "152-20261207T1200",
+   "code_equipement": 152,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 15,
+   "nom_station": "Vaulx-en-Velin La Soie",
+   "equipement": "correspondance entre le quai d'arrivée et la Gare Routière",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Contacter un agent via une borne d'appel située sur le quai ou dans la rame pour faire demi-tour et sortir par le quai de départ",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "161-20261207T1200",
+   "code_equipement": 161,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 16,
+   "nom_station": "Laurent Bonnevay",
+   "equipement": "direction Perrache, accès à la mezzanine",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai : métro A direction Vaulx-en-Velin, changement de quai à Vaulx-en-Velin. Pour sortir, poursuivre jusqu'à Cusset, faire demi-tour et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "162-20261207T1200",
+   "code_equipement": 162,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 16,
+   "nom_station": "Laurent Bonnevay",
+   "equipement": "du quai direction Vaulx-en-Velin La Soie, accès à la mezzanine",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai : métro A direction Perrache, changement de quai à Cusset. Pour sortir, poursuivre jusqu'à Vaulx-en-Velin, revenir direction Perrache et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "171-20261207T1200",
+   "code_equipement": 171,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 17,
+   "nom_station": "Cusset",
+   "equipement": "direction Perrache, accès mezzanine de correspondance direction Vaulx-en-Velin La Soie, accès cours Emile Zola",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai : métro A direction Vaulx-en-Velin, changement de quai à Laurent Bonnevay. Pour sortir, poursuivre jusqu'à Flachet, faire demi-tour et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "172-20261207T1200",
+   "code_equipement": 172,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 17,
+   "nom_station": "Cusset",
+   "equipement": "du quai direction Vaulx-en-Velin La Soie jusqu'à la mezzanine et accès cours Emile Zola",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai : métro A direction Perrache, changement de quai à Flachet. Pour sortir, poursuivre jusqu'à Laurent Bonnevay, revenir direction Perrache et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "201-20261207T1200",
+   "code_equipement": 201,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 20,
+   "nom_station": "République Villeurbanne",
+   "equipement": "du quai direction Perrache, accès cours Emile Zola",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai : A direction Vaulx-en-Velin, changement de quai à Gratte-ciel. Pour sortir, poursuivre jusqu'à Charpennes, revenir direction Vaulx-en-Velin et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "202-20261207T1200",
+   "code_equipement": 202,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 20,
+   "nom_station": "République Villeurbanne",
+   "equipement": "du quai direction Vaulx-en-Velin La Soie, accès cours Emile Zola",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai : métro A direction Perrache, changement de quai à Charpennes. Pour sortir, poursuivre jusqu'à Gratte-ciel, revenir direction Perrache et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "211-20261207T1200",
+   "code_equipement": 211,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 21,
+   "nom_station": "Charpennes",
+   "equipement": "du quai direction Perrache, correspondance ligne B direction St-Genis-Laval Hôp. Sud et accès cours Emile Zola",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder ou sortir des quais métro A direction Perrache ou ou métro B, empruntez l'ascenseur 211, situé place Charles Hernu",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "212-20261207T1200",
+   "code_equipement": 212,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 21,
+   "nom_station": "Charpennes",
+   "equipement": "du quai direction Vaulx-en-Velin La Soie, correspondance ligne B direction Gare d'Oullins et accès cours Emile Zola",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai: métro A direction Perrache, changement de quai à Masséna. Pour sortir, poursuivre jusqu'à République Villeurbanne, faire demi-tour et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "213-20261207T1200",
+   "code_equipement": 213,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 21,
+   "nom_station": "Charpennes",
+   "equipement": "du quai direction St-Genis-Laval Hôpital Lyon Sud, correspondance ligne A direction Perrache par le couloir de liaison, accès Place Charles Hernu.",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder ou sortir des quais métro A direction Perrache ou ou métro B, empruntez l'ascenseur 213, situé cour Emile-Zola",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "221-20261207T1200",
+   "code_equipement": 221,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 22,
+   "nom_station": "Masséna",
+   "equipement": "direction Perrache et accès cours Vitton",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai : métro A direction Vaulx-en-Velin, changement de quai à Charpennes. Pour sortir, poursuivre jusqu'à Foch, revenir direction Vaulx-en-Velin et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "222-20261207T1200",
+   "code_equipement": 222,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 22,
+   "nom_station": "Masséna",
+   "equipement": "direction Vaulx-en-Velin La Soie et accès cours Vitton",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai : métro A direction Perrache, changement de quai à Foch. Pour sortir, poursuivre jusqu'à Charpennes, revenir direction Perrache et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "231-20261207T1200",
+   "code_equipement": 231,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 23,
+   "nom_station": "Foch",
+   "equipement": "direction Perrache et accès Franklin Roosevelt",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour entrer : métro A direction Vaulx-en-Velin, changement de quai à Masséna. Pour sortir, poursuivre jusqu'à Hôtel de ville, revenir direction Vaulx-en-Velin et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "232-20261207T1200",
+   "code_equipement": 232,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 23,
+   "nom_station": "Foch",
+   "equipement": "direction Vaulx-en-Velin La Soie et accès cours Franklin Roosevelt",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai : métro A direction Perrache, changement de quai à Hôtel de ville. Pour sortir, poursuivre jusqu'à Masséna, revenir direction Perrache et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "241-20261207T1200",
+   "code_equipement": 241,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 24,
+   "nom_station": "Hôtel de Ville L. Pradel",
+   "equipement": "direction Perrache, correspondance avec la ligne C direction Cuire et accès Opéra",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai : métro A direction Vaulx-en-Velin, changement de quai à Foch. Pour sortir, poursuivre jusqu'à Cordeliers, revenir direction Vaulx-en-Velin et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "252-20261207T1200",
+   "code_equipement": 252,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 25,
+   "nom_station": "Cordeliers",
+   "equipement": "direction Vaulx-en-Velin La Soie et accès rue de la République",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai : métro A direction Perrache, changement de quai à Bellecour. Pour sortir, poursuivre jusqu'à Hôtel de Ville, revenir direction Perrache et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "264-20261207T1200",
+   "code_equipement": 264,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 26,
+   "nom_station": "Bellecour",
+   "equipement": "direction Vaulx-en-Velin La Soie, accès rue de la République",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accès et correspondances métros A et D, utiliser les autres ascenseurs en passant par la surface",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "271-20261207T1200",
+   "code_equipement": 271,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 27,
+   "nom_station": "Ampère Victor Hugo",
+   "equipement": "direction Perrache, accès rue Victor Hugo",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai: métro A direction Vaulx-en-Velin, changement à Bellecour. Pour sortir, poursuivre jusqu'à Perrache, revenir direction Vaulx-en-Velin et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "272-20261207T1200",
+   "code_equipement": 272,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 27,
+   "nom_station": "Ampère Victor Hugo",
+   "equipement": "direction Vaulx-en-Velin La Soie",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Accès impossible direction Vaux-en-Velin La Soie",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "411-20261207T1200",
+   "code_equipement": 411,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 41,
+   "nom_station": "Brotteaux",
+   "equipement": "direction St-Genis-Laval Hôpital Lyon Sud, accès mezzanine de correspondance avec le quai direction Charpennes",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour aller direction Saint-Genis-Laval Hôpital Lyon Sud, prenez le métro B direction Charpennes et faites demi-tour à Charpennes",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "421-20261207T1200",
+   "code_equipement": 421,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 42,
+   "nom_station": "Gare Part-Dieu V.Merle",
+   "equipement": "direction St-Genis-Laval Hôpital Lyon Sud, correspondance avec la gare SNCF et accès Bd Vivier Merle",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai : métro B direction Charpennes, changement de quai à Brotteaux. Pour sortir, poursuivre jusqu'à Place Guichard, revenir direction Charpennes et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "431-20261207T1200",
+   "code_equipement": 431,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 43,
+   "nom_station": "Place Guichard",
+   "equipement": "direction St-Genis-Laval Hôpital Lyon Sud et accès place Guichard",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai : métro B direction Charpennes, changement de quai à Gare Part-dieu. Pour sortir, poursuivre jusqu'à Saxe-Gambetta, faire demi-tour et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "432-20261207T1200",
+   "code_equipement": 432,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 43,
+   "nom_station": "Place Guichard",
+   "equipement": "direction Charpennes et accès place Guichard",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai : B direction Saint-Genis-Laval, changement de quai à Saxe-Gambetta. Pour sortir, poursuivre jusqu'à Gare Part-dieu, faire demi-tour et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "452-20261207T1200",
+   "code_equipement": 452,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 45,
+   "nom_station": "Jean Macé",
+   "equipement": "direction Charpennes et accès place Jean Macé",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai : B direction Saint-Genis-Laval, changement de quai à Place Jean Jaurès. Pour sortir, poursuivre jusqu'à Saxe-Gambetta, faire demi-tour et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "461-20261207T1200",
+   "code_equipement": 461,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 46,
+   "nom_station": "Place Jean Jaurès",
+   "equipement": "direction St-Genis-Laval Hôpital Lyon Sud et accès avenue Jean Jaurès",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai : métro B direction Charpennes, changement de quai à Jean Macé. Pour sortir, poursuivre jusqu'à Debourg, revenir direction Charpennes et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "471-20261207T1200",
+   "code_equipement": 471,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 47,
+   "nom_station": "Debourg",
+   "equipement": "direction St-Genis-Laval Hôpital Lyon Sud et accès avenue Jean Jaurès",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai : métro B direction Charpennes, changement de quai à Place Jean Jaurès. Pour sortir, poursuivre jusqu'à Stade de Gerland, faire demi-tour et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "481-20261207T1200",
+   "code_equipement": 481,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 48,
+   "nom_station": "Stade de Gerland Le LOU",
+   "equipement": "correspondance entre le quai direction St-Genis-Laval Hôpital Lyon Sud et la mezzanine",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai : métro B direction Charpennes, changement de quai à Debourg. Pour sortir, poursuivre jusqu'à Gare d'Oullins, faire demi-tour et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "482-20261207T1200",
+   "code_equipement": 482,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 48,
+   "nom_station": "Stade de Gerland Le LOU",
+   "equipement": "correspondance entre la mezzanine et le quai direction Charpennes",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai, métro D direction Saint-Genis-Laval, changement de quai à Gare d'Oullins. Pour sortir, poursuivre jusqu'à Debourg, faire demi-tour et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "501-20261207T1200",
+   "code_equipement": 501,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 50,
+   "nom_station": "Gare d'Oullins",
+   "equipement": "correspondance entre le quai d'arrivée et la mezzanine",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai: métro B direction Charpennes, changement de quai à Stade Gerland. Pour sortir, poursuivre jusqu'à Oullins Centre, faire demi-tour et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "502-20261207T1200",
+   "code_equipement": 502,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 50,
+   "nom_station": "Gare d'Oullins",
+   "equipement": "correspondance entre la mezzanine et le quai de départ direction Charpennes",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai, métro D direction Saint-Genis-Laval, changement de quai à Oullins Centre. Pour sortir, poursuivre jusqu'à Debourg, faire demi-tour et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "511-20261207T1200",
+   "code_equipement": 511,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 51,
+   "nom_station": "Oullins Centre",
+   "equipement": "entre le quai direction St-Genis-Laval Hôpital Lyon Sud et la mezzanine supérieure",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai: métro B direction Charpennes, changement de quai à Gare d'Oullins. Pour sortir, poursuivre jusqu'à Saint-Genis-Laval, faire demi-tour et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "512-20261207T1200",
+   "code_equipement": 512,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 51,
+   "nom_station": "Oullins Centre",
+   "equipement": "entre le quai direction Charpennes et la mezzanine supérieure",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai, métro D direction Saint-Genis-Laval, changement de quai au terminus. Pour sortir, poursuivre jusqu'à Gare d'Oullins, faire demi-tour et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "513-20261207T1200",
+   "code_equipement": 513,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 51,
+   "nom_station": "Oullins Centre",
+   "equipement": "entre la mezzanine supérieure et la place Anatole France",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": null,
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "521-20261207T1200",
+   "code_equipement": 521,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 52,
+   "nom_station": "St-Genis Hôp. Lyon Sud",
+   "equipement": "entre le quai direction St-Genis-Laval Hôpital Lyon Sud et la surface",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Contacter un agent via une bone d'appel pour passer par le quai d'arrivée puis faire demi-tour avec la rame",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "522-20261207T1200",
+   "code_equipement": 522,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 52,
+   "nom_station": "St-Genis Hôp. Lyon Sud",
+   "equipement": "entre la surface et le quai direction Charpennes",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Contacter un agent via une borne d'appel située sur le quai ou dans la rame pour faire demi-tour et sortir par le quai de départ",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T14:00+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "722-20261207T1200",
+   "code_equipement": 722,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 72,
+   "nom_station": "Mermoz - Pinel",
+   "equipement": "direction Gare de Vénissieux, accès Bd Pinel par le plan incliné",
+   "debut_indispo": "2026-12-07T00:00+01:00",
+   "premiere_observation": "2026-12-07T12:00+01:00",
+   "derniere_observation": "2026-12-07T12:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Entretien programmé"
+   ],
+   "consequence": "Pour accéder au quai : métro D direction Gare de Vaise, changement de quai à Laennec. Pour sortir, poursuivre jusqu'à Parilly, revenir direction Gare de Vaise et utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-07T13:30+01:00",
+     "observee_le": "2026-12-07T12:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-07T00:00+01:00",
+     "observe_le": "2026-12-07T12:00+01:00"
     }
    ]
   }
