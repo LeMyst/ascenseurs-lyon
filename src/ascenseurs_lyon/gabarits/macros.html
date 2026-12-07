@@ -22,6 +22,18 @@
 {% endif %}
 {% endmacro %}
 
+{#- Fin de phrase : « changer de quai à X, où l'ascenseur n°… est aussi hors service »
+    (changement de quai proposé par l'exploitant, devenu impossible : demi_tours.py). -#}
+{% macro phrase_changement(c, racine="") -%}
+changer de quai à {{ c.nom }}, où {{ "l'ascenseur" if c.ascenseurs|length == 1 else "les ascenseurs" }} n°{% for a in c.ascenseurs %}<a href="{{ racine }}equipements/{{ a.code_equipement }}.html">{{ a.code_equipement }}</a>{{ " et " if loop.revindex == 2 else (", " if not loop.last else "") }}{% endfor %} {{ "est" if c.ascenseurs|length == 1 else "sont" }} aussi hors service
+{%- endmacro %}
+
+{% macro changements(i, racine="") %}
+{% for c in changements_bloques(i) %}
+<p class="alternative-compromise"><strong>Alternative compromise</strong> : elle fait {{ phrase_changement(c, racine) }}.{% if not c.verifie %} <span class="certitude">détection automatique</span>{% endif %}</p>
+{% endfor %}
+{% endmacro %}
+
 {% macro equipement(i, maintenant, racine="") %}
 <li class="equipement">
   <p class="equipement-titre">
@@ -52,6 +64,7 @@
   </dl>
   {% if i.consequence %}
   <p class="alternative"><span class="etiquette">Alternative indiquée par l'exploitant :</span> {{ i.consequence }}</p>
+  {{ changements(i, racine) }}
   {% endif %}
 </li>
 {% endmacro %}

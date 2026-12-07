@@ -96,6 +96,15 @@ La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PAS
     Bonnevay et Niels Bohr). Sa panne donne le niveau `detour` (« Détour à pied », listé avec
     les demi-tours), jamais « sans accès », même si la liaison est déclarée impossible.
   - Les escaliers mécaniques n'entrent pas dans ce calcul.
+- **Alternatives compromises** (`demi_tours.py`) : l'alternative de l'exploitant fait changer
+  de quai dans une autre station (« changement de quai à X », « poursuivre jusqu'à Y, faire
+  demi-tour ») sans tenir compte des autres pannes. Changer de quai demande les ascenseurs
+  des deux quais de la ligne : la panne de l'un ou de l'autre dans la station citée affiche
+  « Alternative compromise » (pannes en cours seulement), avec les mêmes règles que les
+  stations sans accès (inventaire, deux ascenseurs connus sur un quai, détours).
+  `quai_central = ["D"]` (stations.toml) : les deux sens de la ligne partagent un quai
+  (Bellecour D, Valmy, Charpennes B), demi-tour sans ascenseur ; n'agit pas sur le calcul
+  des stations sans accès. Métro seulement, jamais d'itinéraire proposé par le site.
 - **Interruptions de ligne** (ligne C du 05/11/2026 au 31/03/2027, maintenance des
   funiculaires, mouvement social du 05/12/2026 sur A, B, D, F1 et F2) : déclaration manuelle,
   pas de détection automatique. Un épisode est écarté (chiffres, graphique, statistiques,

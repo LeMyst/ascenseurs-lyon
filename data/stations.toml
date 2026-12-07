@@ -157,6 +157,12 @@ motif = "Mouvement social"
 # `quai_unique = true` : un seul quai (central) dessert les deux sens. Faire demi-tour ne
 # permet donc pas de sortir quand son ascenseur est en panne.
 #
+# `quai_central = ["D"]` : lignes dont les deux sens partagent un quai dans la station (quai
+# central, ou quai unique d'un terminus). On y fait demi-tour sans ascenseur : une panne n'y
+# compromet pas le demi-tour proposé par l'exploitant pour une autre station. Ne change pas
+# le calcul des stations sans accès (`quai_unique = true` vaut quai central pour toutes les
+# lignes de la station, et s'applique aussi à ce calcul).
+#
 # `quais_sans_demi_tour = ["…"]` (avec `quais`) : quais d'où faire demi-tour ne mène à aucun
 # autre quai de la même ligne (terminus à quai unique). Leur blocage rend la station sans
 # accès, même si les quais des autres lignes restent accessibles.
@@ -193,6 +199,7 @@ nom = "Charpennes"
 lignes = ["A", "B"]
 # Terminus de la ligne B : un seul quai, pas de demi-tour possible.
 quais_sans_demi_tour = ["de la ligne B"]
+quai_central = ["B"]
 
 # 212 et 213 sont du même côté : chacun suffit pour sortir du quai A direction Vaulx-en-Velin
 # et du quai de la ligne B. Le quai A direction Perrache n'a que le 211.
@@ -208,6 +215,8 @@ lignes = ["A", "C"]
 [stations.26]
 nom = "Bellecour"
 lignes = ["A", "D"]
+# Quai central pour la ligne D (quais latéraux pour la ligne A).
+quai_central = ["D"]
 
 [stations.27]
 nom = "Ampère Victor Hugo"
@@ -244,6 +253,10 @@ lignes = ["B"]
 
 [stations.51]
 nom = "Oullins Centre"
+lignes = ["B"]
+
+[stations.52]
+nom = "Saint-Genis-Laval Hôpital Lyon Sud"
 lignes = ["B"]
 
 # Métro C
@@ -289,6 +302,9 @@ lignes = ["D"]
 [stations.83]
 nom = "Valmy"
 lignes = ["D"]
+# Quai central, desservi par plusieurs ascenseurs (831, 8301, 8303) : pas de `quai_unique`,
+# qui ne verrait que le 831.
+quai_central = ["D"]
 
 [stations.84]
 nom = "Gare de Vaise"

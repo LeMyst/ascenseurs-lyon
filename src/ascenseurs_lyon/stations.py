@@ -217,6 +217,9 @@ class StationRef:
     quais: dict[str, list[list[int]]] = field(default_factory=dict)
     #: Un seul quai (central) pour les deux sens : faire demi-tour ne sert à rien.
     quai_unique: bool = False
+    #: Lignes dont les deux sens partagent un quai dans la station : on y fait demi-tour
+    #: sans ascenseur (voir ``demi_tours``). ``quai_unique`` vaut pour toutes les lignes.
+    quais_centraux: tuple[str, ...] = ()
     #: Quais de l'inventaire d'où faire demi-tour ne mène à aucun autre quai de la même ligne
     #: (terminus à quai unique, comme la ligne B à Charpennes) : leur blocage rend la station
     #: sans accès pour les voyageurs de cette ligne.
@@ -227,6 +230,10 @@ class StationRef:
     @property
     def inventaire_verifie(self) -> bool:
         return bool(self.quais)
+
+    def quai_central(self, ligne: str) -> bool:
+        """Les deux sens de ``ligne`` partagent-ils un quai dans cette station ?"""
+        return self.quai_unique or ligne in self.quais_centraux
 
 
 def charger_referentiel(chemin: Path) -> dict[int, StationRef]:
@@ -252,6 +259,7 @@ def charger_referentiel(chemin: Path) -> dict[int, StationRef]:
             lignes=list(valeurs.get("lignes") or []),
             quais=quais,
             quai_unique=bool(valeurs.get("quai_unique", False)),
+            quais_centraux=tuple(str(ligne) for ligne in valeurs.get("quai_central") or ()),
             quais_sans_demi_tour=sans_demi_tour,
             detours={
                 int(d["ascenseur"]): Detour(
