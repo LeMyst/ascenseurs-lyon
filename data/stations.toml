@@ -235,6 +235,17 @@ lignes = ["B"]
 nom = "Saxe-Gambetta"
 lignes = ["B", "D"]
 
+# Mezzanine nord (niveau -1) au niveau du quai D direction Gare de Vaise ; quais B au niveau -2.
+# 443 : rue (place Victor Basch) <-> mezzanine et quai D direction Gare de Vaise <-> quai B
+# direction Saint-Genis-Laval. 441 : mezzanine <-> quai B direction Charpennes (s'arrête à la
+# mezzanine : sortie par le 443). 442 : rue (avenue Jean Jaurès) <-> quai D direction Gare de
+# Vénissieux. Les libellés du flux inversent les directions du 442 et du 443.
+[stations.44.quais]
+"direction Charpennes (ligne B)" = [[441, 443]]
+"direction Saint-Genis-Laval (ligne B)" = [443]
+"direction Gare de Vaise (ligne D)" = [443]
+"direction Gare de Vénissieux (ligne D)" = [442]
+
 [stations.45]
 nom = "Jean Macé"
 lignes = ["B"]

@@ -78,7 +78,9 @@ La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PAS
 - Garde-fous : relevé vide alors que plusieurs pannes sont en cours, relevé antérieur au
   précédent, doublons. Dans ces cas, l'historique n'est pas modifié.
 - **Stations sans accès** :
-  - calcul exact si `stations.toml` décrit l'inventaire des ascenseurs par quai ;
+  - calcul exact si `stations.toml` décrit l'inventaire des ascenseurs par quai : sans accès
+    si tous les quais sont bloqués, ou tous ceux d'une même ligne (Saxe-Gambetta : le 443
+    dessert les deux quais B), sinon demi-tour ;
   - sinon, détection automatique, affichée comme telle, sur l'hypothèse « un ascenseur par
     quai » : les ascenseurs des deux quais sont hors service, ou un ascenseur hors des quais
     (mezzanine -> rue) est hors service avec une alternative par une autre station (bus) ou

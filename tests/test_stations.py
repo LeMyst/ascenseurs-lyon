@@ -338,3 +338,35 @@ def test_valmy_quai_unique(referentiel):
     )  # fmt: skip
     (etat,) = etats_stations([rue], referentiel, {})
     assert etat.niveau == SANS_ACCES
+
+
+SAXE_GAMBETTA = {
+    441: "direction Charpennes, correspondance Ligne D Gare de Vaise ou Gare de Vénissieux",
+    442: "direction Gare de Vaise ou Gare de Vénissieux, correspondance ligne B, accès avenue",
+    443: "direction Gare de Vénissieux, correspondance Ligne B, accès place Victor Basch",
+}
+
+
+@pytest.mark.parametrize(
+    ("en_panne", "niveau"),
+    [
+        ((443,), SANS_ACCES),  # les deux quais B passent par le 443
+        ((441,), DEMI_TOUR),  # quai B direction Charpennes
+        ((442,), DEMI_TOUR),  # quai D direction Gare de Vénissieux
+        ((441, 442), DEMI_TOUR),  # un quai bloqué par ligne : demi-tour sur chacune
+    ],
+)
+def test_saxe_gambetta_inventaire(referentiel, en_panne, niveau):
+    en_cours = [_ascenseur(code, 44, SAXE_GAMBETTA[code]) for code in en_panne]
+    (etat,) = etats_stations(en_cours, referentiel)
+    assert etat.niveau == niveau
+    assert etat.verifie
+
+
+def test_saxe_gambetta_raison_par_ligne(referentiel):
+    (etat,) = etats_stations([_ascenseur(443, 44, SAXE_GAMBETTA[443])], referentiel)
+    assert etat.raisons == [
+        "Aucun quai de la ligne B ne permet de rejoindre la surface en ascenseur (direction "
+        "Charpennes (ligne B), direction Saint-Genis-Laval (ligne B)) : faire demi-tour ne "
+        "permet pas de sortir."
+    ]
