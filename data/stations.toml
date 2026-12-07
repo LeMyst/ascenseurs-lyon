@@ -158,10 +158,10 @@ motif = "Mouvement social"
 # permet donc pas de sortir quand son ascenseur est en panne.
 #
 # `quai_central = ["D"]` : lignes dont les deux sens partagent un quai dans la station (quai
-# central, ou quai unique d'un terminus). On y fait demi-tour sans ascenseur : une panne n'y
-# compromet pas le demi-tour proposé par l'exploitant pour une autre station. Ne change pas
-# le calcul des stations sans accès (`quai_unique = true` vaut quai central pour toutes les
-# lignes de la station, et s'applique aussi à ce calcul).
+# central, ou quai unique d'un terminus), quand d'autres lignes ont des quais latéraux. On y
+# fait demi-tour sans ascenseur ; sans inventaire `quais`, ce quai est bloqué quand tous ses
+# ascenseurs connus sont hors service, et la station est alors sans accès. Pour une station
+# dont toutes les lignes ont un quai central, écrire plutôt `quai_unique = true`.
 #
 # `quais_sans_demi_tour = ["…"]` (avec `quais`) : quais d'où faire demi-tour ne mène à aucun
 # autre quai de la même ligne (terminus à quai unique). Leur blocage rend la station sans
@@ -215,7 +215,7 @@ lignes = ["A", "C"]
 [stations.26]
 nom = "Bellecour"
 lignes = ["A", "D"]
-# Quai central pour la ligne D (quais latéraux pour la ligne A).
+# Quai central pour la ligne D (263 et 265 le desservent), quais latéraux pour la ligne A.
 quai_central = ["D"]
 
 [stations.27]
@@ -302,9 +302,9 @@ lignes = ["D"]
 [stations.83]
 nom = "Valmy"
 lignes = ["D"]
-# Quai central, desservi par plusieurs ascenseurs (831, 8301, 8303) : pas de `quai_unique`,
-# qui ne verrait que le 831.
-quai_central = ["D"]
+# Quai central pour les deux sens. 831 : quai <-> mezzanine ; 832 : mezzanine <-> place Valmy
+# (8301 à 8303 sont des escaliers mécaniques).
+quai_unique = true
 
 [stations.84]
 nom = "Gare de Vaise"

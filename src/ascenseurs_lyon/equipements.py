@@ -18,7 +18,7 @@ from datetime import datetime
 from pathlib import Path
 
 from .historique import Indisponibilite
-from .stations import direction_quai, normaliser
+from .stations import cle_quai, direction_quai
 
 FICHIER_EQUIPEMENTS = "equipements.json"
 
@@ -72,12 +72,12 @@ def inventaire(indisponibilites: list[Indisponibilite]) -> dict[int, EquipementC
 
 
 def quais_connus(connus: dict[int, EquipementConnu]) -> dict[int, dict[str, set[int]]]:
-    """Station -> quai (nom normalisé) -> numéros des ascenseurs déjà vus sur ce quai."""
+    """Station -> quai (``stations.cle_quai``) -> numéros des ascenseurs déjà vus sur ce quai."""
     quais: dict[int, dict[str, set[int]]] = {}
     for equipement in connus.values():
-        if equipement.est_ascenseur and (quai := equipement.quai):
+        if equipement.est_ascenseur and (quai := cle_quai(equipement.libelle)):
             station = quais.setdefault(equipement.code_station, {})
-            station.setdefault(normaliser(quai), set()).add(equipement.code)
+            station.setdefault(quai, set()).add(equipement.code)
     return quais
 
 

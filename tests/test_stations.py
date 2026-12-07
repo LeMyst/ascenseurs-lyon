@@ -3,7 +3,7 @@ from dataclasses import replace
 import pytest
 
 from ascenseurs_lyon.equipements import inventaire, quais_connus
-from ascenseurs_lyon.historique import Historique, appliquer_releve
+from ascenseurs_lyon.historique import Historique, Indisponibilite, appliquer_releve
 from ascenseurs_lyon.stations import (
     DEMI_TOUR,
     DETOUR,
@@ -14,6 +14,7 @@ from ascenseurs_lyon.stations import (
     alternative_hors_station,
     charger_lignes,
     charger_referentiel,
+    cle_quai,
     contraste,
     direction_quai,
     etats_stations,
@@ -97,14 +98,15 @@ def test_alternative_hors_station():
     assert not alternative_hors_station(None)
 
 
-def _etats(alertes, referentiel):
+def _etats(alertes, referentiel, quais=None):
     h = Historique()
     appliquer_releve(h, alertes, heure("2026-11-28T18:17"))
-    return {e.nom: e for e in etats_stations(h.en_cours, referentiel)}
+    return {e.nom: e for e in etats_stations(h.en_cours, referentiel, quais)}
 
 
 def test_stations_sans_acces_du_28_novembre(releve, referentiel):
-    etats = _etats(releve, referentiel)
+    # Le 263, vu en panne plus tard, dessert aussi le quai central D de Bellecour avec le 265.
+    etats = _etats(releve, referentiel, {26: {"gare de vaise ou gare de venissieux": {263}}})
     sans_acces = {nom for nom, e in etats.items() if e.niveau == SANS_ACCES}
     assert sans_acces == {
         "Croix-Rousse",
@@ -263,3 +265,76 @@ def test_quai_unique_sans_demi_tour(releve, referentiel):
     referentiel[74] = StationRef(74, "Grange Blanche", ["D"], quai_unique=True)
     etats = _etats(releve, referentiel)
     assert etats["Grange Blanche"].niveau == GENE  # 743 : mezzanine -> tramway
+
+
+# --- quais centraux ---------------------------------------------------------------------------
+def _ascenseur(code, station, libelle, consequence=None):
+    debut = heure("2026-12-03T11:20")
+    return Indisponibilite(
+        id=f"{code}-1",
+        code_equipement=code,
+        type_equipement="ASCENSEUR",
+        code_station=station,
+        nom_station="",
+        equipement=libelle,
+        debut_indispo=debut,
+        premiere_observation=debut,
+        derniere_observation=debut,
+        consequence=consequence,
+    )
+
+
+BELLECOUR = {
+    261: "direction Vaulx-en-Velin La Soie, correspondance ligne A direction Perrache et ligne D",
+    262: "direction Perrache, correspondance ligne D direction Gare de Vaise ou Gare de Vénissieux",
+    263: "direction Gare de Vaise ou Gare de Vénissieux, correspondance Ligne A direction Perrache",
+    264: "direction Vaulx-en-Velin La Soie, accès rue de la République",
+    265: "mezzanine sur quai ligne D",
+}
+
+
+@pytest.mark.parametrize(
+    ("libelle", "cle"),
+    [
+        ("direction Cuire, accès Bd des Canuts", "cuire"),
+        ("mezzanine sur quai ligne D", "quai ligne d"),
+        ("du quai central jusqu'à la mezzanine", "quai central"),
+        ("correspondance entre la mezzanine et la place Valmy", None),
+    ],
+)
+def test_cle_quai(libelle, cle):
+    assert cle_quai(libelle) == cle
+
+
+@pytest.mark.parametrize(
+    ("en_panne", "niveau"),
+    [
+        ((265,), GENE),  # le 263 dessert encore le quai central D
+        ((263,), GENE),  # le 265 aussi
+        ((263, 265), SANS_ACCES),  # quai central bloqué : demi-tour inutile
+        ((262,), DEMI_TOUR),  # quai latéral de la ligne A
+        ((261, 264), DEMI_TOUR),
+        ((264, 265), GENE),
+    ],
+)
+def test_bellecour_quai_central_de_la_ligne_d(referentiel, en_panne, niveau):
+    assert referentiel[26].quais_centraux == ("D",)
+    tous = [_ascenseur(code, 26, libelle) for code, libelle in BELLECOUR.items()]
+    en_cours = [i for i in tous if i.code_equipement in en_panne]
+    (etat,) = etats_stations(en_cours, referentiel, quais_connus(inventaire(tous)))
+    assert etat.niveau == niveau
+    assert not etat.verifie
+
+
+def test_valmy_quai_unique(referentiel):
+    """831 : quai central <-> mezzanine ; 832 : mezzanine <-> place Valmy."""
+    assert referentiel[83].quai_unique
+    quai = _ascenseur(831, 83, "direction Gare de Vaise ou Gare de Vénissieux")
+    (etat,) = etats_stations([quai], referentiel, quais_connus(inventaire([quai])))
+    assert etat.niveau == SANS_ACCES
+    rue = _ascenseur(
+        832, 83, "correspondance entre la mezzanine et la place Valmy",
+        "Pour accéder au métro D, prendre le bus C6 direction Campus Lyon Ouest",
+    )  # fmt: skip
+    (etat,) = etats_stations([rue], referentiel, {})
+    assert etat.niveau == SANS_ACCES
