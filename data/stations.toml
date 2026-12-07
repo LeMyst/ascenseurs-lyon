@@ -255,6 +255,7 @@ lignes = ["B"]
 nom = "Oullins Centre"
 lignes = ["B"]
 
+# Flux : « St-Genis Hôp. Lyon Sud », abréviations que le jeu « Points d'arrêt » ne retrouve pas.
 [stations.52]
 nom = "Saint-Genis-Laval Hôpital Lyon Sud"
 lignes = ["B"]
