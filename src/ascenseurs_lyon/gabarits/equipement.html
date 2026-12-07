@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import pastilles %}
+{% from "macros.html" import pastilles, changements %}
 {% block titre %}{{ recent|type_libelle }} n°{{ recent.code_equipement }}, {{ nom_station(recent) }}{% endblock %}
 {% block contenu %}
 <nav aria-label="Fil d'Ariane"><p class="fil"><a href="../index.html">En ce moment</a> <span aria-hidden="true">›</span> <a href="../historique.html">Historique</a></p></nav>
@@ -54,6 +54,7 @@
   </dl>
   {% if i.consequence %}
   <p class="alternative"><span class="etiquette">Alternative indiquée par l'exploitant :</span> {{ i.consequence }}</p>
+  {% if i.en_cours %}{{ changements(i, "../") }}{% endif %}
   {% endif %}
 
   <h3>Chronologie des annonces</h3>

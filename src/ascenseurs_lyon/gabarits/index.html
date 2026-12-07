@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import niveau_station, equipement, pastilles %}
+{% from "macros.html" import niveau_station, equipement, pastilles, phrase_changement, changements %}
 {% block titre %}En ce moment{% endblock %}
 {% block contenu %}
 <h1>Ascenseurs et escaliers mécaniques hors service</h1>
@@ -48,7 +48,7 @@
       </ul>
       <ul class="compact">
         {% for i in etat.ascenseurs %}
-        <li><a href="equipements/{{ i.code_equipement }}.html">Ascenseur n°{{ i.code_equipement }}</a> ({{ i.equipement }}) : remise en service annoncée {% if i.fin_prevue %}le {{ i.fin_prevue|date_longue }}{% else %}sans date{% endif %}.</li>
+        <li><a href="equipements/{{ i.code_equipement }}.html">Ascenseur n°{{ i.code_equipement }}</a> ({{ i.equipement }}) : remise en service annoncée {% if i.fin_prevue %}le {{ i.fin_prevue|date_longue }}{% else %}sans date{% endif %}.{{ changements(i) }}</li>
         {% endfor %}
       </ul>
     </li>
@@ -65,7 +65,8 @@
   {% if demi_tour %}
   <ul class="liste-stations">
     {% for etat in demi_tour %}
-    <li>{{ pastilles(lignes_des_equipements(etat.ascenseurs)) }} <a href="#station-{{ etat.code }}">{{ etat.nom }}</a> : {{ etat.raisons[0] }}</li>
+    <li>{{ pastilles(lignes_des_equipements(etat.ascenseurs)) }} <a href="#station-{{ etat.code }}">{{ etat.nom }}</a> : {{ etat.raisons[0] }}
+      {%- for i in etat.ascenseurs %}{% for c in changements_bloques(i) %} <strong>Attention</strong> : pour l'ascenseur n°{{ i.code_equipement }}, l'alternative de l'exploitant fait {{ phrase_changement(c) }}.{% if not c.verifie %} <span class="certitude">détection automatique</span>{% endif %}{% endfor %}{% endfor %}</li>
     {% endfor %}
   </ul>
   {% else %}

@@ -83,8 +83,12 @@ La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PAS
     quai » : les ascenseurs des deux quais sont hors service, ou un ascenseur hors des quais
     (mezzanine -> rue) est hors service avec une alternative par une autre station (bus) ou
     « impossible ». Un seul quai touché = demi-tour, même si l'exploitant propose un bus ;
-  - `quai_unique = true` (stations.toml) : quai central pour les deux sens (Grange Blanche),
-    sa panne rend la station sans accès ;
+  - `quai_unique = true` (stations.toml) : quai central pour les deux sens (Grange Blanche,
+    Valmy), sa panne rend la station sans accès ;
+  - `quai_central = ["D"]` (stations.toml) : quai central pour une ligne seulement, les autres
+    ayant des quais latéraux (Bellecour, ligne D). Sans inventaire, ce quai est bloqué quand
+    tous ses ascenseurs connus (direction de la ligne, « quai central », « quai ligne D ») sont
+    hors service : la station est alors sans accès ;
   - `quais_sans_demi_tour` (stations.toml, avec un inventaire `quais`) : quai seul de sa ligne
     dans la station (ligne B à Charpennes, terminus) ; bloqué, il rend la station sans accès
     même si les quais des autres lignes restent accessibles ;
@@ -96,6 +100,14 @@ La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PAS
     Bonnevay et Niels Bohr). Sa panne donne le niveau `detour` (« Détour à pied », listé avec
     les demi-tours), jamais « sans accès », même si la liaison est déclarée impossible.
   - Les escaliers mécaniques n'entrent pas dans ce calcul.
+- **Alternatives compromises** (`demi_tours.py`) : l'alternative de l'exploitant fait changer
+  de quai dans une autre station (« changement de quai à X », « poursuivre jusqu'à Y, faire
+  demi-tour ») sans tenir compte des autres pannes. Changer de quai demande les ascenseurs
+  des deux quais de la ligne : la panne de l'un ou de l'autre dans la station citée affiche
+  « Alternative compromise » (pannes en cours seulement), avec les mêmes règles que les
+  stations sans accès (inventaire, deux ascenseurs connus sur un quai, détours).
+  Sur un quai central (`quai_unique`, `quai_central` : Bellecour D, Valmy, Charpennes B), on
+  fait demi-tour sans ascenseur. Métro seulement, jamais d'itinéraire proposé par le site.
 - **Interruptions de ligne** (ligne C du 05/11/2026 au 31/03/2027, maintenance des
   funiculaires, mouvement social du 05/12/2026 sur A, B, D, F1 et F2) : déclaration manuelle,
   pas de détection automatique. Un épisode est écarté (chiffres, graphique, statistiques,

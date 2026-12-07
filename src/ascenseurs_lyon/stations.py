@@ -14,6 +14,9 @@ Deux niveaux de certitude :
      indiquée renvoie vers une autre station (bus) ou est « impossible ».
    Si l'historique a déjà montré deux ascenseurs sur un même quai (``equipements.py``), ce
    quai n'est bloqué que lorsque tous deux sont hors service.
+   Une ligne à quai central (``quai_central``, comme la ligne D à Bellecour) : ce quai dessert
+   les deux sens ; il est bloqué quand tous ses ascenseurs connus sont hors service, et la
+   station est alors sans accès.
 
 Un ascenseur peut avoir un **détour à pied** déclaré dans ``stations.toml`` (``detours``) :
 sa panne n'empêche pas d'entrer ni de sortir, elle allonge le trajet. La station est alors
@@ -74,6 +77,21 @@ def direction_quai(libelle: str) -> str | None:
     """Terminus du quai desservi par un ascenseur (« direction Cuire, accès… » -> « Cuire »)."""
     correspondance = _RE_DIRECTION.match(libelle.strip())
     return correspondance.group("terminus").strip() if correspondance else None
+
+
+_RE_QUAI_LIGNE = re.compile(r"\bquai (?:de la )?ligne ([A-D]|F[12])\b", re.IGNORECASE)
+
+
+def cle_quai(libelle: str) -> str | None:
+    """Quai desservi par un ascenseur, normalisé : « cuire » (direction), « quai central »,
+    « quai ligne d » ; None pour un accès, une mezzanine…"""
+    if terminus := direction_quai(libelle):
+        return normaliser(terminus)
+    if "quai central" in normaliser(libelle):
+        return "quai central"
+    if correspondance := _RE_QUAI_LIGNE.search(libelle):
+        return f"quai ligne {correspondance.group(1).lower()}"
+    return None
 
 
 def ligne_du_terminus(terminus: str) -> str | None:
@@ -217,6 +235,9 @@ class StationRef:
     quais: dict[str, list[list[int]]] = field(default_factory=dict)
     #: Un seul quai (central) pour les deux sens : faire demi-tour ne sert à rien.
     quai_unique: bool = False
+    #: Lignes dont les deux sens partagent un quai dans la station : on y fait demi-tour
+    #: sans ascenseur (voir ``demi_tours``). ``quai_unique`` vaut pour toutes les lignes.
+    quais_centraux: tuple[str, ...] = ()
     #: Quais de l'inventaire d'où faire demi-tour ne mène à aucun autre quai de la même ligne
     #: (terminus à quai unique, comme la ligne B à Charpennes) : leur blocage rend la station
     #: sans accès pour les voyageurs de cette ligne.
@@ -227,6 +248,10 @@ class StationRef:
     @property
     def inventaire_verifie(self) -> bool:
         return bool(self.quais)
+
+    def quai_central(self, ligne: str) -> bool:
+        """Les deux sens de ``ligne`` partagent-ils un quai dans cette station ?"""
+        return self.quai_unique or ligne in self.quais_centraux
 
 
 def charger_referentiel(chemin: Path) -> dict[int, StationRef]:
@@ -252,6 +277,7 @@ def charger_referentiel(chemin: Path) -> dict[int, StationRef]:
             lignes=list(valeurs.get("lignes") or []),
             quais=quais,
             quai_unique=bool(valeurs.get("quai_unique", False)),
+            quais_centraux=tuple(str(ligne) for ligne in valeurs.get("quai_central") or ()),
             quais_sans_demi_tour=sans_demi_tour,
             detours={
                 int(d["ascenseur"]): Detour(
@@ -329,6 +355,11 @@ def etats_stations(
         if ref is not None and ref.inventaire_verifie:
             niveau, raisons = _selon_inventaire(ref, {i.code_equipement for i in bloquants})
             verifie = True
+        elif ref is not None and ref.quais_centraux and not ref.quai_unique:
+            niveau, raisons = _avec_quais_centraux(
+                bloquants, quais_connus.get(code), ref.quais_centraux
+            )
+            verifie = False
         else:
             niveau, raisons = _selon_signaux(
                 bloquants, quais_connus.get(code), quai_unique=bool(ref and ref.quai_unique)
@@ -454,6 +485,65 @@ def _selon_signaux(
         "Ascenseur hors service sur un accès, une correspondance ou un parc relais, "
         "et non sur un quai."
     ]
+
+
+def _ligne_centrale(cle: str, centrales: tuple[str, ...]) -> str | None:
+    """Ligne à quai central dont ``cle`` (voir ``cle_quai``) désigne le quai."""
+    if cle == "quai central":
+        return centrales[0] if len(centrales) == 1 else None
+    if cle.startswith("quai ligne "):
+        ligne = cle.removeprefix("quai ligne ").upper()
+    else:
+        ligne = ligne_du_terminus(cle)
+    return ligne if ligne in centrales else None
+
+
+def _avec_quais_centraux(
+    ascenseurs: list[Indisponibilite],
+    connus: dict[str, set[int]] | None,
+    centrales: tuple[str, ...],
+) -> tuple[str, list[str]]:
+    """Station où certaines lignes ont un quai central (Bellecour, ligne D) et d'autres des
+    quais latéraux : chaque quai central est évalué à part, le reste par ``_selon_signaux``.
+
+    Un quai central dessert les deux sens : bloqué, faire demi-tour ne sert à rien et la
+    station est sans accès pour cette ligne.
+    """
+    connus = connus or {}
+    hors_service = {i.code_equipement for i in ascenseurs}
+    par_ligne: dict[str, set[int]] = {}
+    autres: list[Indisponibilite] = []
+    for indispo in ascenseurs:
+        cle = cle_quai(indispo.equipement)
+        if cle and (ligne := _ligne_centrale(cle, centrales)):
+            par_ligne.setdefault(ligne, set()).add(indispo.code_equipement)
+        else:
+            autres.append(indispo)
+    niveau, raisons = _selon_signaux(autres, connus)
+    bloques, desservis = [], []
+    for ligne in sorted(par_ligne, key=cle_ligne):
+        quai = set(par_ligne[ligne])
+        for cle, codes in connus.items():
+            if _ligne_centrale(cle, centrales) == ligne:
+                quai |= codes
+        if restants := sorted(quai - hors_service):
+            desservis.append(
+                f"Le quai central de la ligne {ligne} reste desservi par "
+                + ("l'ascenseur" if len(restants) == 1 else "les ascenseurs")
+                + " n°"
+                + ", ".join(map(str, restants))
+                + ", déjà vu sur ce quai."
+            )
+        else:
+            bloques.append(
+                f"Pas d'ascenseur en service depuis le quai central de la ligne {ligne}, qui "
+                "dessert les deux sens : faire demi-tour ne permet pas de sortir."
+            )
+    if bloques:
+        return SANS_ACCES, bloques + (raisons if niveau == SANS_ACCES else []) + desservis
+    if not autres and desservis:
+        return GENE, desservis
+    return niveau, raisons + desservis
 
 
 def _quai_unique(

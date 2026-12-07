@@ -227,6 +227,7 @@ h3 .pastille-ligne { font-size: 1rem; }
 .marque-depassee { color: var(--critique-texte); background: var(--critique-fond); border: 1px solid var(--critique-bord); }
 
 .alternative { background: var(--fond-2); border-left: 3px solid var(--gene-bord); padding: 0.5rem 0.75rem; margin: 0.5rem 0 0; font-size: 0.95rem; }
+.alternative-compromise { background: var(--attention-fond); border-left: 3px solid var(--attention-bord); padding: 0.5rem 0.75rem; margin: 0.25rem 0 0; font-size: 0.95rem; }
 .etiquette { font-weight: 700; }
 
 /* Encart des décalages et chronologie */

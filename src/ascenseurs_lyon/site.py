@@ -9,7 +9,7 @@ from pathlib import Path
 from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescape
 from markupsafe import Markup, escape
 
-from . import FUSEAU, equipements, interruptions, stats
+from . import FUSEAU, demi_tours, equipements, interruptions, stats
 from .arrets import URL_FICHE_ARRETS, URL_LICENCE_OUVERTE
 from .historique import URL_FICHE_SOURCE, URL_LICENCE, Collecte, Historique, Indisponibilite
 from .interruptions import Interruption
@@ -363,6 +363,7 @@ def environnement(contexte: Contexte | None = None) -> Environment:
         lignes_de=contexte.lignes_de,
         lignes_des_equipements=lambda indispos: _lignes_des_equipements(indispos, contexte),
         nom_station=contexte.nom_station,
+        changements_bloques=lambda indispo: [],
     )
     return env
 
@@ -397,6 +398,12 @@ def generer(
     vue = Historique(comptees, historique.collectes)
     en_cours = vue.en_cours
     etats = interruptions.etats_comptes(en_cours, referentiel, quais, arrets_lignes, maintenant)
+    # Alternatives de l'exploitant qui font changer de quai là où un ascenseur est en panne.
+    verificateur = demi_tours.Verificateur(
+        en_cours, referentiel, quais, historique.indisponibilites, contexte.lignes_de
+    )
+    bloques = {i.id: verificateur.changements_bloques(i) for i in en_cours}
+    env.globals["changements_bloques"] = lambda indispo: bloques.get(indispo.id, [])
     ecarte = {indispo.id: interruption for indispo, interruption in ecartees}
     comptes = {i.id: i for i in comptees}  # copies tronquées comprises
     tronque = {

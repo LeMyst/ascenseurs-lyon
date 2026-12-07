@@ -57,12 +57,20 @@
   <ul>
     <li><strong>les ascenseurs des deux quais</strong> (directions opposées) sont hors service en même temps. La solution habituelle (aller à la station suivante et revenir par l'autre quai) ne fonctionne plus ;</li>
     <li>un ascenseur <strong>hors des quais</strong> (entre la mezzanine et la rue, par exemple) est hors service et l'alternative indiquée par l'exploitant passe par une autre station (bus) ou est déclarée impossible ;</li>
-    <li>la station n'a <strong>qu'un quai pour les deux sens</strong> et son ascenseur est hors service : faire demi-tour ne sert à rien. C'est aussi le cas au terminus d'une ligne qui n'a qu'un quai dans la station, comme la ligne B à Charpennes, même si les quais d'une autre ligne restent accessibles.</li>
+    <li>la station n'a <strong>qu'un quai pour les deux sens</strong> (quai central, comme à Grange Blanche ou à Valmy) et son ascenseur est hors service : faire demi-tour ne sert à rien. C'est aussi le cas quand le quai central d'une seule ligne n'a plus d'ascenseur en service, comme la ligne D à Bellecour, ou au terminus d'une ligne qui n'a qu'un quai dans la station, comme la ligne B à Charpennes, même si les quais d'une autre ligne restent accessibles.</li>
   </ul>
   <p>Elle part du principe qu'une station de métro a un ascenseur par quai : quand un seul quai est touché, la station est classée « demi-tour », même si l'exploitant propose un bus. Le site retient aussi chaque ascenseur déjà vu en panne : si deux ascenseurs différents sont connus sur un même quai, la panne de l'un ne bloque pas ce quai.</p>
   <p>Certains ascenseurs ne sont pas indispensables : un chemin sans marches, plus long, mène au même endroit. Ces cas sont déclarés à la main dans le référentiel du site, avec la longueur du chemin. La panne d'un tel ascenseur classe la station « détour à pied » et non « sans accès », même si l'exploitant déclare la liaison impossible. C'est le cas à IUT Feyssine, où l'ascenseur relie les quais au boulevard Laurent Bonnevay, en hauteur, et au parc de la Feyssine.</p>
   <p>Cette détection automatique peut se tromper si une station possède d'autres ascenseurs que ceux en panne. Quand l'inventaire complet des ascenseurs d'une station est renseigné dans le référentiel du site, le calcul devient exact et la mention « détection automatique » disparaît.</p>
   <p>Les escaliers mécaniques ne sont pas pris en compte dans ce calcul : ils ne permettent pas un accès en fauteuil roulant. Leurs pannes restent bien sûr listées.</p>
+</section>
+
+<section class="bloc texte" aria-labelledby="m-alternatives">
+  <h2 id="m-alternatives">Les alternatives compromises</h2>
+  <p>Quand l'ascenseur d'un quai est hors service, l'exploitant propose souvent de changer de quai dans une autre station : continuer jusqu'à la station suivante, y faire demi-tour, puis revenir par le quai opposé. Ce texte ne tient pas compte des autres pannes.</p>
+  <p>Pour changer de quai, il faut en général deux ascenseurs : l'un pour quitter le quai d'arrivée, l'autre pour descendre sur le quai opposé. Le site repère donc les stations citées dans l'alternative, et signale « alternative compromise » quand l'un de ces ascenseurs y est aussi hors service. Les règles sont celles des stations sans accès : un autre ascenseur déjà vu sur le même quai suffit, et la mention « détection automatique » disparaît quand l'inventaire des ascenseurs de la station est connu.</p>
+  <p>Dans une station à quai central (Bellecour pour la ligne D, Grange Blanche, Valmy) ou au terminus à quai unique de la ligne B à Charpennes, on change de sens sans ascenseur : aucune alerte n'y est donnée.</p>
+  <p>Seuls les changements de quai dans le métro sont vérifiés, pas les alternatives par bus. Le site ne propose pas d'autre itinéraire : il est souvent possible d'aller faire demi-tour une station plus loin, mais il faut le vérifier auprès de l'exploitant.</p>
 </section>
 
 <section class="bloc texte" aria-labelledby="m-interruptions">
