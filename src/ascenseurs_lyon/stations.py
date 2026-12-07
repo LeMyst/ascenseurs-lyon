@@ -102,6 +102,14 @@ def ligne_du_terminus(terminus: str) -> str | None:
     return None
 
 
+def quai_de_la_ligne(cle: str, ligne: str) -> bool:
+    """Le quai de l'inventaire (« direction Perrache (ligne A) ») sert-il ``ligne`` ?"""
+    if re.search(rf"\bligne {re.escape(ligne)}\b", cle, re.IGNORECASE):
+        return True
+    terminus = re.search(r"direction (.+?)(?=\s*\(|$)", cle, re.IGNORECASE)
+    return bool(terminus and ligne_du_terminus(terminus.group(1)) == ligne)
+
+
 def alternative_hors_station(consequence: str | None) -> bool:
     return bool(consequence and _RE_SANS_ALTERNATIVE.search(consequence))
 
@@ -402,6 +410,18 @@ def _selon_inventaire(ref: StationRef, hors_service: set[int]) -> tuple[str, lis
             f"Pas de sortie en ascenseur depuis le quai {quai}, seul quai de sa ligne dans la "
             "station : faire demi-tour ne permet pas de sortir."
             for quai in impasses
+        ]
+    # Tous les quais d'une ligne bloqués : faire demi-tour ramène sur un quai bloqué.
+    lignes_bloquees = []
+    for ligne in ref.lignes:
+        quais_ligne = [quai for quai in ref.quais if quai_de_la_ligne(quai, ligne)]
+        if len(quais_ligne) >= 2 and all(quai in bloques for quai in quais_ligne):
+            lignes_bloquees.append((ligne, quais_ligne))
+    if lignes_bloquees:
+        return SANS_ACCES, [
+            f"Aucun quai de la ligne {ligne} ne permet de rejoindre la surface en ascenseur "
+            f"({', '.join(quais)}) : faire demi-tour ne permet pas de sortir."
+            for ligne, quais in lignes_bloquees
         ]
     if bloques:
         return DEMI_TOUR, [

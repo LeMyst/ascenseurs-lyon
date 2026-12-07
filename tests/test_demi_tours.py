@@ -203,3 +203,15 @@ def test_site_signale_l_alternative_compromise(referentiel, tmp_path):
     # Pas d'alerte sur la page de Brotteaux : son alternative ne cite pas Part-Dieu.
     page = (tmp_path / "equipements" / "412.html").read_text(encoding="utf-8")
     assert "Alternative compromise" not in page
+
+
+def test_saxe_gambetta_selon_l_inventaire(referentiel):
+    """Le 443 dessert les deux lignes, même si son libellé ne cite que la ligne D."""
+    jean_mace = asc(
+        452, 45, "Jean Macé", "direction Charpennes et accès place Jean Macé",
+        "Pour accéder au quai : B direction Charpennes, changement de quai à Saxe-Gambetta.",
+    )  # fmt: skip
+    a_443 = asc(443, 44, "Saxe - Gambetta", "direction Gare de Vénissieux, correspondance B")
+    (bloque,) = verifier(referentiel, [jean_mace, a_443])
+    assert (bloque.ligne, bloque.verifie) == ("B", True)
+    assert [a.code_equipement for a in bloque.ascenseurs] == [443]

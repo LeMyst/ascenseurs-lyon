@@ -30,6 +30,7 @@ from .stations import (
     ligne_du_terminus,
     lignes_equipement,
     normaliser,
+    quai_de_la_ligne,
 )
 
 #: Station où l'exploitant propose de changer de quai ou de faire demi-tour.
@@ -88,14 +89,6 @@ def trouver_station(
     return proches[0] if len(proches) == 1 else None
 
 
-def _quai_de_la_ligne(cle: str, ligne: str) -> bool:
-    """Le quai de l'inventaire (« direction Perrache (ligne A) ») sert-il ``ligne`` ?"""
-    if re.search(rf"\bligne {re.escape(ligne)}\b", cle, re.IGNORECASE):
-        return True
-    terminus = re.search(r"direction (.+?)(?=\s*\(|$)", cle, re.IGNORECASE)
-    return bool(terminus and ligne_du_terminus(terminus.group(1)) == ligne)
-
-
 def _ascenseur_de_quai(indispo: Indisponibilite, ligne: str, lignes_station: list[str]) -> bool:
     """L'ascenseur dessert-il un quai de ``ligne`` ?"""
     if terminus := direction_quai(indispo.equipement):
@@ -128,7 +121,7 @@ def bloquants(
         quais = [
             itineraires
             for cle, itineraires in ref.quais.items()
-            if _quai_de_la_ligne(cle, ligne) and cle not in ref.quais_sans_demi_tour
+            if quai_de_la_ligne(cle, ligne) and cle not in ref.quais_sans_demi_tour
         ]
         en_cause = {
             code
