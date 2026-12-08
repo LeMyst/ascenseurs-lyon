@@ -124,7 +124,8 @@ motif = "Mouvement social"
 
 # Mouvement social du 08/12/2026. Ligne B arrêtée toute la journée ; ligne A jusqu'à 12 h 30
 # (premiers départs vers 12 h de Vaulx-en-Velin La Soie, 12 h 26 de Perrache) ; funiculaires
-# F1 et F2 jusqu'à 14 h.
+# F1 et F2 jusqu'à 14 h ; ligne D jusqu'à 17 h 15 (premiers départs à 17 h de Gare de
+# Vénissieux, 17 h 13 de Gare de Vaise).
 [[interruptions]]
 lignes = ["B"]
 debut = 2026-12-08T04:30:00+01:00
@@ -141,6 +142,12 @@ motif = "Mouvement social"
 lignes = ["F1", "F2"]
 debut = 2026-12-08T04:30:00+01:00
 fin = 2026-12-08T14:00:00+01:00
+motif = "Mouvement social"
+
+[[interruptions]]
+lignes = ["D"]
+debut = 2026-12-08T04:30:00+01:00
+fin = 2026-12-08T17:15:00+01:00
 motif = "Mouvement social"
 
 # --- Stations --------------------------------------------------------------------------------
