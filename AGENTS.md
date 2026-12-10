@@ -26,7 +26,9 @@ uv run python -m ascenseurs_lyon recompter-collectes   # voir « Déclarer une i
 ```
 
 `--maintenant 2026-11-28T18:00` (option globale, avant la sous-commande) remplace l'heure actuelle.
-La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PASSE`.
+La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PASSE` (flux des
+ascenseurs et alertes trafic). Avec `--fichier`, les alertes trafic ne sont relevées que si
+`--fichier-trafic` est donné ; `--sans-trafic` les ignore.
 
 ## Architecture
 
@@ -41,11 +43,19 @@ La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PAS
   Résultat dans `data/stations_auto.json` (généré). `stations.toml` reste prioritaire, et les
   noms affichés n'en viennent jamais (le jeu contient des noms commerciaux). Un échec du
   téléchargement n'arrête pas la collecte ; `--sans-arrets` le désactive.
-- `interruptions.py` : lignes arrêtées déclarées dans `stations.toml` (`[[interruptions]]`) ;
-  écarte à la lecture les équipements fermés pendant l'arrêt (collecte, site, statistiques).
-  `indisponibilites.json` n'est pas modifié. `recompter-collectes` (sous-commande ponctuelle)
-  applique une interruption ou un détour nouvellement déclarés aux lignes déjà écrites de
-  `collectes.csv`.
+- `interruptions.py` : lignes arrêtées, de trois origines réunies par `toutes` / `fusionner`
+  (déclarées dans `stations.toml`, annoncées, détectées) ; écarte à la lecture les équipements
+  fermés pendant l'arrêt (collecte, site, statistiques). `indisponibilites.json` n'est pas
+  modifié. `recompter-collectes` (sous-commande ponctuelle) applique une interruption ou un
+  détour nouvellement déclarés aux lignes déjà écrites de `collectes.csv`.
+- `trafic.py` : jeu « Alertes trafic » (`tcl_sytral.tclalertetrafic_2`, même API et même
+  compte que le flux, Licence Mobilités), relevé à chaque collecte pour les lignes de
+  `stations.toml` et gardé dans `data/alertes_trafic.json` (généré : clé ligne + cause + début
+  + titre, fins successives, disparition). Un échec n'arrête pas la collecte. Cause, titre et
+  message contiennent des marques (« match Groupama Stadium ») : seul `motif_neutre` (liste
+  fermée) est affiché.
+- `detection.py` : arrêts déduits des fermetures en bloc dans l'historique, recalculés à
+  chaque lecture (rien n'est enregistré).
 - `stats.py` : statistiques. `site.py` : génération Jinja2 (`gabarits/`, `statique/`),
   chronologie des annonces, graphique SVG.
 - Pages : l'accueil (`index.html`) ne garde que l'essentiel (chiffres clés, stations sans
@@ -58,7 +68,8 @@ La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PAS
   ses équipements fermés (la ligne a sa section même sans autre panne). Une information
   retirée de l'accueil doit rester sur une autre page.
 - `data/` : `indisponibilites.json` (source de vérité de l'historique), `stations_auto.json`, `collectes.csv`,
-  `dernier_releve.json`, `stations.toml` (lignes, couleurs, stations, inventaires facultatifs).
+  `dernier_releve.json`, `alertes_trafic.json`, `stations.toml` (lignes, couleurs, stations,
+  inventaires facultatifs, interruptions déclarées, détections ignorées).
 - `.github/workflows/collecte.yml` : collecte toutes les 30 minutes de 8 h à minuit, lancée par un
   déclencheur externe (`workflow_dispatch`, voir `README.md`), commit de `data/`, publication. Le
   `schedule` de GitHub, souvent en retard de plusieurs heures, n'est qu'un secours.
@@ -124,15 +135,39 @@ La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PAS
   Sur un quai central (`quai_unique`, `quai_central` : Bellecour D, Valmy, Charpennes B), on
   fait demi-tour sans ascenseur. Métro seulement, jamais d'itinéraire proposé par le site.
 - **Interruptions de ligne** (ligne C du 05/11/2026 au 31/03/2027, maintenance des
-  funiculaires, mouvement social du 05/12/2026 sur A, B, D, F1 et F2) : déclaration manuelle,
-  pas de détection automatique (procédure plus bas). Un épisode est écarté (chiffres,
+  funiculaires, mouvement social du 05/12/2026 sur A, B, D, F1 et F2). Trois origines ; sur
+  une même ligne et des périodes qui se chevauchent, la première l'emporte :
+  1. **déclarée** dans `stations.toml` (procédure plus bas) ;
+  2. **annoncée** : alerte trafic sur toute la ligne (`typeobjet = line`) dont le titre ou la
+     première phrase dit qu'elle ne circule pas (« ne circule pas », « ne circulera pas »,
+     « interrompu », « aucun métro »), sans « uniquement », « entre … et … », « partiel » ni
+     « 1 métro sur N ». La D des travaux de modernisation (« circule uniquement de Gare de
+     Vaise à Vieux-Lyon » les lundis et mardis soir) n'en est pas une. Ligne sans équipement
+     connu (T7) : ignorée ;
+  3. **détectée** (fermeture en bloc) : la *grappe* d'une ligne est le plus grand groupe de
+     ses équipements apparus à une même collecte avec les mêmes dates annoncées (premier
+     début, première fin). Arrêt si elle atteint `min(15, max(4, équipements connus // 4))`
+     (15 pour le métro, 4 pour un funiculaire ; un jour normal, au plus 6 ; un arrêt, 19 à 46).
+     Jamais à la première collecte de l'historique. Une ligne dont la grappe ne compte que des
+     équipements partagés avec une autre ligne arrêtée n'est pas retenue (Hôtel de Ville A + C).
+     Reprise datée sur les équipements propres à la ligne (Vieux Lyon : F1 et F2 avant D) :
+     première collecte où moins de la moitié reste fermée, au plus 30 min après la dernière où
+     elle l'était (pas de collecte la nuit). Stations : celles touchées (tronçon), ou toute la
+     ligne. Un épisode n'est écarté que s'il est vu pour la première fois pendant l'arrêt, dans
+     ces stations. Le motif vient de l'alerte « Perturbation » qui chevauche l'arrêt sur la même
+     ligne (la plus récente), sinon il n'y en a pas. `[[detections_ignorees]]` (`ligne`,
+     `debut` = instant de la collecte) retire un arrêt détecté, vagues suivantes comprises.
+
+  Un épisode est écarté (chiffres,
   graphique, statistiques, stations sans accès) si **toutes** les lignes de l'équipement sont
   interrompues (Hôtel de Ville A + C reste compté quand seule C est arrêtée) et s'il a commencé
   pendant l'interruption (à un jour près ; une panne antérieure, comme le 582 à Hénon, reste
   comptée ; un équipement vu pour la première fois après la fin est compté, même daté de
   minuit). Plusieurs interruptions se cumulent pour un équipement de correspondance
   (Charpennes A + B le 05/12) : l'écart dure jusqu'à la première reprise.
-  Encore en cours 48 h après la fin déclarée : de nouveau compté, à partir de cette fin. Une
+  Encore en cours 48 h après la fin déclarée (ou détectée) : de nouveau compté, à partir de
+  cette fin ; seule une déclaration donne le message « toujours hors service après la fin
+  annoncée » à la collecte. Une
   station dont toutes les lignes sont interrompues n'est ni « sans accès » ni « demi-tour ».
   Un équipement dont la ligne est inconnue (« ? ») n'est jamais écarté.
 - Compatibilité : `indisponibilites.json` doit rester relisible. Tout nouveau champ doit avoir
@@ -180,11 +215,28 @@ La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PAS
 ## Déclarer une interruption de ligne
 
 Quand une ligne ne circule pas (grève, travaux, maintenance des funiculaires), ses ascenseurs et
-escaliers apparaissent dans le flux comme hors service. Ce ne sont pas des pannes : sans
-déclaration, ils gonflent les chiffres (le 05/12/2026, le relevé est passé de 12 à
+escaliers apparaissent dans le flux comme hors service. Ce ne sont pas des pannes : non
+reconnus, ils gonflent les chiffres (le 05/12/2026, le relevé est passé de 12 à
 87 ascenseurs et de 1 à 28 stations sans accès). Les règles d'écart sont dans « Règles
 métier » ; l'écart est calculé à la lecture, donc retirer une déclaration rétablit les
 chiffres.
+
+La plupart des arrêts sont maintenant reconnus sans déclaration : alerte trafic « la ligne ne
+circule pas », ou fermeture en bloc (la collecte affiche « Arrêt détecté : ligne B,
+46 équipements fermés en même temps… »). Déclarer encore :
+
+- pour donner les heures exactes et le motif d'un arrêt connu à l'avance (grève annoncée) ou
+  d'un arrêt détecté sans motif ;
+- pour un arrêt que ni l'une ni l'autre ne voit (fermeture limitée à quelques stations).
+
+Une fausse détection (pannes sans rapport, apparues ensemble par hasard) se retire dans
+`stations.toml`, avec l'instant de la collecte affiché par le message :
+
+```toml
+[[detections_ignorees]]
+ligne = "A"
+debut = 2026-12-07T12:00:00+01:00
+```
 
 ### 1. Rassembler les informations
 
@@ -250,10 +302,16 @@ motif = "Mouvement social"
   uv run python -m ascenseurs_lyon recompter-collectes
   ```
 
-  La commande affiche « N collecte(s) recalculée(s) » ; elle ne touche que les collectes
-  concernées et donne le même résultat si on la relance. Committer `data/collectes.csv` avec la
-  déclaration. En cas de conflit avec une collecte du robot, reprendre la version de `main`
-  puis relancer la commande.
+  La commande affiche « N collecte(s) recalculée(s) » et donne le même résultat si on la
+  relance. Committer `data/collectes.csv` avec la déclaration. En cas de conflit avec une
+  collecte du robot, reprendre la version de `main` puis relancer la commande.
+
+  **Attention** : elle recalcule toutes les collectes où un équipement est écarté (toute la
+  période de la ligne C), depuis l'historique reconstitué. Or un épisode repris sous 48 h y
+  compte aussi pendant son absence du flux : sur les données du 10/12/2026, la commande
+  modifiait 186 collectes sans rapport avec une nouvelle déclaration (le 03/12 à 13 h 30,
+  19 escaliers au lieu des 12 relevés). Relire le diff de `collectes.csv` et ne garder que les
+  collectes de l'arrêt déclaré.
 
 ### 4. Vérifier
 
@@ -287,6 +345,9 @@ uv run python -m ascenseurs_lyon --maintenant 2026-12-08T10:00 generer
 - `77acd24` : grèves des 5 et 6 décembre 2026, déclarées après coup (collectes recalculées,
   cumul des arrêts pour les correspondances).
 - `b471e57` : grève du 8 décembre 2026, déclarée la veille (seul `stations.toml` change).
+- Détection automatique et alertes trafic : arrêts de D les soirs de travaux (30/11, 01/12)
+  et de A et B le 07/12 à midi, retirés des collectes déjà écrites (seul l'effet de la
+  détection, voir l'avertissement ci-dessus).
 
 ## Reste à faire
 

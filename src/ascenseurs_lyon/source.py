@@ -168,9 +168,14 @@ def telecharger(
     tentatives: int = 3,
 ) -> list[Alerte]:
     """Télécharge le flux complet (pagination comprise) avec le compte plateforme data.grandlyon."""
-    jeton = base64.b64encode(f"{identifiant}:{mot_de_passe}".encode()).decode("ascii")
-    lignes = lire_pages(url, {"Authorization": f"Basic {jeton}"}, delai, tentatives)
+    lignes = lire_pages(url, authentification(identifiant, mot_de_passe), delai, tentatives)
     return [alerte_depuis_dict(ligne) for ligne in lignes]
+
+
+def authentification(identifiant: str, mot_de_passe: str) -> dict:
+    """En-tête Basic Auth du compte « plateforme » data.grandlyon.com."""
+    jeton = base64.b64encode(f"{identifiant}:{mot_de_passe}".encode()).decode("ascii")
+    return {"Authorization": f"Basic {jeton}"}
 
 
 def lire_pages(

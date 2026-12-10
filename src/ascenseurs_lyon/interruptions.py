@@ -1,15 +1,22 @@
 """Interruptions de ligne : équipements fermés parce qu'aucune rame ne circule.
 
-Quand une ligne est arrêtée pour longtemps (travaux de la ligne C, maintenance annuelle des
+Quand une ligne est arrêtée (grève, travaux de la ligne C, maintenance annuelle des
 funiculaires…), ses ascenseurs et escaliers mécaniques figurent dans le flux comme
 indisponibles. Ce ne sont pas des pannes : sans circulation, il est normal qu'ils soient
-fermés. Les interruptions sont déclarées à la main dans ``stations.toml`` :
+fermés. Les interruptions ont trois origines, par ordre de priorité (``fusionner``) :
 
-    [[interruptions]]
-    lignes = ["C"]
-    debut = 2026-11-05T16:35:00+01:00
-    fin = 2027-03-31          # facultative
-    motif = "Ligne interrompue pour travaux"
+1. **déclarées** à la main dans ``stations.toml`` :
+
+       [[interruptions]]
+       lignes = ["C"]
+       debut = 2026-11-05T16:35:00+01:00
+       fin = 2027-03-31          # facultative
+       motif = "Travaux"
+
+2. **annoncées** par l'exploitant dans le jeu « Alertes trafic » (``trafic.py``), quand l'alerte
+   dit que la ligne entière ne circule pas ;
+3. **détectées** dans le flux des ascenseurs (``detection.py``) : beaucoup d'équipements d'une
+   ligne fermés en même temps. L'interruption se limite alors aux stations touchées.
 
 Un épisode est **écarté** (ni compté, ni pris en compte pour les stations sans accès) quand :
 - toutes les lignes de l'équipement sont interrompues (à Hôtel de Ville, un ascenseur qui
@@ -44,6 +51,11 @@ from .stations import GENE, ORDRE_NIVEAUX, EtatStation, etats_stations, normalis
 #: L'exploitant date souvent le début d'une fermeture à minuit, avant l'heure réelle.
 MARGE_DEBUT = timedelta(days=1)
 
+#: Origines d'une interruption, de la plus sûre à la moins sûre.
+DECLAREE = "declaree"  # stations.toml
+ANNONCEE = "annoncee"  # alerte trafic de l'exploitant
+DETECTEE = "detectee"  # fermeture en bloc dans le flux des ascenseurs
+
 
 @dataclass(frozen=True, slots=True)
 class Interruption:
@@ -53,6 +65,12 @@ class Interruption:
     motif: str = ""
     #: Interruptions déclarées dont celle-ci est le cumul (équipement de correspondance).
     parties: tuple[Interruption, ...] = ()
+    #: Codes des stations concernées ; vide pour toute la ligne.
+    stations: frozenset[int] = frozenset()
+    origine: str = DECLAREE
+    #: Arrêt détecté : équipements fermés en même temps, et dernière collecte où ils l'étaient.
+    nb_equipements: int = 0
+    constate_jusqu_a: datetime | None = None
 
     def comprend(self, declaree: Interruption) -> bool:
         """Vrai si ``declaree`` est cette interruption, ou l'une de celles qu'elle cumule."""
@@ -60,6 +78,15 @@ class Interruption:
 
     def active(self, instant: datetime) -> bool:
         return self.debut <= instant and (self.fin is None or instant < self.fin)
+
+    def dessert(self, code_station: int) -> bool:
+        """La station est-elle concernée (toute la ligne, ou station du tronçon) ?"""
+        return not self.stations or code_station in self.stations
+
+    @property
+    def detectee(self) -> bool:
+        """Vrai si l'interruption, ou l'une de celles qu'elle cumule, a été détectée."""
+        return any(p.origine == DETECTEE for p in self.parties or (self,))
 
     @property
     def retour_compte(self) -> datetime | None:
@@ -86,6 +113,8 @@ class Interruption:
         if self.parties:
             textes = [p.libelle(maintenant) for p in self.parties]
             return " ; ".join([textes[0]] + [t[0].lower() + t[1:] for t in textes[1:]])
+        if self.origine == DETECTEE:
+            return self._libelle_detection(maintenant)
         accord = "interrompue" if len(self.lignes) == 1 else "interrompues"
         nom = self.nom_lignes
         texte = f"{nom[0].upper()}{nom[1:]} {accord}"
@@ -98,6 +127,28 @@ class Interruption:
         texte += f" depuis le {date_longue(self.debut)}"
         if self.fin is not None:
             texte += f", jusqu'au {date_longue(self.fin)} selon l'annonce actuelle"
+        return texte
+
+    def _libelle_detection(self, maintenant: datetime | None) -> str:
+        """« Arrêt de la ligne D constaté le mardi 1er décembre 2026, de 22 h 00 à 23 h 30,
+        sur 10 stations » : les heures sont celles des collectes."""
+        from .site import date_longue
+
+        texte = f"Arrêt {self.de_lignes} constaté"
+        fini = self.fin is not None and maintenant is not None and self.fin <= maintenant
+        if fini and self.constate_jusqu_a is not None:
+            debut, fin = date_longue(self.debut), date_longue(self.constate_jusqu_a)
+            if self.constate_jusqu_a == self.debut:
+                texte += f" le {debut}"  # une seule collecte
+            elif self.debut.date() == self.constate_jusqu_a.date() and " à " in fin:
+                jour, heure_debut = debut.rsplit(" à ", 1)
+                texte += f" le {jour}, de {heure_debut} à {fin.rsplit(' à ', 1)[1]}"
+            else:
+                texte += f" du {debut} au {fin}"
+        else:
+            texte += f" depuis le {date_longue(self.debut)}"
+        if self.stations:
+            texte += f", sur {len(self.stations)} station" + ("s" if len(self.stations) > 1 else "")
         return texte
 
 
@@ -135,6 +186,61 @@ def charger(chemin: Path) -> list[Interruption]:
     return interruptions
 
 
+def charger_ignorees(chemin: Path) -> set[tuple[str, datetime]]:
+    """Détections à ne pas retenir (``[[detections_ignorees]]`` : ``ligne`` et ``debut``)."""
+    chemin = Path(chemin)
+    if not chemin.exists():
+        return set()
+    contenu = tomllib.loads(chemin.read_text(encoding="utf-8"))
+    return {
+        (str(valeurs["ligne"]), _instant(valeurs["debut"]))
+        for valeurs in contenu.get("detections_ignorees") or []
+    }
+
+
+# --- sources ----------------------------------------------------------------------------------
+def _chevauchent(a: Interruption, b: Interruption) -> bool:
+    return (a.fin is None or b.debut < a.fin) and (b.fin is None or a.debut < b.fin)
+
+
+def fusionner(
+    declarees: list[Interruption],
+    annoncees: list[Interruption],
+    detectees: list[Interruption],
+) -> list[Interruption]:
+    """Réunit les trois sources. Sur une même ligne et une même période, une déclaration
+    l'emporte sur une alerte de l'exploitant, et une alerte sur une détection."""
+    retenues = list(declarees)
+    for candidates in (annoncees, detectees):
+        for interruption in candidates:
+            if not any(
+                set(interruption.lignes) & set(autre.lignes) and _chevauchent(interruption, autre)
+                for autre in retenues
+            ):
+                retenues.append(interruption)
+    return retenues
+
+
+def toutes(
+    chemin: Path,
+    historique: Historique,
+    lignes_de: LignesDe,
+    alertes: Iterable = (),
+) -> list[Interruption]:
+    """Interruptions déclarées (``chemin`` : ``stations.toml``), annoncées dans ``alertes``
+    (``trafic.AlerteTrafic``) et détectées dans ``historique``."""
+    from . import detection, trafic  # import tardif : ces modules importent celui-ci
+
+    alertes = list(alertes)
+    # Une ligne sans ascenseur ni escalier connu (tramway T7…) n'a rien à écarter.
+    suivies = {ligne for i in historique.indisponibilites for ligne in lignes_de(i)}
+    annoncees = [i for i in trafic.interruptions(alertes) if set(i.lignes) <= suivies]
+    detectees = trafic.motiver(
+        detection.detecter(historique, lignes_de, charger_ignorees(chemin)), alertes
+    )
+    return fusionner(charger(chemin), annoncees, detectees)
+
+
 # --- épisodes ---------------------------------------------------------------------------------
 def concerne(lignes_equipement: Iterable[str], interruption: Interruption) -> bool:
     """Vrai si toutes les lignes de l'équipement sont interrompues."""
@@ -144,9 +250,14 @@ def concerne(lignes_equipement: Iterable[str], interruption: Interruption) -> bo
 
 def pendant(indispo: Indisponibilite, interruption: Interruption) -> bool:
     """L'épisode a-t-il commencé pendant l'interruption ?"""
+    fin = interruption.fin
+    if interruption.origine == DETECTEE:
+        # Les heures d'un arrêt détecté sont celles des collectes : la première observation
+        # suffit (une panne vue avant le début reste une panne).
+        vu = indispo.premiere_observation
+        return interruption.debut <= vu and (fin is None or vu < fin)
     if indispo.debut < interruption.debut - MARGE_DEBUT:
         return False  # panne antérieure à l'interruption
-    fin = interruption.fin
     # La date de début annoncée est souvent minuit : la première observation départage.
     return fin is None or (indispo.debut <= fin and indispo.premiere_observation <= fin)
 
@@ -155,12 +266,14 @@ def cumuler(interruptions: list[Interruption], lignes: list[str]) -> Interruptio
     """Interruption cumulée qui couvre ``lignes`` : elle commence quand la dernière ligne
     s'arrête et finit dès que la première reprend."""
     fins = [i.fin for i in interruptions if i.fin is not None]
+    origines = [i.origine for i in interruptions]
     return Interruption(
         lignes=tuple(dict.fromkeys(lignes)),
         debut=max(i.debut for i in interruptions),
         fin=min(fins) if len(fins) == len(interruptions) else None,
         motif=" ; ".join(dict.fromkeys(i.motif for i in interruptions if i.motif)),
         parties=tuple(interruptions),
+        origine=max(origines, key=[DECLAREE, ANNONCEE, DETECTEE].index),
     )
 
 
@@ -176,7 +289,11 @@ def interruption_de(
     lignes = set(lignes_equipement)
     if not lignes or "?" in lignes:
         return None
-    touchees = [i for i in interruptions if lignes & set(i.lignes) and pendant(indispo, i)]
+    touchees = [
+        i
+        for i in interruptions
+        if lignes & set(i.lignes) and i.dessert(indispo.code_station) and pendant(indispo, i)
+    ]
     for interruption in touchees:
         if concerne(lignes, interruption):
             return interruption
@@ -258,7 +375,8 @@ def alertes_reouverture(
     messages = []
     for indispo in en_cours:
         interruption = interruption_de(indispo, lignes_de(indispo), interruptions)
-        if interruption is None or interruption.fin is None:
+        # Seule une déclaration de stations.toml se corrige à la main.
+        if interruption is None or interruption.fin is None or interruption.origine != DECLAREE:
             continue
         if interruption.fin <= instant <= interruption.retour_compte:
             messages.append(
@@ -284,7 +402,7 @@ def neutraliser_stations(
         lignes = set(etat.lignes)
         if not lignes or "?" in lignes:
             continue
-        couvrantes = [i for i in actives if lignes & set(i.lignes)]
+        couvrantes = [i for i in actives if lignes & set(i.lignes) and i.dessert(etat.code)]
         if couvrantes and lignes <= {ligne for i in couvrantes for ligne in i.lignes}:
             etat.niveau = GENE
             etat.raisons = [

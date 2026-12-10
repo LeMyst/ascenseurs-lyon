@@ -25,7 +25,7 @@
     <h3 id="ligne-{{ code }}">{{ pastilles([code], avec_noms=True) }}</h3>
     {% for interruption, fermes in arrets %}
     <div class="interruption-ligne">
-      <p><strong>{{ interruption.libelle(maintenant) }}.</strong>{% if interruption.motif %} Motif : {{ interruption.motif|lower }}.{% endif %}</p>
+      <p><strong>{{ interruption.libelle(maintenant) }}.</strong>{% if interruption.origine == "detectee" %} Détection automatique : {{ pluriel(interruption.nb_equipements, "équipement signalé", "ascenseurs et escaliers mécaniques signalés") }} hors service en même temps.{% elif interruption.origine == "annoncee" %} Arrêt de toute la ligne annoncé par l'exploitant.{% endif %}{% if interruption.motif %} {% if interruption.origine == "declaree" %}Motif{% else %}Motif annoncé par l'exploitant{% endif %} : {{ interruption.motif|lower }}.{% endif %}</p>
       <p>Sans circulation, les ascenseurs et escaliers mécaniques fermés pendant l'interruption ne sont pas des pannes : ils ne sont comptés ni sur cette page, ni dans les chiffres de l'accueil, ni dans les statistiques.{% if stations %} Ceux qui étaient déjà en panne avant, ou qui servent aussi une autre ligne, restent listés ci-dessous.{% endif %} <a href="methode.html#m-interruptions">En savoir plus</a></p>
       {% if fermes %}
       <details>
