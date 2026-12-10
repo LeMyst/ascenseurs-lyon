@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-10T16:30+01:00",
+   "derniere_observation": "2026-12-10T21:30+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-10T16:30+01:00",
+   "derniere_observation": "2026-12-10T21:30+01:00",
    "disparue_le": null
   },
   {
@@ -60,7 +60,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-10T16:30+01:00",
+   "derniere_observation": "2026-12-10T21:30+01:00",
    "disparue_le": null
   },
   {
@@ -80,7 +80,27 @@
    "typeobjet": "line",
    "listeobjet": "T5",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-10T16:30+01:00",
+   "derniere_observation": "2026-12-10T21:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "T7",
+   "mode": "Tramway",
+   "type": "Perturbation",
+   "cause": "match Groupama Stadium",
+   "debut": "2026-12-10T18:45+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-11T01:30+01:00",
+     "observee_le": "2026-12-10T21:30+01:00"
+    }
+   ],
+   "titre": "Ne circule pas - 10/12",
+   "message": "La ligne T7 ne circule plus depuis 18h45 afin de laisser sa place aux Navettes Tramway qui desservent le Groupama Stadium où a lieu le match OL / Union Saint Gilloise. La circulation de la ligne reprendra demain matin.",
+   "typeobjet": "line",
+   "listeobjet": "T7",
+   "premiere_observation": "2026-12-10T21:30+01:00",
+   "derniere_observation": "2026-12-10T21:30+01:00",
    "disparue_le": null
   },
   {
@@ -101,7 +121,7 @@
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
    "derniere_observation": "2026-12-10T16:30+01:00",
-   "disparue_le": null
+   "disparue_le": "2026-12-10T21:30+01:00"
   }
  ]
 }
