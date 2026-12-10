@@ -115,6 +115,12 @@ def test_generation_du_site(releve, referentiel, tmp_path):
 
     stats_page = (tmp_path / "statistiques.html").read_text(encoding="utf-8")
     assert "<svg" in stats_page
+    # Date de dernière mise à jour des données (CGU data.grandlyon.com, art. 6.1), sur chaque
+    # page : la date de génération n'est pas celle des données.
+    for page in ("statistiques.html", "historique.html", "methode.html", "equipements/821.html"):
+        pied = (tmp_path / page).read_text(encoding="utf-8").split('class="pied"')[1]
+        assert "dernier relevé le <time datetime=" in pied, page
+        assert date_longue(T3) in pied, page
     for page in ("index.html", "methode.html"):
         texte = (tmp_path / page).read_text(encoding="utf-8")
         assert "toutes les 30&nbsp;minutes, de 8&nbsp;h à minuit" in texte
