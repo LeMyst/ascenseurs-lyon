@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% from "macros.html" import niveau_station, equipement, pastilles, phrase_interruption %}
+{% block titre %}Pannes en cours{% endblock %}
+{% block contenu %}
+<h1>Pannes en cours</h1>
+<p class="chapo">Tous les ascenseurs et escaliers mécaniques hors service lors de la dernière collecte, ligne par ligne : cause, date de remise en service annoncée et alternative indiquée par l'exploitant.</p>
+<p class="maj">
+  {% if derniere_collecte %}État relevé le <time datetime="{{ derniere_collecte|iso }}">{{ derniere_collecte|date_longue }}</time>.{% else %}Aucune collecte pour l'instant.{% endif %}
+  Avant un trajet, vérifiez l'état en temps réel sur le <a href="{{ URL_TEMPS_REEL }}">site officiel du réseau</a>.
+</p>
+
+<nav aria-label="Sur cette page">
+  <ul class="sauts">
+    {% for code, stations in par_ligne %}<li><a href="#ligne-{{ code }}">{{ pastilles([code], avec_noms=True) }}</a></li>{% endfor %}
+    <li><a href="#titre-reportees">Remises en service repoussées</a></li>
+    {% if interruptions_actives %}<li><a href="#titre-interruptions">Équipements fermés pendant une interruption</a></li>{% endif %}
+  </ul>
+</nav>
+
+<section class="bloc" aria-labelledby="titre-par-ligne">
+  <h2 id="titre-par-ligne">Tous les équipements hors service, par ligne</h2>
+  {% if par_ligne %}
+  {% set ancres = namespace(vues=[]) %}
+  {% for code, stations in par_ligne %}
+  <section class="ligne" aria-labelledby="ligne-{{ code }}">
+    <h3 id="ligne-{{ code }}">{{ pastilles([code], avec_noms=True) }}</h3>
+    {% for etat, equipements in stations %}
+    <article class="station"{% if etat.code not in ancres.vues %} id="station-{{ etat.code }}"{% endif %}>
+      {% set ancres.vues = ancres.vues + [etat.code] %}
+      <h4>{{ etat.nom }}{% if etat.lignes|length > 1 %} <span class="lignes">(station desservie par {{ etat.lignes|lignes_texte }})</span>{% endif %}</h4>
+      <p>{{ niveau_station(etat) }}</p>
+      {% if etat.niveau == "detour" %}
+      <ul class="raisons">
+        {% for raison in etat.raisons %}<li>{{ raison }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+      <ul class="equipements">
+        {% for i in equipements %}{{ equipement(i, maintenant) }}{% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </section>
+  {% endfor %}
+  {% else %}
+  <p class="rien">Aucun équipement hors service lors de la dernière collecte.</p>
+  {% endif %}
+</section>
+
+<section class="bloc" aria-labelledby="titre-reportees">
+  <h2 id="titre-reportees">Remises en service repoussées</h2>
+  <p>Pannes en cours dont la date de remise en service annoncée a été décalée, ou dont la date de début a été modifiée sans que l'équipement soit remis en service.</p>
+  {% if reportees %}
+  <div class="tableau-defilant" role="region" aria-labelledby="legende-reportees" tabindex="0">
+  <table>
+    <caption id="legende-reportees">{{ pluriel(reportees|length, "panne en cours concernée", "pannes en cours concernées") }}, les plus repoussées en premier</caption>
+    <thead>
+      <tr>
+        <th scope="col">Équipement</th>
+        <th scope="col">Ligne</th>
+        <th scope="col">Station</th>
+        <th scope="col">Reports</th>
+        <th scope="col">Annoncée d'abord pour</th>
+        <th scope="col">Annoncée désormais pour</th>
+        <th scope="col">Décalage cumulé</th>
+        <th scope="col">Début modifié</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for i in reportees %}
+      <tr>
+        <th scope="row"><a href="equipements/{{ i.code_equipement }}.html">{{ i|type_libelle }} n°{{ i.code_equipement }}</a></th>
+        <td>{{ pastilles(lignes_de(i)) }}</td>
+        <td>{{ nom_station(i) }}</td>
+        <td>{{ i.nb_reports }}</td>
+        <td>{{ i.fin_prevue_initiale|date_courte }}</td>
+        <td>{{ i.fin_prevue|date_courte }}</td>
+        <td>{{ i.decalage_total|ecart if i.nb_reports else "—" }}</td>
+        <td>{{ pluriel(i.nb_debuts_modifies, "fois", "fois") if i.nb_debuts_modifies else "—" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p class="rien">Aucun décalage constaté pour l'instant : il faut au moins deux collectes pour en voir un.</p>
+  {% endif %}
+</section>
+
+{% if interruptions_actives %}
+<section class="bloc" aria-labelledby="titre-interruptions">
+  <h2 id="titre-interruptions">Équipements fermés pendant une interruption de ligne</h2>
+  <p>Sans circulation, il est normal que les ascenseurs et escaliers mécaniques d'une ligne interrompue soient fermés : ceux qui ont été fermés pendant l'interruption ne sont comptés ni dans la liste ci-dessus, ni dans les chiffres de l'accueil, ni dans les statistiques. Un équipement qui sert aussi une autre ligne, ou déjà en panne avant l'interruption, reste compté. <a href="methode.html#m-interruptions">En savoir plus</a></p>
+  {% for interruption, fermes in interruptions_actives %}
+  <p>{{ phrase_interruption(interruption, maintenant) }}</p>
+  {% if fermes %}
+  <ul class="compact" aria-label="{{ pluriel(fermes|length, 'équipement fermé non compté', 'équipements fermés non comptés') }} ({{ interruption.nom_lignes }})">
+    {% for i in fermes %}
+    <li><a href="equipements/{{ i.code_equipement }}.html">{{ i|type_libelle }} n°{{ i.code_equipement }}</a>, {{ nom_station(i) }} ({{ i.equipement }})</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

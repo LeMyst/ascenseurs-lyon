@@ -8,6 +8,11 @@
 {%- if avec_noms %} {{ codes|lignes_texte }}{% endif %}
 {%- endmacro %}
 
+{#- « [C] Ligne C interrompue depuis le … Motif : travaux. » (accueil et pannes en cours) -#}
+{% macro phrase_interruption(interruption, maintenant) -%}
+{{ pastilles(interruption.lignes|list) }} {{ interruption.libelle(maintenant) }}.{% if interruption.motif %} Motif : {{ interruption.motif|lower }}.{% endif %}
+{%- endmacro %}
+
 {% macro reports(i) %}{% if i.nb_reports %}{{ pluriel(i.nb_reports, "fois", "fois") }} ({{ i.decalage_total|ecart }}){% else %}—{% endif %}{% endmacro %}
 
 {% macro niveau_station(etat) %}

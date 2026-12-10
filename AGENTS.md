@@ -48,6 +48,14 @@ La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PAS
   `collectes.csv`.
 - `stats.py` : statistiques. `site.py` : génération Jinja2 (`gabarits/`, `statique/`),
   chronologie des annonces, graphique SVG.
+- Pages : l'accueil (`index.html`) ne garde que l'essentiel (chiffres clés, lignes
+  interrompues en bref, stations sans accès, alternatives compromises (celles d'une station
+  sans accès restent dans sa carte), demi-tours, les
+  5 remises en service les plus repoussées, nombre de pannes par ligne) et renvoie au détail.
+  « Pannes en cours » (`en-cours.html`) a la fiche de chaque équipement par ligne (ancres
+  `ligne-X`, `station-X`), le tableau complet des remises repoussées et la liste des équipements
+  fermés pendant une interruption. Une information retirée de l'accueil doit rester sur une
+  autre page.
 - `data/` : `indisponibilites.json` (source de vérité de l'historique), `stations_auto.json`, `collectes.csv`,
   `dernier_releve.json`, `stations.toml` (lignes, couleurs, stations, inventaires facultatifs).
 - `.github/workflows/collecte.yml` : collecte toutes les 30 minutes de 8 h à minuit, lancée par un
@@ -257,8 +265,9 @@ uv run python -m ascenseurs_lyon --maintenant 2026-12-08T10:00 generer
   référentiel réel : l'adapter si la nouvelle déclaration apporte un autre motif ou une autre
   ligne que celles déjà présentes.
 - Générer le site à un instant pendant l'arrêt : la page d'accueil montre le bandeau « Ligne(s)
-  interrompue(s) » avec le motif, les équipements de la ligne ont disparu des chiffres, et leur
-  page indique « Fermé pendant l'interruption de la ligne … ».
+  interrompue(s) » avec le motif, les équipements de la ligne ont disparu des chiffres, la page
+  « Pannes en cours » les liste à part (« Équipements fermés pendant une interruption de
+  ligne »), et leur page indique « Fermé pendant l'interruption de la ligne … ».
 
 ### 5. Après la déclaration
 

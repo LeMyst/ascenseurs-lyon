@@ -47,8 +47,12 @@ MOIS_ABREGES = [
     "juil.", "août", "sept.", "oct.", "nov.", "déc.",
 ]  # fmt: skip
 
+#: Sur l'accueil, nombre de pannes repoussées listées avant le lien vers le tableau complet.
+NB_REPORTEES_ACCUEIL = 5
+
 NAVIGATION = [
-    ("accueil", "index.html", "En ce moment"),
+    ("accueil", "index.html", "Accueil"),
+    ("en_cours", "en-cours.html", "Pannes en cours"),
     ("historique", "historique.html", "Historique"),
     ("statistiques", "statistiques.html", "Statistiques"),
     ("methode", "methode.html", "Méthode"),
@@ -267,6 +271,16 @@ def _par_ligne(etats: list[EtatStation], contexte: Contexte) -> list[tuple[str, 
     ]
 
 
+def _resume_lignes(par_ligne: list[tuple[str, list[tuple]]]) -> list[tuple[str, int, int]]:
+    """Ligne -> (ascenseurs, escaliers hors service) ; une correspondance compte pour chacune."""
+    resume = []
+    for ligne, stations in par_ligne:
+        indispos = [i for _, equipements in stations for i in equipements]
+        ascenseurs = sum(1 for i in indispos if i.est_ascenseur)
+        resume.append((ligne, ascenseurs, len(indispos) - ascenseurs))
+    return resume
+
+
 def _lignes_des_equipements(indispos: list[Indisponibilite], contexte: Contexte) -> list[str]:
     codes = {ligne for i in indispos for ligne in contexte.lignes_de(i)}
     return sorted(codes, key=cle_ligne)
@@ -424,32 +438,64 @@ def generer(
         cible.write_text(page, encoding="utf-8")
         fichiers.append(cible)
 
+    # Partagés par l'accueil (l'essentiel) et la page des pannes en cours (le détail).
+    reportees = sorted(
+        (i for i in en_cours if i.nb_reports or i.nb_debuts_modifies),
+        key=_cle_decalages,
+        reverse=True,
+    )
+    par_ligne = _par_ligne(etats, contexte)
+    interruptions_actives = [
+        (
+            interruption,
+            sorted(
+                (i for i, x in ecartees if x.comprend(interruption) and i.en_cours),
+                key=lambda i: (contexte.nom_station(i), i.code_equipement),
+            ),
+        )
+        for interruption in arrets_lignes
+        if interruption.active(maintenant)
+        or any(x.comprend(interruption) and i.en_cours for i, x in ecartees)
+    ]
+    sans_acces = [e for e in etats if e.niveau == SANS_ACCES]
+    # Stations sans accès : leur carte signale déjà l'alternative compromise, en bref.
+    codes_sans_acces = {e.code for e in sans_acces}
+    alternatives = sorted(
+        (
+            (i, bloques[i.id])
+            for i in en_cours
+            if bloques[i.id] and i.code_station not in codes_sans_acces
+        ),
+        key=lambda paire: (
+            min(cle_ligne(ligne) for ligne in contexte.lignes_de(paire[0])),
+            contexte.nom_station(paire[0]),
+            paire[0].code_equipement,
+        ),
+    )
     ecrire(
         "index.html",
         "index.html",
         page="accueil",
         nb_ascenseurs=sum(1 for i in en_cours if i.est_ascenseur),
         nb_escaliers=sum(1 for i in en_cours if not i.est_ascenseur),
-        sans_acces=[e for e in etats if e.niveau == SANS_ACCES],
+        sans_acces=sans_acces,
         demi_tour=[e for e in etats if e.niveau in (DEMI_TOUR, DETOUR)],
-        reportees=sorted(
-            (i for i in en_cours if i.nb_reports or i.nb_debuts_modifies),
-            key=_cle_decalages,
-            reverse=True,
-        ),
-        par_ligne=_par_ligne(etats, contexte),
-        interruptions_actives=[
-            (
-                interruption,
-                sorted(
-                    (i for i, x in ecartees if x.comprend(interruption) and i.en_cours),
-                    key=lambda i: (contexte.nom_station(i), i.code_equipement),
-                ),
-            )
-            for interruption in arrets_lignes
-            if interruption.active(maintenant)
-            or any(x.comprend(interruption) and i.en_cours for i, x in ecartees)
-        ],
+        alternatives=alternatives,
+        ids_compromis={i.id for i, _ in alternatives},
+        reportees=reportees,
+        nb_reportees_accueil=NB_REPORTEES_ACCUEIL,
+        resume_lignes=_resume_lignes(par_ligne),
+        interruptions_actives=interruptions_actives,
+        # Un équipement de correspondance peut relever de plusieurs interruptions.
+        nb_fermes=len({i.id for _, fermes in interruptions_actives for i in fermes}),
+    )
+    ecrire(
+        "en-cours.html",
+        "en_cours.html",
+        page="en_cours",
+        reportees=reportees,
+        par_ligne=par_ligne,
+        interruptions_actives=interruptions_actives,
     )
     ecrire(
         "historique.html",

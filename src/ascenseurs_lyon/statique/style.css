@@ -202,6 +202,13 @@ h3 .pastille-ligne { font-size: 1rem; }
 }
 
 .liste-stations li { margin: 0.35rem 0; }
+.suite { margin: 0.5rem 0 0; font-weight: 600; }
+
+/* Accueil : nombre d'équipements hors service par ligne, renvoi vers la page détaillée */
+.resume-lignes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: 0.75rem; list-style: none; padding: 0; margin: 1rem 0; }
+.resume-lignes li { background: var(--fond-2); border: 1px solid var(--bordure); border-radius: 6px; padding: 0.6rem 0.9rem; }
+.resume-lignes a { font-weight: 700; }
+.resume-lignes .compte { display: block; margin-top: 0.2rem; color: var(--texte-2); font-size: 0.95rem; }
 .sauts { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; }
 .sauts a { display: inline-block; padding: 0.3rem 0.7rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; }
 .sauts a:hover { text-decoration: underline; }

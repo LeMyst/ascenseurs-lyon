@@ -305,10 +305,15 @@ def test_site_avec_interruption(h, referentiel, tmp_path):
     accueil = (tmp_path / "index.html").read_text(encoding="utf-8")
     encadre = accueil.split('id="titre-interruptions"')[1].split('id="titre-sans-acces"')[0]
     assert "Ligne C interrompue depuis le jeudi 5 novembre 2026 à 16 h 35" in encadre
+    assert f'href="en-cours.html#titre-interruptions">{len(FERMES_C)} équipements fermés' in encadre
+    assert "equipements/" not in encadre  # la liste est sur la page des pannes en cours
+    en_cours = (tmp_path / "en-cours.html").read_text(encoding="utf-8")
+    fermes = en_cours.split('id="titre-interruptions"')[1]
+    assert "Ligne C interrompue depuis le jeudi 5 novembre 2026" in fermes
     for code in FERMES_C:
-        assert f"equipements/{code}.html" in encadre
-    assert "equipements/582.html" not in encadre
-    sans_acces = accueil.split('id="titre-sans-acces"')[1].split('id="titre-demi-tour"')[0]
+        assert f"equipements/{code}.html" in fermes
+    assert "equipements/582.html" not in fermes
+    sans_acces = accueil.split('id="titre-sans-acces"')[1].split('id="titre-alternatives"')[0]
     assert "Croix-Rousse" not in sans_acces and "Hénon" not in sans_acces
     demi_tour = accueil.split('id="titre-demi-tour"')[1].split('id="titre-reportees"')[0]
     assert "Hénon" not in demi_tour
