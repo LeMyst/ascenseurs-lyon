@@ -1,0 +1,107 @@
+{
+ "description": "Fichier généré par la collecte : alertes trafic des lignes de métro, de funiculaire et de tramway, relevées à chaque collecte et conservées après leur disparition. Contient des informations de la base de données « Alertes trafic du réseau des Transports en Commun Lyonnais (v2) » (SYTRAL Mobilités, data.grandlyon.com), disponible sous Licence Mobilités.",
+ "source": "https://data.grandlyon.com/portail/fr/jeux-de-donnees/alertes-trafic-reseau-transports-commun-lyonnais-v2/info",
+ "licence": "https://data.grandlyon.com/portail/fr/assets/licences/Licence_mobilit%C3%A9s_V_02_2021.pdf",
+ "alertes": [
+  {
+   "ligne": "T7",
+   "mode": "Tramway",
+   "type": "Information",
+   "cause": "événement",
+   "debut": "2025-12-03T14:15+01:00",
+   "fins": [
+    {
+     "fin": "2031-02-01T02:30+01:00",
+     "observee_le": "2026-12-10T16:30+01:00"
+    }
+   ],
+   "titre": "Evènements à la LDLC Arena",
+   "message": "A l'occasion des concerts et évènements à la LDLC Arena, la fréquence de la ligne est renforcée. Nous vous invitons à consulter les horaires des trajets mis en place.",
+   "typeobjet": "line",
+   "listeobjet": "T7",
+   "premiere_observation": "2026-12-10T16:30+01:00",
+   "derniere_observation": "2026-12-10T16:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "C",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "travaux sur les voies",
+   "debut": "2026-11-05T16:35+01:00",
+   "fins": [
+    {
+     "fin": "2027-03-31T01:30+02:00",
+     "observee_le": "2026-12-10T16:30+01:00"
+    }
+   ],
+   "titre": "Travaux sur les voies",
+   "message": "La ligne C ne circule pas. Les interventions nécessaires à sa remise en service sont complexes et pourraient se poursuivre jusqu'à la fin du premier trimestre 2027. Un bus relais est mis en place entre Hôtel de Ville et Cuire, à partir du 28/11. Vous retrouverez tout le détail en cliquant ici.",
+   "typeobjet": "line",
+   "listeobjet": "C",
+   "premiere_observation": "2026-12-10T16:30+01:00",
+   "derniere_observation": "2026-12-10T16:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "D",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "travaux",
+   "debut": "2026-11-30T21:20+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-16T01:30+01:00",
+     "observee_le": "2026-12-10T16:30+01:00"
+    }
+   ],
+   "titre": "Travaux modernisation ligne D - Du 30/11 au 15/12",
+   "message": "En raison de travaux de modernisation, du 30 novembre au 15 décembre, les lundis et mardis à partir de 21h20 environ, la ligne D circule uniquement de Gare de Vaise à Vieux-Lyon Cathédrale Saint-Jean. Les stations de Bellecour à Gare de Vénissieux ne sont plus desservies. Des bus relais sont mis à votre disposition desservant tous les arrêts de Bellecour à Gare de Vénissieux, toutes les 10 minutes. Derniers départs complets de la ligne : De Gare de Vénissieux vers Gare de Vaise : 21h20 De Gare de Vaise vers Gare de Vénissieux : 21h32Plus d'information en cliquant ici. Les 7 et 8 décembre, à l'occasion de la Fête des Lumières, la ligne circule normalement.",
+   "typeobjet": "line",
+   "listeobjet": "D",
+   "premiere_observation": "2026-12-10T16:30+01:00",
+   "derniere_observation": "2026-12-10T16:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "T5",
+   "mode": "Tramway",
+   "type": "Information",
+   "cause": "événement",
+   "debut": "2026-12-10T04:45+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-13T00:00+01:00",
+     "observee_le": "2026-12-10T16:30+01:00"
+    }
+   ],
+   "titre": "Evénement - Du 10 au 13/12.",
+   "message": "A l'occasion du salon MONDIAL DES METIERS, la ligne T5 est renforcée. Derniers départs d'Eurexpo direction Grange Blanche: jeudi à 22h00. vendredi à 22h00. Samedi à 22h00. Dimanche à 22h00.La ligne de bus N°186 est mise en place entre Vaulx-en-Velin La Soie et Eurexpo.",
+   "typeobjet": "line",
+   "listeobjet": "T5",
+   "premiere_observation": "2026-12-10T16:30+01:00",
+   "derniere_observation": "2026-12-10T16:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "T7",
+   "mode": "Tramway",
+   "type": "Perturbation",
+   "cause": "match Groupama Stadium",
+   "debut": "2026-12-10T18:45+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-11T01:30+01:00",
+     "observee_le": "2026-12-10T16:30+01:00"
+    }
+   ],
+   "titre": "Ne circulera pas - 10/12",
+   "message": "La ligne T7 ne circulera pas afin de laisser sa place aux Navettes Tramway qui desserviront le Groupama Stadium où aura lieu le match OL / Union Saint Gilloise. Les derniers départs auront lieu à : de Vaulx-en-Velin la Soie : 18:45 de Décines OL Vallée : 19:00La circulation de la ligne reprendra le lendemain.",
+   "typeobjet": "line",
+   "listeobjet": "T7",
+   "premiere_observation": "2026-12-10T16:30+01:00",
+   "derniere_observation": "2026-12-10T16:30+01:00",
+   "disparue_le": null
+  }
+ ]
+}

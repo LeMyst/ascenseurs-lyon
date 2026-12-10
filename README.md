@@ -15,6 +15,12 @@ Contient des informations de la base de données « Alerte accessibilité du ré
 en Commun Lyonnais » (SYTRAL Mobilités, [data.grandlyon.com](https://data.grandlyon.com/portail/fr/jeux-de-donnees/alerte-accessibilite-reseau-transports-commun-lyonnais/info)),
 disponible sous [Licence Mobilités](https://data.grandlyon.com/portail/fr/assets/licences/Licence_mobilit%C3%A9s_V_02_2021.pdf).
 
+Contient des informations de la base de données « Alertes trafic du réseau des Transports en
+Commun Lyonnais (v2) » (SYTRAL Mobilités, [data.grandlyon.com](https://data.grandlyon.com/portail/fr/jeux-de-donnees/alertes-trafic-reseau-transports-commun-lyonnais-v2/info)),
+disponible sous [Licence Mobilités](https://data.grandlyon.com/portail/fr/assets/licences/Licence_mobilit%C3%A9s_V_02_2021.pdf) :
+le site y lit les lignes arrêtées, pour ne pas compter comme des pannes les ascenseurs fermés
+faute de circulation.
+
 ## Fonctionnement
 
 ```
@@ -40,6 +46,10 @@ git garde aussi chaque relevé brut (`data/dernier_releve.json`).
    ([documentation](https://rdata-grandlyon.readthedocs.io/fr/latest/authentification.html)).
    Ces identifiants sont personnels : un compte dédié au projet est préférable.
    Test : `curl -u IDENTIFIANT:MOT_DE_PASSE "https://download.data.grandlyon.com/ws/rdata/tcl_sytral.tclalerteaccessibilite/all.json"`
+   Le même compte doit avoir accès au jeu « Alertes trafic » :
+   `curl -u IDENTIFIANT:MOT_DE_PASSE "https://download.data.grandlyon.com/ws/rdata/tcl_sytral.tclalertetrafic_2/all.json?maxfeatures=5"`.
+   Sans cet accès, la collecte continue mais signale « Alertes trafic indisponibles » : les
+   arrêts de ligne ne sont alors reconnus que par leurs fermetures en bloc.
 3. **Secrets du dépôt** : *Settings → Secrets and variables → Actions → New repository secret* :
    - `DATAGRANDLYON_IDENTIFIANT`
    - `DATAGRANDLYON_MOT_DE_PASSE` (le mot de passe plateforme)
@@ -154,6 +164,7 @@ L'option `--maintenant 2026-11-28T18:00` remplace l'heure actuelle (essais, ratt
 | `dernier_releve.json` | Le dernier relevé brut (normalisé) ; l'historique git garde les précédents |
 | `stations.toml` | Référentiel des stations (à compléter, voir ci-dessous) |
 | `stations_auto.json` | Fichier généré : lignes des stations absentes de `stations.toml`, retrouvées par leur nom dans le jeu « Points d'arrêt » (Licence Ouverte). `stations.toml` reste prioritaire |
+| `alertes_trafic.json` | Fichier généré : alertes trafic des lignes de métro, de funiculaire et de tramway, relevées à chaque collecte et gardées après leur disparition (fins annoncées successives) |
 
 ## Référentiel des stations
 
@@ -222,6 +233,9 @@ src/ascenseurs_lyon/
   historique.py  épisodes, dates annoncées, reports, enregistrement
   stations.py    référentiel et détection des stations sans accès
   arrets.py      lignes des stations inconnues, d'après le jeu des points d'arrêt
+  trafic.py      alertes trafic : lignes arrêtées annoncées par l'exploitant
+  detection.py   arrêts de ligne déduits des fermetures en bloc
+  interruptions.py  écart des équipements fermés pendant un arrêt de ligne
   stats.py       statistiques
   site.py        génération du site (Jinja2), graphique SVG
   gabarits/      pages HTML

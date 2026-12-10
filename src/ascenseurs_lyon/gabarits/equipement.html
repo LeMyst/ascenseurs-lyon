@@ -17,12 +17,12 @@
 
   {% if ecarte %}
   <div class="encart">
-    <p><strong>Fermé pendant l'interruption {{ ecarte.de_lignes }}</strong> : sans circulation, ce n'est pas une panne. Cette fermeture n'est comptée ni dans les chiffres, ni dans les statistiques.</p>
+    <p><strong>Fermé pendant l'interruption {{ ecarte.de_lignes }}</strong>{% if ecarte.detectee %} (arrêt détecté automatiquement){% endif %} : sans circulation, ce n'est pas une panne. Cette fermeture n'est comptée ni dans les chiffres, ni dans les statistiques.</p>
     <p class="note">{{ ecarte.libelle(maintenant) }}.{% if ecarte.retour_compte and i.en_cours %} Si l'équipement est encore hors service le {{ ecarte.retour_compte|date_longue }}, il sera compté comme une panne à partir de la fin de l'interruption.{% endif %}</p>
   </div>
   {% elif tronque %}
   <div class="encart">
-    <p><strong>Fermé pendant l'interruption {{ tronque.de_lignes }}, et resté hors service après sa reprise</strong> : il est compté comme une panne à partir du {{ tronque.fin|date_longue }} seulement. Dans les statistiques, les annonces faites pendant l'interruption ne comptent pas comme des reports.</p>
+    <p><strong>Fermé pendant l'interruption {{ tronque.de_lignes }}, et resté hors service après sa reprise</strong>{% if tronque.detectee %} (arrêt détecté automatiquement){% endif %} : il est compté comme une panne à partir du {{ tronque.fin|date_longue }} seulement. Dans les statistiques, les annonces faites pendant l'interruption ne comptent pas comme des reports.</p>
   </div>
   {% endif %}
 

@@ -25,6 +25,7 @@ from .stations import (
     lignes_de,
     lignes_indispo,
 )
+from .trafic import URL_FICHE_TRAFIC
 
 #: Nom du site : volontairement neutre, sans marque.
 NOM_SITE = "Ascenseurs en panne à Lyon"
@@ -390,6 +391,7 @@ def environnement(contexte: Contexte | None = None) -> Environment:
         URL_LICENCE=URL_LICENCE,
         URL_SOURCE=URL_FICHE_SOURCE,
         URL_SOURCE_ARRETS=URL_FICHE_ARRETS,
+        URL_SOURCE_TRAFIC=URL_FICHE_TRAFIC,
         URL_LICENCE_OUVERTE=URL_LICENCE_OUVERTE,
         TELEPHONE_RESEAU=TELEPHONE_RESEAU,
         ligne=contexte.ligne,

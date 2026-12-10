@@ -13,6 +13,7 @@ from ascenseurs_lyon.historique import (
     appliquer_releve,
 )
 from ascenseurs_lyon.interruptions import (
+    DETECTEE,
     Interruption,
     alertes_reouverture,
     charger,
@@ -343,3 +344,39 @@ def test_site_avec_interruption(h, referentiel, tmp_path):
     for page in tmp_path.rglob("*.html"):
         texte = page.read_text(encoding="utf-8")
         assert "TCL" not in texte.replace("tcl.fr", ""), page.name
+
+
+def test_site_avec_arret_detecte(releve, referentiel, tmp_path):
+    """Arrêt détecté sur un tronçon, avec le motif d'une alerte de l'exploitant."""
+    h = Historique()
+    t0 = heure("2026-11-28T12:00")
+    appliquer_releve(h, sans(releve, *FERMES_C), t0)  # 582 (Hénon) déjà en panne
+    ajouter_collecte(h, t0, 0)
+    appliquer_releve(h, releve, T1)
+    ajouter_collecte(h, T1, 0)
+    stations = frozenset(i.code_station for i in h.en_cours if i.code_equipement in FERMES_C)
+    detecte = Interruption(
+        ("C",), T1, None, "Travaux", stations=stations, origine=DETECTEE, nb_equipements=6
+    )
+    generer(
+        h, referentiel, tmp_path, T1, charger_lignes(RACINE / "data" / "stations.toml"), [detecte]
+    )
+
+    en_cours = (tmp_path / "en-cours.html").read_text(encoding="utf-8").replace("\xa0", " ")
+    section_c = en_cours.split('id="ligne-C"')[1].split('<section class="ligne"')[0]
+    encart = section_c.split('class="interruption-ligne"')[1].split("</details>")[0]
+    assert "Arrêt de la ligne C constaté depuis le samedi 28 novembre 2026 à 18 h 17" in encart
+    assert f"sur {len(stations)} station" in encart
+    assert (
+        "Détection automatique : 6 ascenseurs et escaliers mécaniques signalés hors service "
+        "en même temps. Motif annoncé par l'exploitant : travaux." in encart
+    )
+    for code in FERMES_C:
+        assert f"equipements/{code}.html" in encart
+    accueil = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "Alertes trafic du réseau des Transports en Commun Lyonnais (v2)" in accueil
+
+    croix_rousse = (tmp_path / "equipements" / "571.html").read_text(encoding="utf-8")
+    assert "(arrêt détecté automatiquement)" in croix_rousse
+    henon = (tmp_path / "equipements" / "582.html").read_text(encoding="utf-8")
+    assert "interruption" not in henon  # panne antérieure

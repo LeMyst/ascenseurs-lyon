@@ -6,7 +6,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from . import FUSEAU, arrets, equipements, historique, interruptions, site, source
+from . import FUSEAU, arrets, equipements, historique, interruptions, site, source, trafic
 from .stations import SANS_ACCES, charger_lignes, charger_referentiel, lignes_indispo
 
 VAR_IDENTIFIANT = "DATAGRANDLYON_IDENTIFIANT"
@@ -51,10 +51,18 @@ def collecter(args) -> int:
     auto, messages = _lignes_automatiques(args, alertes, manuel, maintenant)
     referentiel = arrets.completer_referentiel(manuel, auto)
     connus = equipements.inventaire(hist.indisponibilites)
-    arrets_lignes = interruptions.charger(chemin)
 
     def lignes_de(indispo):
         return lignes_indispo(indispo, referentiel)
+
+    alertes_trafic, messages_trafic = _alertes_trafic(args, chemin, maintenant)
+    messages += messages_trafic
+    arrets_lignes = interruptions.toutes(chemin, hist, lignes_de, alertes_trafic)
+    messages += [
+        _message_detection(i)
+        for i in arrets_lignes
+        if i.origine == interruptions.DETECTEE and i.debut == maintenant
+    ]
 
     comptees, ecartees = interruptions.separer(hist.en_cours, arrets_lignes, lignes_de, maintenant)
     etats = interruptions.etats_comptes(
@@ -81,6 +89,41 @@ def collecter(args) -> int:
     for message in messages:
         print(message)
     return 0
+
+
+def _alertes_trafic(args, chemin, maintenant):
+    """Relève les alertes trafic et met à jour ``alertes_trafic.json``.
+
+    Renvoie les alertes connues et les messages à afficher. Un échec n'empêche pas la
+    collecte : les interruptions annoncées gardent alors leur dernier état connu.
+    """
+    alertes = trafic.charger(args.donnees)
+    if args.sans_trafic or (args.fichier and not args.fichier_trafic):
+        return alertes, []
+    try:
+        if args.fichier_trafic:
+            releve = trafic.lire_fichier(args.fichier_trafic)
+        else:
+            releve = trafic.telecharger(
+                os.environ[VAR_IDENTIFIANT], os.environ[VAR_MOT_DE_PASSE], url=args.url_trafic
+            )
+    except source.ErreurSource as erreur:
+        return alertes, [f"Alertes trafic indisponibles, interruptions non mises à jour : {erreur}"]
+    nouvelles = trafic.appliquer(alertes, releve, maintenant, set(charger_lignes(chemin)))
+    trafic.enregistrer(alertes, args.donnees)
+    return alertes, [f"{nouvelles} nouvelle(s) alerte(s) trafic."] if nouvelles else []
+
+
+def _message_detection(interruption) -> str:
+    texte = (
+        f"Arrêt détecté : {interruption.nom_lignes}, {interruption.nb_equipements} "
+        "équipements fermés en même temps"
+    )
+    if interruption.stations:
+        texte += f" dans {len(interruption.stations)} station(s)"
+    if interruption.motif:
+        texte += f" (motif annoncé : {interruption.motif.lower()})"
+    return texte + ". Le déclarer dans stations.toml pour préciser le motif ou les heures."
 
 
 def _lignes_automatiques(args, alertes, manuel, maintenant):
@@ -130,6 +173,15 @@ def _referentiel(args):
     return chemin, referentiel
 
 
+def _interruptions(args, hist, chemin, referentiel):
+    """Interruptions déclarées, annoncées (alertes trafic relevées) et détectées."""
+
+    def lignes_de(indispo):
+        return lignes_indispo(indispo, referentiel)
+
+    return interruptions.toutes(chemin, hist, lignes_de, trafic.charger(args.donnees))
+
+
 def recompter_collectes(args) -> int:
     """Applique les interruptions de ligne et les détours aux collectes déjà enregistrées."""
     hist = historique.charger(args.donnees)
@@ -137,7 +189,7 @@ def recompter_collectes(args) -> int:
     quais = equipements.quais_connus(equipements.inventaire(hist.indisponibilites))
     modifiees = interruptions.recompter_collectes(
         hist,
-        interruptions.charger(chemin),
+        _interruptions(args, hist, chemin, referentiel),
         lambda indispo: lignes_indispo(indispo, referentiel),
         referentiel,
         quais,
@@ -158,7 +210,7 @@ def generer(args) -> int:
         args.sortie,
         maintenant,
         charger_lignes(chemin),
-        interruptions.charger(chemin),
+        _interruptions(args, hist, chemin, referentiel),
     )
     print(f"{len(fichiers)} fichiers générés dans {args.sortie}/")
     return 0
@@ -186,6 +238,17 @@ def main(argv: list[str] | None = None) -> int:
         "--sans-arrets",
         action="store_true",
         help="ne pas chercher les lignes des stations absentes du référentiel",
+    )
+    c.add_argument("--url-trafic", default=trafic.URL_TRAFIC, help="adresse des alertes trafic")
+    c.add_argument(
+        "--fichier-trafic",
+        type=Path,
+        help="lire un relevé JSON des alertes trafic au lieu de l'API",
+    )
+    c.add_argument(
+        "--sans-trafic",
+        action="store_true",
+        help="ne pas relever les alertes trafic (interruptions annoncées par l'exploitant)",
     )
     c.set_defaults(fonction=collecter)
 
