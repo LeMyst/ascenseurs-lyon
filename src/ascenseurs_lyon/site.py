@@ -271,6 +271,25 @@ def _par_ligne(etats: list[EtatStation], contexte: Contexte) -> list[tuple[str, 
     ]
 
 
+def _sections_lignes(
+    par_ligne: list[tuple[str, list[tuple]]],
+    interruptions_actives: list[tuple[Interruption, list[Indisponibilite]]],
+    contexte: Contexte,
+) -> list[tuple[str, list[tuple], list[tuple[Interruption, list[Indisponibilite]]]]]:
+    """Sections de la page des pannes en cours : (ligne, stations, interruptions de la ligne
+    avec ses équipements fermés). Une ligne arrêtée sans autre panne a aussi sa section."""
+    stations = dict(par_ligne)
+    arrets: dict[str, list[tuple[Interruption, list[Indisponibilite]]]] = {}
+    for interruption, fermes in interruptions_actives:
+        for ligne in interruption.lignes:
+            fermes_ligne = [i for i in fermes if ligne in contexte.lignes_de(i)]
+            arrets.setdefault(ligne, []).append((interruption, fermes_ligne))
+    return [
+        (ligne, stations.get(ligne, []), arrets.get(ligne, []))
+        for ligne in sorted(stations.keys() | arrets.keys(), key=cle_ligne)
+    ]
+
+
 def _resume_lignes(par_ligne: list[tuple[str, list[tuple]]]) -> list[tuple[str, int, int]]:
     """Ligne -> (ascenseurs, escaliers hors service) ; une correspondance compte pour chacune."""
     resume = []
@@ -458,14 +477,9 @@ def generer(
         or any(x.comprend(interruption) and i.en_cours for i, x in ecartees)
     ]
     sans_acces = [e for e in etats if e.niveau == SANS_ACCES]
-    # Stations sans accès : leur carte signale déjà l'alternative compromise, en bref.
-    codes_sans_acces = {e.code for e in sans_acces}
+    # Stations sans accès comprises : le bloc se lit seul, même si leur carte le dit déjà.
     alternatives = sorted(
-        (
-            (i, bloques[i.id])
-            for i in en_cours
-            if bloques[i.id] and i.code_station not in codes_sans_acces
-        ),
+        ((i, bloques[i.id]) for i in en_cours if bloques[i.id]),
         key=lambda paire: (
             min(cle_ligne(ligne) for ligne in contexte.lignes_de(paire[0])),
             contexte.nom_station(paire[0]),
@@ -485,17 +499,13 @@ def generer(
         reportees=reportees,
         nb_reportees_accueil=NB_REPORTEES_ACCUEIL,
         resume_lignes=_resume_lignes(par_ligne),
-        interruptions_actives=interruptions_actives,
-        # Un équipement de correspondance peut relever de plusieurs interruptions.
-        nb_fermes=len({i.id for _, fermes in interruptions_actives for i in fermes}),
     )
     ecrire(
         "en-cours.html",
         "en_cours.html",
         page="en_cours",
         reportees=reportees,
-        par_ligne=par_ligne,
-        interruptions_actives=interruptions_actives,
+        sections=_sections_lignes(par_ligne, interruptions_actives, contexte),
     )
     ecrire(
         "historique.html",

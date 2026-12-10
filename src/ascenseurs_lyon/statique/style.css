@@ -215,6 +215,10 @@ h3 .pastille-ligne { font-size: 1rem; }
 
 /* Stations et équipements */
 .ligne > h3 { border-bottom: 2px solid var(--texte); padding-bottom: 0.2rem; }
+/* Interruption de la ligne, en tête de sa section : information, pas une alerte. */
+.interruption-ligne { background: var(--fond-2); border: 1px solid var(--bordure); border-left: 4px solid var(--gene-bord); border-radius: 6px; padding: 0.5rem 1rem; margin: 0.75rem 0 1rem; }
+.interruption-ligne p { margin: 0.35rem 0; }
+.interruption-ligne summary { cursor: pointer; padding: 0.2rem 0; }
 .station { border-top: 1px solid var(--bordure); padding-top: 0.25rem; margin-top: 1rem; }
 .station h4 { margin: 0.75rem 0 0.35rem; }
 .equipements { list-style: none; padding: 0; margin: 0.5rem 0 1rem; }

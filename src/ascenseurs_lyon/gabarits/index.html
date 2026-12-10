@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import niveau_station, pastilles, phrase_changement, phrase_interruption %}
+{% from "macros.html" import niveau_station, pastilles, phrase_changement %}
 {% block titre %}En ce moment{% endblock %}
 {% block contenu %}
 <h1>Ascenseurs et escaliers mécaniques hors service</h1>
@@ -15,17 +15,6 @@
   <li class="chiffre-alerte"><span class="chiffre">{{ sans_acces|length }}</span> {{ "station sans accès en ascenseur" if sans_acces|length < 2 else "stations sans accès en ascenseur" }}</li>
 </ul>
 <p class="suite"><a href="en-cours.html">Tous les équipements hors service, ligne par ligne</a></p>
-
-{% if interruptions_actives %}
-{% set une_seule = interruptions_actives|length == 1 and interruptions_actives[0][0].lignes|length == 1 %}
-<section class="bloc" aria-labelledby="titre-interruptions">
-  <h2 id="titre-interruptions">{{ "Ligne interrompue" if une_seule else "Lignes interrompues" }}</h2>
-  {% for interruption, fermes in interruptions_actives %}
-  <p>{{ phrase_interruption(interruption, maintenant) }}</p>
-  {% endfor %}
-  <p>Sans circulation, {{ "ses" if une_seule else "leurs" }} ascenseurs et escaliers mécaniques fermés ne sont pas comptés comme des pannes{% if nb_fermes %} (<a href="en-cours.html#titre-interruptions">{{ pluriel(nb_fermes, "équipement fermé", "équipements fermés") }}</a>){% endif %}. <a href="methode.html#m-interruptions">En savoir plus</a></p>
-</section>
-{% endif %}
 
 <section class="bloc bloc-alerte" aria-labelledby="titre-sans-acces">
   <h2 id="titre-sans-acces">Stations où l'on ne peut pas sortir en ascenseur</h2>
@@ -57,7 +46,7 @@
 
 <section class="bloc" aria-labelledby="titre-alternatives">
   <h2 id="titre-alternatives">Alternatives compromises</h2>
-  <p>L'exploitant propose de changer de quai dans une autre station, mais un ascenseur nécessaire y est aussi hors service. Les stations sans accès, signalées plus haut, ne sont pas reprises ici. <a href="methode.html#m-alternatives">Comment c'est vérifié</a></p>
+  <p>L'exploitant propose de changer de quai dans une autre station, mais un ascenseur nécessaire y est aussi hors service. <a href="methode.html#m-alternatives">Comment c'est vérifié</a></p>
   {% if alternatives %}
   <ul class="liste-stations">
     {% for i, blocages in alternatives %}

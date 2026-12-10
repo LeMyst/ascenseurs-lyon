@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import niveau_station, equipement, pastilles, phrase_interruption %}
+{% from "macros.html" import niveau_station, equipement, pastilles %}
 {% block titre %}Pannes en cours{% endblock %}
 {% block contenu %}
 <h1>Pannes en cours</h1>
@@ -11,19 +11,37 @@
 
 <nav aria-label="Sur cette page">
   <ul class="sauts">
-    {% for code, stations in par_ligne %}<li><a href="#ligne-{{ code }}">{{ pastilles([code], avec_noms=True) }}</a></li>{% endfor %}
+    {% for code, stations, arrets in sections %}<li><a href="#ligne-{{ code }}">{{ pastilles([code], avec_noms=True) }}</a></li>{% endfor %}
     <li><a href="#titre-reportees">Remises en service repoussées</a></li>
-    {% if interruptions_actives %}<li><a href="#titre-interruptions">Équipements fermés pendant une interruption</a></li>{% endif %}
   </ul>
 </nav>
 
 <section class="bloc" aria-labelledby="titre-par-ligne">
   <h2 id="titre-par-ligne">Tous les équipements hors service, par ligne</h2>
-  {% if par_ligne %}
+  {% if sections %}
   {% set ancres = namespace(vues=[]) %}
-  {% for code, stations in par_ligne %}
+  {% for code, stations, arrets in sections %}
   <section class="ligne" aria-labelledby="ligne-{{ code }}">
     <h3 id="ligne-{{ code }}">{{ pastilles([code], avec_noms=True) }}</h3>
+    {% for interruption, fermes in arrets %}
+    <div class="interruption-ligne">
+      <p><strong>{{ interruption.libelle(maintenant) }}.</strong>{% if interruption.motif %} Motif : {{ interruption.motif|lower }}.{% endif %}</p>
+      <p>Sans circulation, les ascenseurs et escaliers mécaniques fermés pendant l'interruption ne sont pas des pannes : ils ne sont comptés ni sur cette page, ni dans les chiffres de l'accueil, ni dans les statistiques.{% if stations %} Ceux qui étaient déjà en panne avant, ou qui servent aussi une autre ligne, restent listés ci-dessous.{% endif %} <a href="methode.html#m-interruptions">En savoir plus</a></p>
+      {% if fermes %}
+      <details>
+        <summary>{{ pluriel(fermes|length, "équipement fermé", "équipements fermés") }} pendant l'interruption</summary>
+        <ul class="compact">
+          {% for i in fermes %}
+          <li><a href="equipements/{{ i.code_equipement }}.html">{{ i|type_libelle }} n°{{ i.code_equipement }}</a>, {{ nom_station(i) }} ({{ i.equipement }})</li>
+          {% endfor %}
+        </ul>
+      </details>
+      {% endif %}
+    </div>
+    {% endfor %}
+    {% if not stations %}
+    <p class="rien">Aucun autre équipement hors service sur cette ligne.</p>
+    {% endif %}
     {% for etat, equipements in stations %}
     <article class="station"{% if etat.code not in ancres.vues %} id="station-{{ etat.code }}"{% endif %}>
       {% set ancres.vues = ancres.vues + [etat.code] %}
@@ -85,21 +103,4 @@
   <p class="rien">Aucun décalage constaté pour l'instant : il faut au moins deux collectes pour en voir un.</p>
   {% endif %}
 </section>
-
-{% if interruptions_actives %}
-<section class="bloc" aria-labelledby="titre-interruptions">
-  <h2 id="titre-interruptions">Équipements fermés pendant une interruption de ligne</h2>
-  <p>Sans circulation, il est normal que les ascenseurs et escaliers mécaniques d'une ligne interrompue soient fermés : ceux qui ont été fermés pendant l'interruption ne sont comptés ni dans la liste ci-dessus, ni dans les chiffres de l'accueil, ni dans les statistiques. Un équipement qui sert aussi une autre ligne, ou déjà en panne avant l'interruption, reste compté. <a href="methode.html#m-interruptions">En savoir plus</a></p>
-  {% for interruption, fermes in interruptions_actives %}
-  <p>{{ phrase_interruption(interruption, maintenant) }}</p>
-  {% if fermes %}
-  <ul class="compact" aria-label="{{ pluriel(fermes|length, 'équipement fermé non compté', 'équipements fermés non comptés') }} ({{ interruption.nom_lignes }})">
-    {% for i in fermes %}
-    <li><a href="equipements/{{ i.code_equipement }}.html">{{ i|type_libelle }} n°{{ i.code_equipement }}</a>, {{ nom_station(i) }} ({{ i.equipement }})</li>
-    {% endfor %}
-  </ul>
-  {% endif %}
-  {% endfor %}
-</section>
-{% endif %}
 {% endblock %}

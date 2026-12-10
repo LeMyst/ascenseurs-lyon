@@ -212,7 +212,7 @@ def test_site_signale_l_alternative_compromise(referentiel, tmp_path):
 
 
 def test_alternative_compromise_d_une_station_sans_acces(referentiel, tmp_path):
-    """Sur l'accueil, elle reste dans la carte de la station, pas dans le bloc dédié."""
+    """Sur l'accueil, elle figure dans la carte de la station et dans le bloc dédié."""
     autre_quai = asc(421, 42, "Gare Part-Dieu V.Merle", "direction Saint-Genis-Laval")
     h = Historique([part_dieu(), autre_quai, brotteaux()], [])
     generer(h, referentiel, tmp_path, MAINTENANT, charger_lignes(RACINE / "data" / "stations.toml"))
@@ -221,7 +221,8 @@ def test_alternative_compromise_d_une_station_sans_acces(referentiel, tmp_path):
     assert "Gare Part-Dieu Vivier Merle" in cartes
     assert "(changer de quai à Brotteaux) est <strong>compromise</strong>" in cartes
     bloc = accueil.split('id="titre-alternatives"')[1].split('id="titre-demi-tour"')[0]
-    assert "n°422" not in bloc and "Aucune alternative compromise" in bloc
+    assert "ascenseur n°422</a>" in bloc
+    assert "l'alternative de l'exploitant fait changer de quai à Brotteaux" in bloc
 
 
 def test_saxe_gambetta_selon_l_inventaire(referentiel):

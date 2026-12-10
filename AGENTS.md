@@ -48,14 +48,15 @@ La collecte réelle lit `DATAGRANDLYON_IDENTIFIANT` et `DATAGRANDLYON_MOT_DE_PAS
   `collectes.csv`.
 - `stats.py` : statistiques. `site.py` : génération Jinja2 (`gabarits/`, `statique/`),
   chronologie des annonces, graphique SVG.
-- Pages : l'accueil (`index.html`) ne garde que l'essentiel (chiffres clés, lignes
-  interrompues en bref, stations sans accès, alternatives compromises (celles d'une station
-  sans accès restent dans sa carte), demi-tours, les
-  5 remises en service les plus repoussées, nombre de pannes par ligne) et renvoie au détail.
-  « Pannes en cours » (`en-cours.html`) a la fiche de chaque équipement par ligne (ancres
-  `ligne-X`, `station-X`), le tableau complet des remises repoussées et la liste des équipements
-  fermés pendant une interruption. Une information retirée de l'accueil doit rester sur une
-  autre page.
+- Pages : l'accueil (`index.html`) ne garde que l'essentiel (chiffres clés, stations sans
+  accès, alternatives compromises (stations sans accès comprises, même si leur carte le dit
+  déjà : le bloc doit se lire seul), demi-tours, les 5 remises en service les plus
+  repoussées, nombre de pannes par ligne) et renvoie au détail. Les interruptions de ligne n'y
+  figurent pas : ce n'est pas le sujet du site. « Pannes en cours » (`en-cours.html`) a la
+  fiche de chaque équipement par ligne (ancres `ligne-X`, `station-X`) et le tableau complet
+  des remises repoussées ; une interruption s'affiche en tête de la section de sa ligne, avec
+  ses équipements fermés (la ligne a sa section même sans autre panne). Une information
+  retirée de l'accueil doit rester sur une autre page.
 - `data/` : `indisponibilites.json` (source de vérité de l'historique), `stations_auto.json`, `collectes.csv`,
   `dernier_releve.json`, `stations.toml` (lignes, couleurs, stations, inventaires facultatifs).
 - `.github/workflows/collecte.yml` : collecte toutes les 30 minutes de 8 h à minuit, lancée par un
@@ -195,8 +196,8 @@ chiffres.
 - le motif, en termes neutres : « Mouvement social », « Travaux », « Maintenance annuelle ».
 
 **Ne rien déclarer si l'arrêt finit avant 8 h** (premiers départs retardés) : aucune collecte
-n'a lieu entre minuit et 8 h, la déclaration n'écarterait rien et le bandeau « Lignes
-interrompues » n'apparaîtrait jamais. Les déclarations du 06/12/2026 dans `stations.toml` sont
+n'a lieu entre minuit et 8 h, la déclaration n'écarterait rien et la page « Pannes en cours »
+ne la montrerait jamais. Les déclarations du 06/12/2026 dans `stations.toml` sont
 de ce type ; elles restent pour l'historique mais ne servent pas de modèle. Le dire à
 l'utilisateur au lieu de les ajouter.
 
@@ -264,10 +265,10 @@ uv run python -m ascenseurs_lyon --maintenant 2026-12-08T10:00 generer
 - `test_charger_le_referentiel` (`tests/test_interruptions.py`) vérifie les interruptions du
   référentiel réel : l'adapter si la nouvelle déclaration apporte un autre motif ou une autre
   ligne que celles déjà présentes.
-- Générer le site à un instant pendant l'arrêt : la page d'accueil montre le bandeau « Ligne(s)
-  interrompue(s) » avec le motif, les équipements de la ligne ont disparu des chiffres, la page
-  « Pannes en cours » les liste à part (« Équipements fermés pendant une interruption de
-  ligne »), et leur page indique « Fermé pendant l'interruption de la ligne … ».
+- Générer le site à un instant pendant l'arrêt : les équipements de la ligne ont disparu des
+  chiffres de l'accueil, la page « Pannes en cours » montre l'interruption avec le motif en
+  tête de la section de la ligne et les y liste à part (« N équipements fermés pendant
+  l'interruption »), et leur page indique « Fermé pendant l'interruption de la ligne … ».
 
 ### 5. Après la déclaration
 
