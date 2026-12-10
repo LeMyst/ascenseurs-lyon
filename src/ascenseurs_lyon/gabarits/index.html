@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import niveau_station, equipement, pastilles, phrase_changement, changements %}
+{% from "macros.html" import niveau_station, pastilles, phrase_changement %}
 {% block titre %}En ce moment{% endblock %}
 {% block contenu %}
 <h1>Ascenseurs et escaliers mécaniques hors service</h1>
@@ -14,23 +14,7 @@
   <li><span class="chiffre">{{ nb_escaliers }}</span> {{ "escalier mécanique hors service" if nb_escaliers < 2 else "escaliers mécaniques hors service" }}</li>
   <li class="chiffre-alerte"><span class="chiffre">{{ sans_acces|length }}</span> {{ "station sans accès en ascenseur" if sans_acces|length < 2 else "stations sans accès en ascenseur" }}</li>
 </ul>
-
-{% if interruptions_actives %}
-<section class="bloc" aria-labelledby="titre-interruptions">
-  <h2 id="titre-interruptions">{{ "Ligne interrompue" if interruptions_actives|length == 1 and interruptions_actives[0][0].lignes|length == 1 else "Lignes interrompues" }}</h2>
-  {% for interruption, fermes in interruptions_actives %}
-  <p>{{ pastilles(interruption.lignes|list) }} {{ interruption.libelle(maintenant) }}.{% if interruption.motif %} Motif : {{ interruption.motif|lower }}.{% endif %}</p>
-  <p>Sans circulation, il est normal que les ascenseurs et escaliers mécaniques de la ligne soient fermés : ceux qui ont été fermés pendant l'interruption ne sont comptés ni dans les chiffres ci-dessus, ni dans les statistiques. Un équipement qui sert aussi une autre ligne, ou déjà en panne avant l'interruption, reste compté. <a href="methode.html#m-interruptions">En savoir plus</a></p>
-  {% if fermes %}
-  <ul class="compact" aria-label="{{ pluriel(fermes|length, 'équipement fermé non compté', 'équipements fermés non comptés') }}">
-    {% for i in fermes %}
-    <li><a href="equipements/{{ i.code_equipement }}.html">{{ i|type_libelle }} n°{{ i.code_equipement }}</a>, {{ nom_station(i) }} ({{ i.equipement }})</li>
-    {% endfor %}
-  </ul>
-  {% endif %}
-  {% endfor %}
-</section>
-{% endif %}
+<p class="suite"><a href="en-cours.html">Tous les équipements hors service, ligne par ligne</a></p>
 
 <section class="bloc bloc-alerte" aria-labelledby="titre-sans-acces">
   <h2 id="titre-sans-acces">Stations où l'on ne peut pas sortir en ascenseur</h2>
@@ -40,7 +24,7 @@
     {% for etat in sans_acces %}
     {% set lignes_touchees = lignes_des_equipements(etat.ascenseurs) %}
     <li class="carte carte-sans-acces">
-      <h3><a href="#station-{{ etat.code }}">{{ etat.nom }}</a></h3>
+      <h3><a href="en-cours.html#station-{{ etat.code }}">{{ etat.nom }}</a></h3>
       <p class="lignes-touchees"><span class="etiquette">{{ "Ligne touchée :" if lignes_touchees|length == 1 else "Lignes touchées :" }}</span> {{ pastilles(lignes_touchees, avec_noms=True) }}</p>
       <p>{{ niveau_station(etat) }}{% if not etat.verifie %} <span class="certitude">détection automatique</span>{% endif %}</p>
       <ul class="raisons">
@@ -48,7 +32,8 @@
       </ul>
       <ul class="compact">
         {% for i in etat.ascenseurs %}
-        <li><a href="equipements/{{ i.code_equipement }}.html">Ascenseur n°{{ i.code_equipement }}</a> ({{ i.equipement }}) : remise en service annoncée {% if i.fin_prevue %}le {{ i.fin_prevue|date_longue }}{% else %}sans date{% endif %}.{{ changements(i) }}</li>
+        <li><a href="equipements/{{ i.code_equipement }}.html">Ascenseur n°{{ i.code_equipement }}</a> ({{ i.equipement }}) : remise en service annoncée {% if i.fin_prevue %}le {{ i.fin_prevue|date_longue }}{% else %}sans date{% endif %}.
+          {%- for c in changements_bloques(i) %} L'alternative de l'exploitant (changer de quai à {{ c.nom }}) est <strong>compromise</strong>.{% if not c.verifie %} <span class="certitude">détection automatique</span>{% endif %}{% endfor %}</li>
         {% endfor %}
       </ul>
     </li>
@@ -59,14 +44,29 @@
   {% endif %}
 </section>
 
+<section class="bloc" aria-labelledby="titre-alternatives">
+  <h2 id="titre-alternatives">Alternatives compromises</h2>
+  <p>L'exploitant propose de changer de quai dans une autre station, mais un ascenseur nécessaire y est aussi hors service. <a href="methode.html#m-alternatives">Comment c'est vérifié</a></p>
+  {% if alternatives %}
+  <ul class="liste-stations">
+    {% for i, blocages in alternatives %}
+    <li>{{ pastilles(lignes_de(i)) }} {{ nom_station(i) }}, <a href="equipements/{{ i.code_equipement }}.html">ascenseur n°{{ i.code_equipement }}</a> ({{ i.equipement }}) : l'alternative de l'exploitant fait
+      {%- for c in blocages %} {{ phrase_changement(c) }}{% if not c.verifie %} <span class="certitude">détection automatique</span>{% endif %}{{ ", et" if not loop.last else "." }}{% endfor %}</li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="rien">Aucune alternative compromise lors de la dernière collecte.</p>
+  {% endif %}
+</section>
+
 <section class="bloc" aria-labelledby="titre-demi-tour">
   <h2 id="titre-demi-tour">Stations où il faut faire demi-tour ou un détour</h2>
-  <p>Un quai n'a plus d'ascenseur : pour sortir, il faut continuer jusqu'à la station suivante, puis revenir par l'autre quai. Ou bien un chemin sans marches remplace l'ascenseur, au prix d'un détour à pied.</p>
+  <p>Un quai n'a plus d'ascenseur : il faut continuer jusqu'à la station suivante et revenir par l'autre quai, ou faire un détour à pied par un chemin sans marches. <a href="methode.html#m-stations">Comment ces stations sont repérées</a></p>
   {% if demi_tour %}
   <ul class="liste-stations">
     {% for etat in demi_tour %}
-    <li>{{ pastilles(lignes_des_equipements(etat.ascenseurs)) }} <a href="#station-{{ etat.code }}">{{ etat.nom }}</a> : {{ etat.raisons[0] }}
-      {%- for i in etat.ascenseurs %}{% for c in changements_bloques(i) %} <strong>Attention</strong> : pour l'ascenseur n°{{ i.code_equipement }}, l'alternative de l'exploitant fait {{ phrase_changement(c) }}.{% if not c.verifie %} <span class="certitude">détection automatique</span>{% endif %}{% endfor %}{% endfor %}</li>
+    <li>{{ pastilles(lignes_des_equipements(etat.ascenseurs)) }} <a href="en-cours.html#station-{{ etat.code }}">{{ etat.nom }}</a> : {{ etat.raisons[0] }}
+      {%- for i in etat.ascenseurs if i.id in ids_compromis %} <strong><a href="#titre-alternatives">Alternative compromise</a></strong> pour l'ascenseur n°{{ i.code_equipement }}.{% endfor %}</li>
     {% endfor %}
   </ul>
   {% else %}
@@ -76,73 +76,29 @@
 
 <section class="bloc" aria-labelledby="titre-reportees">
   <h2 id="titre-reportees">Remises en service repoussées</h2>
-  <p>Pannes en cours dont la date de remise en service annoncée a été décalée, ou dont la date de début a été modifiée sans que l'équipement soit remis en service.</p>
   {% if reportees %}
-  <div class="tableau-defilant" role="region" aria-labelledby="legende-reportees" tabindex="0">
-  <table>
-    <caption id="legende-reportees">{{ pluriel(reportees|length, "panne en cours concernée", "pannes en cours concernées") }}{% if reportees|length > 15 %}, les 15 plus repoussées{% endif %}</caption>
-    <thead>
-      <tr>
-        <th scope="col">Équipement</th>
-        <th scope="col">Ligne</th>
-        <th scope="col">Station</th>
-        <th scope="col">Reports</th>
-        <th scope="col">Annoncée d'abord pour</th>
-        <th scope="col">Annoncée désormais pour</th>
-        <th scope="col">Décalage cumulé</th>
-        <th scope="col">Début modifié</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for i in reportees[:15] %}
-      <tr>
-        <th scope="row"><a href="equipements/{{ i.code_equipement }}.html">{{ i|type_libelle }} n°{{ i.code_equipement }}</a></th>
-        <td>{{ pastilles(lignes_de(i)) }}</td>
-        <td>{{ nom_station(i) }}</td>
-        <td>{{ i.nb_reports }}</td>
-        <td>{{ i.fin_prevue_initiale|date_courte }}</td>
-        <td>{{ i.fin_prevue|date_courte }}</td>
-        <td>{{ i.decalage_total|ecart if i.nb_reports else "—" }}</td>
-        <td>{{ pluriel(i.nb_debuts_modifies, "fois", "fois") if i.nb_debuts_modifies else "—" }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-  </div>
+  <p>Pannes en cours dont la date de remise en service annoncée a été décalée, ou dont la date de début a été modifiée sans que l'équipement soit remis en service{% if reportees|length > nb_reportees_accueil %} : les {{ nb_reportees_accueil }} plus repoussées{% endif %}.</p>
+  <ul class="liste-stations">
+    {% for i in reportees[:nb_reportees_accueil] %}
+    <li>{{ pastilles(lignes_de(i)) }} <a href="equipements/{{ i.code_equipement }}.html">{{ i|type_libelle }} n°{{ i.code_equipement }}</a>, {{ nom_station(i) }} :
+      {%- if i.nb_reports %} remise en service repoussée {{ pluriel(i.nb_reports, "fois", "fois") }} ({{ i.decalage_total|ecart }}){% endif %}
+      {%- if i.nb_debuts_modifies %}{{ "," if i.nb_reports else "" }} date de début modifiée {{ pluriel(i.nb_debuts_modifies, "fois", "fois") }}{% endif %}.</li>
+    {% endfor %}
+  </ul>
+  <p class="suite"><a href="en-cours.html#titre-reportees">{% if reportees|length > nb_reportees_accueil %}Les {{ reportees|length }} pannes concernées, avec les dates annoncées{% else %}Les dates annoncées en détail{% endif %}</a></p>
   {% else %}
   <p class="rien">Aucun décalage constaté pour l'instant : il faut au moins deux collectes pour en voir un.</p>
   {% endif %}
 </section>
 
 <section class="bloc" aria-labelledby="titre-par-ligne">
-  <h2 id="titre-par-ligne">Tous les équipements hors service, par ligne</h2>
-  {% if par_ligne %}
-  <nav aria-label="Aller à une ligne">
-    <ul class="sauts">
-      {% for code, stations in par_ligne %}<li><a href="#ligne-{{ code }}">{{ pastilles([code], avec_noms=True) }}</a></li>{% endfor %}
-    </ul>
-  </nav>
-  {% set ancres = namespace(vues=[]) %}
-  {% for code, stations in par_ligne %}
-  <section class="ligne" aria-labelledby="ligne-{{ code }}">
-    <h3 id="ligne-{{ code }}">{{ pastilles([code], avec_noms=True) }}</h3>
-    {% for etat, equipements in stations %}
-    <article class="station"{% if etat.code not in ancres.vues %} id="station-{{ etat.code }}"{% endif %}>
-      {% set ancres.vues = ancres.vues + [etat.code] %}
-      <h4>{{ etat.nom }}{% if etat.lignes|length > 1 %} <span class="lignes">(station desservie par {{ etat.lignes|lignes_texte }})</span>{% endif %}</h4>
-      <p>{{ niveau_station(etat) }}</p>
-      {% if etat.niveau == "detour" %}
-      <ul class="raisons">
-        {% for raison in etat.raisons %}<li>{{ raison }}</li>{% endfor %}
-      </ul>
-      {% endif %}
-      <ul class="equipements">
-        {% for i in equipements %}{{ equipement(i, maintenant) }}{% endfor %}
-      </ul>
-    </article>
+  <h2 id="titre-par-ligne">Équipements hors service, par ligne</h2>
+  {% if resume_lignes %}
+  <ul class="resume-lignes">
+    {% for code, nb_asc, nb_esc in resume_lignes %}
+    <li><a href="en-cours.html#ligne-{{ code }}">{{ pastilles([code], avec_noms=True) }}</a><span class="vh"> :</span> <span class="compte">{{ pluriel(nb_asc, "ascenseur") if nb_asc else "" }}{{ ", " if nb_asc and nb_esc else "" }}{{ pluriel(nb_esc, "escalier mécanique", "escaliers mécaniques") if nb_esc else "" }}</span></li>
     {% endfor %}
-  </section>
-  {% endfor %}
+  </ul>
   {% else %}
   <p class="rien">Aucun équipement hors service lors de la dernière collecte.</p>
   {% endif %}

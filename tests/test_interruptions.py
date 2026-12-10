@@ -297,18 +297,31 @@ def test_ligne_de_commande(tmp_path, capsys):
 
 
 # --- site -------------------------------------------------------------------------------------
+def test_section_d_une_ligne_arretee_sans_autre_panne():
+    from ascenseurs_lyon.site import Contexte, _sections_lignes
+
+    sections = _sections_lignes([("A", ["station"])], [(LIGNE_C, [])], Contexte({}, {}))
+    assert sections == [("A", ["station"], []), ("C", [], [(LIGNE_C, [])])]
+
+
 def test_site_avec_interruption(h, referentiel, tmp_path):
     lignes = charger_lignes(RACINE / "data" / "stations.toml")
     ajouter_collecte(h, T1, 0)
     generer(h, referentiel, tmp_path, T1, lignes, [LIGNE_C])
 
     accueil = (tmp_path / "index.html").read_text(encoding="utf-8")
-    encadre = accueil.split('id="titre-interruptions"')[1].split('id="titre-sans-acces"')[0]
-    assert "Ligne C interrompue depuis le jeudi 5 novembre 2026 à 16 h 35" in encadre
+    assert "titre-interruptions" not in accueil  # hors sujet sur l'accueil
+    assert "interrompue" not in accueil
+    en_cours = (tmp_path / "en-cours.html").read_text(encoding="utf-8")
+    section_c = en_cours.split('id="ligne-C"')[1].split('<section class="ligne"')[0]
+    encart = section_c.split('class="interruption-ligne"')[1].split("</details>")[0]
+    assert "Ligne C interrompue depuis le jeudi 5 novembre 2026" in encart
+    assert f"{len(FERMES_C)} équipements fermés pendant l'interruption" in encart
     for code in FERMES_C:
-        assert f"equipements/{code}.html" in encadre
-    assert "equipements/582.html" not in encadre
-    sans_acces = accueil.split('id="titre-sans-acces"')[1].split('id="titre-demi-tour"')[0]
+        assert f"equipements/{code}.html" in encart
+    assert "equipements/582.html" not in encart
+    assert "equipements/582.html" in section_c  # en panne avant l'interruption : listé
+    sans_acces = accueil.split('id="titre-sans-acces"')[1].split('id="titre-alternatives"')[0]
     assert "Croix-Rousse" not in sans_acces and "Hénon" not in sans_acces
     demi_tour = accueil.split('id="titre-demi-tour"')[1].split('id="titre-reportees"')[0]
     assert "Hénon" not in demi_tour

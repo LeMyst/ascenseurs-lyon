@@ -1,3 +1,4 @@
+import re
 from datetime import timedelta
 
 from ascenseurs_lyon.historique import Collecte, Historique, ajouter_collecte, appliquer_releve
@@ -71,7 +72,13 @@ def test_generation_du_site(releve, referentiel, tmp_path):
     lignes = charger_lignes(RACINE / "data" / "stations.toml")
     fichiers = generer(h, referentiel, tmp_path, T3, lignes)
     noms = {f.relative_to(tmp_path).as_posix() for f in fichiers}
-    assert {"index.html", "historique.html", "statistiques.html", "methode.html"} <= noms
+    assert {
+        "index.html",
+        "en-cours.html",
+        "historique.html",
+        "statistiques.html",
+        "methode.html",
+    } <= noms
     assert "equipements/582.html" in noms
 
     accueil = (tmp_path / "index.html").read_text(encoding="utf-8")
@@ -81,7 +88,7 @@ def test_generation_du_site(releve, referentiel, tmp_path):
     assert "theme.js" in noms
     fiche = (tmp_path / "equipements" / "582.html").read_text(encoding="utf-8")
     assert 'src="../theme.js"' in fiche
-    section = accueil.split('id="titre-sans-acces"')[1].split('id="titre-demi-tour"')[0]
+    section = accueil.split('id="titre-sans-acces"')[1].split('id="titre-alternatives"')[0]
     assert "Brotteaux" not in section  # un seul quai touché : demi-tour
     for station in ("Hénon", "Croix-Rousse", "Guillotière Gabriel Péri"):
         assert station in section
@@ -93,7 +100,18 @@ def test_generation_du_site(releve, referentiel, tmp_path):
     assert "repoussée de 1\u00a0jour" in gorge
 
     section = accueil.split('id="titre-reportees"')[1].split('id="titre-par-ligne"')[0]
-    assert "n°821" in section
+    assert "n°821</a>, Gorge de Loup : remise en service repoussée 2 fois" in section
+    assert "<table" not in accueil  # les tableaux sont sur les autres pages
+    assert 'class="equipement"' not in accueil  # le détail est sur la page des pannes en cours
+    en_cours = (tmp_path / "en-cours.html").read_text(encoding="utf-8")
+    section = en_cours.split('id="titre-reportees"')[1]
+    assert "n°821" in section and "<table" in section
+    assert 'aria-current="page">Pannes en cours' in en_cours
+    # Chaque renvoi de l'accueil vers la page des pannes en cours y trouve son ancre.
+    ancres = re.findall(r'href="en-cours\.html#([^"]+)"', accueil)
+    assert any(a.startswith("station-") for a in ancres)
+    for ancre in ancres:
+        assert f'id="{ancre}"' in en_cours, ancre
 
     stats_page = (tmp_path / "statistiques.html").read_text(encoding="utf-8")
     assert "<svg" in stats_page
@@ -143,8 +161,10 @@ def test_lignes_affichees(releve, referentiel, tmp_path):
     h = _historique(releve)
     generer(h, referentiel, tmp_path, T3, charger_lignes(RACINE / "data" / "stations.toml"))
     accueil = (tmp_path / "index.html").read_text(encoding="utf-8")
-    assert 'id="ligne-T2"' in accueil  # correspondance tramway à Grange Blanche
+    assert 'href="en-cours.html#ligne-T2"' in accueil  # correspondance tramway à Grange Blanche
     assert "--fond-ligne: #009e3d" in accueil  # couleur du métro D
+    en_cours = (tmp_path / "en-cours.html").read_text(encoding="utf-8")
+    assert 'id="ligne-T2"' in en_cours
     bellecour = (tmp_path / "equipements" / "265.html").read_text(encoding="utf-8")
     assert "Ligne concernée" in bellecour and "Métro D" in bellecour
     historique = (tmp_path / "historique.html").read_text(encoding="utf-8")
