@@ -183,20 +183,29 @@ def _interruptions(args, hist, chemin, referentiel):
 
 
 def recompter_collectes(args) -> int:
-    """Applique les interruptions de ligne et les détours aux collectes déjà enregistrées."""
+    """Applique les interruptions de ligne et les détours aux collectes déjà enregistrées.
+
+    Les relevés de chaque collecte sont relus dans l'historique git du dossier des données.
+    """
     hist = historique.charger(args.donnees)
     chemin, referentiel = _referentiel(args)
     quais = equipements.quais_connus(equipements.inventaire(hist.indisponibilites))
-    modifiees = interruptions.recompter_collectes(
+    modifiees, sans_releve = interruptions.recompter_collectes(
         hist,
         _interruptions(args, hist, chemin, referentiel),
         lambda indispo: lignes_indispo(indispo, referentiel),
         referentiel,
         quais,
+        historique.releves_enregistres(args.donnees),
     )
     if modifiees:
         historique.enregistrer(hist, args.donnees)
     print(f"{modifiees} collecte(s) recalculée(s) sur {len(hist.collectes)}.")
+    if sans_releve:
+        print(
+            f"{sans_releve} collecte(s) inchangée(s) faute de relevé dans l'historique git "
+            "(clone partiel, ou données hors d'un dépôt ?)."
+        )
     return 0
 
 

@@ -10,6 +10,7 @@ l'historique pour :
 import csv
 import json
 import os
+import subprocess
 import tempfile
 from collections.abc import Iterable
 from dataclasses import dataclass, field
@@ -488,6 +489,69 @@ def enregistrer(historique: Historique, dossier: Path, alertes: list[Alerte] | N
             for a in sorted(alertes, key=lambda a: a.code_equipement)
         ]
         _ecrire(dossier / FICHIER_DERNIER_RELEVE, json.dumps(releve, ensure_ascii=False, indent=1))
+
+
+def releves_enregistres(dossier: Path) -> dict[datetime, frozenset[int]]:
+    """Codes des équipements de chaque relevé conservé dans l'historique git, par collecte.
+
+    L'historique ne dit pas qu'un épisode repris sous 48 h a disparu du flux entre-temps ;
+    les relevés, si. Chaque collecte committe la ligne qu'elle ajoute à la fin de
+    ``collectes.csv`` avec ``dernier_releve.json`` (inchangé si le relevé est identique au
+    précédent) : dans ce commit, la dernière ligne date le relevé (pour un même instant, le
+    plus ancien commit l'emporte). Sans git, hors d'un dépôt ou dans un clone partiel, il
+    manque des relevés.
+    """
+
+    def git(*arguments: str, entree: bytes | None = None) -> bytes:
+        return subprocess.run(
+            ["git", "-C", str(dossier), *arguments], input=entree, capture_output=True, check=True
+        ).stdout
+
+    try:
+        prefixe = git("rev-parse", "--show-prefix").decode().strip()
+        commits = git(
+            "log", "--reverse", "--format=%H", "--", FICHIER_COLLECTES, FICHIER_DERNIER_RELEVE
+        ).split()
+        demandes = "".join(
+            f"{commit.decode()}:{prefixe}{fichier}\n"
+            for commit in commits
+            for fichier in (FICHIER_DERNIER_RELEVE, FICHIER_COLLECTES)
+        )
+        sortie = git("cat-file", "--batch", entree=demandes.encode()) if demandes else b""
+    except OSError, subprocess.CalledProcessError:
+        return {}
+    contenus = _objets_git(sortie)
+    releves: dict[datetime, frozenset[int]] = {}
+    for releve, collectes in zip(contenus[::2], contenus[1::2], strict=True):
+        if releve is None or collectes is None:
+            continue
+        lignes = [ligne for ligne in collectes.decode("utf-8").splitlines() if ligne.strip()]
+        if len(lignes) < 2:  # en-tête seul
+            continue
+        try:
+            instant = _date(lignes[-1].split(";")[0])
+            codes = frozenset(int(alerte["code_equipement"]) for alerte in json.loads(releve))
+        except ValueError, KeyError, TypeError:
+            continue
+        releves.setdefault(instant, codes)
+    return releves
+
+
+def _objets_git(sortie: bytes) -> list[bytes | None]:
+    """Contenus lus dans la sortie de ``git cat-file --batch`` (``None`` : objet absent)."""
+    contenus: list[bytes | None] = []
+    position = 0
+    while position < len(sortie):
+        fin_entete = sortie.index(b"\n", position)
+        entete = sortie[position:fin_entete].split()
+        position = fin_entete + 1
+        if len(entete) == 3 and entete[2].isdigit():  # « <oid> <type> <taille> »
+            taille = int(entete[2])
+            contenus.append(sortie[position : position + taille])
+            position += taille + 1
+        else:  # « <nom> missing »
+            contenus.append(None)
+    return contenus
 
 
 def _ecrire(chemin: Path, texte: str):
