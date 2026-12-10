@@ -1,4 +1,5 @@
 import shutil
+import subprocess
 from dataclasses import replace
 from datetime import timedelta
 
@@ -245,41 +246,124 @@ def test_stations_de_la_ligne_c(h, referentiel, lignes_de):
 
 
 # --- collectes --------------------------------------------------------------------------------
+def _collecter(h, alertes, instant, referentiel, lignes_de, interruptions=(LIGNE_C,)):
+    """Collecte comme ``__main__.collecter`` ; renvoie les codes du relevé."""
+    appliquer_releve(h, alertes, instant)
+    comptees, _ = separer(h.en_cours, list(interruptions), lignes_de, instant)
+    etats = etats_comptes(comptees, referentiel, {}, list(interruptions), instant)
+    sans_acces = sum(1 for e in etats if e.niveau == SANS_ACCES)
+    ajouter_collecte(h, instant, sans_acces, en_cours=comptees)
+    return frozenset(a.code_equipement for a in alertes)
+
+
+def _valeurs(h):
+    return [(c.ascenseurs, c.escaliers, c.stations_sans_acces) for c in h.collectes]
+
+
 def test_recompter_collectes(releve, referentiel, lignes_de):
+    """Ligne C déclarée après coup : seule la collecte où elle écarte des équipements change."""
     h = Historique()
     t0 = heure("2026-11-28T12:00")
-    appliquer_releve(h, sans(releve, *FERMES_C, 961), t0)  # 961 : détour déclaré
-    ajouter_collecte(h, t0, 99)  # valeur arbitraire : ne doit pas changer
-    appliquer_releve(h, releve, T1)
-    ajouter_collecte(h, T1, 5)
-    avant = [(c.ascenseurs, c.escaliers, c.stations_sans_acces) for c in h.collectes]
+    releves = {  # 961 : détour déclaré
+        t0: _collecter(h, sans(releve, *FERMES_C, 961), t0, referentiel, lignes_de, ()),
+        T1: _collecter(h, releve, T1, referentiel, lignes_de, ()),
+    }
+    avant = _valeurs(h)
 
-    assert recompter_collectes(h, [LIGNE_C], lignes_de, referentiel, {}) == 1
-    apres = [(c.ascenseurs, c.escaliers, c.stations_sans_acces) for c in h.collectes]
+    assert recompter_collectes(h, [LIGNE_C], lignes_de, referentiel, {}, releves) == (1, 0)
+    apres = _valeurs(h)
     assert apres[0] == avant[0]
     assert apres[1][0] == avant[1][0] - 3 and apres[1][1] == avant[1][1] - 3
     assert apres[1][2] < avant[1][2]  # Croix-Rousse n'est plus sans accès
 
-    assert recompter_collectes(h, [LIGNE_C], lignes_de, referentiel, {}) == 0
-    assert [(c.ascenseurs, c.escaliers, c.stations_sans_acces) for c in h.collectes] == apres
+    assert recompter_collectes(h, [LIGNE_C], lignes_de, referentiel, {}, releves) == (0, 0)
+    assert _valeurs(h) == apres
+    # Déclaration retirée : la collecte retrouve sa valeur.
+    assert recompter_collectes(h, [], lignes_de, referentiel, {}, releves) == (1, 0)
+    assert _valeurs(h) == avant
 
 
 def test_recompter_collectes_avec_detour(releve, referentiel, lignes_de):
     # IUT Feyssine : le 961 a un détour déclaré, la station n'est plus sans accès.
     h = Historique()
     t0 = heure("2026-11-28T12:00")
-    appliquer_releve(h, sans(releve, *FERMES_C, 961), t0)
-    ajouter_collecte(h, t0, 99)  # sans le 961 : ne doit pas changer
-    appliquer_releve(h, sans(releve, *FERMES_C), T1)
-    # Valeur enregistrée avant la déclaration du détour.
+    # Valeurs enregistrées avant la déclaration du détour.
     sans_detour = {**referentiel, 96: replace(referentiel[96], detours={})}
-    avant = sum(1 for e in etats_stations(h.en_cours, sans_detour) if e.niveau == SANS_ACCES)
-    ajouter_collecte(h, T1, avant)
+    releves = {
+        t0: _collecter(h, sans(releve, *FERMES_C, 961), t0, sans_detour, lignes_de),
+        T1: _collecter(h, sans(releve, *FERMES_C), T1, sans_detour, lignes_de),
+    }
+    avant = [c.stations_sans_acces for c in h.collectes]
 
-    assert recompter_collectes(h, [LIGNE_C], lignes_de, referentiel, {}) == 1
-    assert h.collectes[0].stations_sans_acces == 99
-    assert h.collectes[1].stations_sans_acces == avant - 1
-    assert recompter_collectes(h, [LIGNE_C], lignes_de, referentiel, {}) == 0
+    assert recompter_collectes(h, [LIGNE_C], lignes_de, referentiel, {}, releves) == (1, 0)
+    assert [c.stations_sans_acces for c in h.collectes] == [avant[0], avant[1] - 1]
+    assert recompter_collectes(h, [LIGNE_C], lignes_de, referentiel, {}, releves) == (0, 0)
+
+
+def test_recompter_episode_repris_sous_48_h(releve, referentiel, lignes_de):
+    """Le 821 (Gorge de Loup) et le 4207 (Part-Dieu) disparaissent du flux, puis reviennent
+    avec la même date de début : leur épisode reprend et couvre la collecte où ils étaient
+    absents, mais ils n'y étaient pas comptés. Rien n'est à recalculer."""
+    h = Historique()
+    t0, t1 = heure("2026-11-28T12:00"), heure("2026-11-28T15:00")
+    releves = {
+        t0: _collecter(h, releve, t0, referentiel, lignes_de),
+        t1: _collecter(h, sans(releve, 821, 4207), t1, referentiel, lignes_de),
+        T1: _collecter(h, releve, T1, referentiel, lignes_de),
+    }
+    for code in (821, 4207):
+        episode = _episode(h, code)
+        assert episode.en_cours and episode.premiere_observation == t0  # repris à T1
+    enregistrees = _valeurs(h)
+    assert enregistrees[1][:2] == (enregistrees[0][0] - 1, enregistrees[0][1] - 1)
+
+    assert recompter_collectes(h, [LIGNE_C], lignes_de, referentiel, {}, releves) == (0, 0)
+    assert _valeurs(h) == enregistrees
+
+
+def test_recompter_sans_releve_utilisable(releve, referentiel, lignes_de):
+    h = Historique()
+    codes = _collecter(h, releve, T1, referentiel, lignes_de, ())
+    h.collectes[0].escaliers = 99
+    for releves in ({}, {T1: codes | {9999}}):  # relevé absent, ou d'une autre collecte
+        assert recompter_collectes(h, [LIGNE_C], lignes_de, referentiel, {}, releves) == (0, 1)
+        assert h.collectes[0].escaliers == 99
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="git absent")
+def test_recompter_avec_les_releves_de_git(tmp_path, capsys):
+    """Collectes commitées comme par le robot. Le 821 disparaît du flux à 19 h et revient à
+    20 h (épisode repris) ; à 21 h, le relevé est identique (``dernier_releve.json``
+    inchangé)."""
+
+    def git(*arguments):
+        identite = ["-c", "user.name=Test", "-c", "user.email=test@example.invalid"]
+        commande = ["git", "-C", str(tmp_path), *identite, *arguments]
+        subprocess.run(commande, check=True, capture_output=True)
+
+    donnees = tmp_path / "data"
+    donnees.mkdir()
+    shutil.copy(RACINE / "data" / "stations.toml", donnees / "stations.toml")
+    complet = FIXTURES / "releve_2026-11-28.csv"
+    lignes = complet.read_text(encoding="utf-8").splitlines(keepends=True)
+    sans_821 = tmp_path / "sans_821.csv"
+    sans_821.write_text("".join(ligne for ligne in lignes if ";821;" not in ligne), "utf-8")
+    git("init", "--quiet")
+    collectes = [("18:00", complet), ("19:00", sans_821), ("20:00", complet), ("21:00", complet)]
+    for instant, fichier in collectes:
+        commun = ["--donnees", str(donnees), "--maintenant", f"2026-11-28T{instant}"]
+        assert main([*commun, "collecter", "--fichier", str(fichier), "--sans-arrets"]) == 0
+        git("add", "data")
+        git("commit", "--quiet", "--no-gpg-sign", "-m", f"Collecte de {instant}")
+    capsys.readouterr()
+    (episode,) = hist_module.charger(donnees).par_equipement()[821]
+    assert episode.en_cours and episode.premiere_observation == heure("2026-11-28T18:00")
+    releves = hist_module.releves_enregistres(donnees)
+    assert [len(codes) for codes in releves.values()] == [38, 37, 38, 38]
+    assert 821 not in releves[heure("2026-11-28T19:00")]
+
+    assert main(["--donnees", str(donnees), "recompter-collectes"]) == 0
+    assert capsys.readouterr().out == "0 collecte(s) recalculée(s) sur 4.\n"
 
 
 def test_ligne_de_commande(tmp_path, capsys):
@@ -294,7 +378,10 @@ def test_ligne_de_commande(tmp_path, capsys):
     )
 
     assert main([*commun, "recompter-collectes"]) == 0
-    assert "0 collecte(s) recalculée(s) sur 1" in capsys.readouterr().out
+    sortie = capsys.readouterr().out
+    assert "0 collecte(s) recalculée(s) sur 1" in sortie
+    # Hors d'un dépôt git : pas de relevé.
+    assert "1 collecte(s) inchangée(s) faute de relevé dans l'historique git" in sortie
 
 
 # --- site -------------------------------------------------------------------------------------

@@ -33,7 +33,7 @@ partir de la fin de l'interruption (``tronquer``).
 """
 
 import tomllib
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Collection, Iterable, Mapping
 from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -432,26 +432,31 @@ def recompter_collectes(
     lignes_de: LignesDe,
     referentiel: dict,
     quais: dict,
-) -> int:
-    """Recalcule les collectes pendant lesquelles un épisode écarté, ou un ascenseur doublé
-    d'un détour à pied (``detours`` dans ``stations.toml``), était en cours.
+    releves: Mapping[datetime, Collection[int]],
+) -> tuple[int, int]:
+    """Recalcule les collectes déjà écrites avec les interruptions (déclarées, annoncées ou
+    détectées, voir ``toutes``) et les détours à pied (``detours`` dans ``stations.toml``) :
+    une déclaration ajoutée ou retirée après coup s'applique aux collectes de sa période.
 
-    Les autres collectes ne changent pas. Tout est recalculé depuis l'historique : relancer
-    la commande donne le même résultat. Renvoie le nombre de collectes modifiées.
+    Les équipements comptés à chaque collecte sont ceux de son relevé (``releves``, voir
+    ``historique.releves_enregistres``), et non tous ceux dont l'épisode couvre l'instant : un
+    épisode repris sous 48 h a pu disparaître du flux entre-temps. Une collecte sans relevé, ou
+    dont le relevé contredit l'historique, ne change pas. Les autres sont recalculées en
+    entier, avec le référentiel actuel ; seules celles dont le résultat diffère sont modifiées,
+    et relancer la commande ne change rien.
+
+    Renvoie le nombre de collectes modifiées et celui des collectes laissées faute de relevé.
     """
     from .stations import SANS_ACCES
 
-    modifiees = 0
+    modifiees = sans_releve = 0
     for collecte in historique.collectes:
         instant = collecte.horodatage
-        actifs = [
-            i
-            for i in historique.indisponibilites
-            if i.premiere_observation <= instant <= i.derniere_observation
-        ]
-        comptees, ecartees = separer(actifs, interruptions, lignes_de, instant)
-        if not ecartees and not any(_a_un_detour(i, referentiel) for i in comptees):
+        presents = _presents(historique, instant, releves.get(instant))
+        if presents is None:
+            sans_releve += 1
             continue
+        comptees, _ = separer(presents, interruptions, lignes_de, instant)
         valeurs = (
             sum(1 for i in comptees if i.est_ascenseur),
             sum(1 for i in comptees if not i.est_ascenseur),
@@ -464,9 +469,23 @@ def recompter_collectes(
         if valeurs != (collecte.ascenseurs, collecte.escaliers, collecte.stations_sans_acces):
             collecte.ascenseurs, collecte.escaliers, collecte.stations_sans_acces = valeurs
             modifiees += 1
-    return modifiees
+    return modifiees, sans_releve
 
 
-def _a_un_detour(indispo: Indisponibilite, referentiel: dict) -> bool:
-    ref = referentiel.get(indispo.code_station)
-    return bool(ref and indispo.est_ascenseur and indispo.code_equipement in ref.detours)
+def _presents(
+    historique: Historique, instant: datetime, codes: Collection[int] | None
+) -> list[Indisponibilite] | None:
+    """Épisodes des équipements du relevé de ``instant``.
+
+    ``None`` sans relevé, ou si le relevé cite un équipement sans épisode à cet instant : il
+    ne correspond pas à cette collecte.
+    """
+    if codes is None:
+        return None
+    presents = [
+        i
+        for i in historique.indisponibilites
+        if i.premiere_observation <= instant <= i.derniere_observation
+        and i.code_equipement in codes
+    ]
+    return presents if {i.code_equipement for i in presents} == set(codes) else None

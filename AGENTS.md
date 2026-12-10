@@ -47,7 +47,8 @@ ascenseurs et alertes trafic). Avec `--fichier`, les alertes trafic ne sont rele
   (déclarées dans `stations.toml`, annoncées, détectées) ; écarte à la lecture les équipements
   fermés pendant l'arrêt (collecte, site, statistiques). `indisponibilites.json` n'est pas
   modifié. `recompter-collectes` (sous-commande ponctuelle) applique une interruption ou un
-  détour nouvellement déclarés aux lignes déjà écrites de `collectes.csv`.
+  détour nouvellement déclarés aux lignes déjà écrites de `collectes.csv`, avec les
+  équipements de chaque relevé relus dans l'historique git (`historique.releves_enregistres`).
 - `trafic.py` : jeu « Alertes trafic » (`tcl_sytral.tclalertetrafic_2`, même API et même
   compte que le flux, Licence Mobilités), relevé à chaque collecte pour les lignes de
   `stations.toml` et gardé dans `data/alertes_trafic.json` (généré : clé ligne + cause + début
@@ -303,15 +304,17 @@ motif = "Mouvement social"
   ```
 
   La commande affiche « N collecte(s) recalculée(s) » et donne le même résultat si on la
-  relance. Committer `data/collectes.csv` avec la déclaration. En cas de conflit avec une
-  collecte du robot, reprendre la version de `main` puis relancer la commande.
-
-  **Attention** : elle recalcule toutes les collectes où un équipement est écarté (toute la
-  période de la ligne C), depuis l'historique reconstitué. Or un épisode repris sous 48 h y
-  compte aussi pendant son absence du flux : sur les données du 10/12/2026, la commande
-  modifiait 186 collectes sans rapport avec une nouvelle déclaration (le 03/12 à 13 h 30,
-  19 escaliers au lieu des 12 relevés). Relire le diff de `collectes.csv` et ne garder que les
-  collectes de l'arrêt déclaré.
+  relance. Elle relit dans l'historique git le relevé de chaque collecte (`dernier_releve.json`,
+  commité avec elle), car un épisode repris sous 48 h n'était pas compté pendant son absence du
+  flux : il faut un clone complet et un `main` à jour. Une collecte sans relevé n'est pas
+  modifiée, et la commande le signale. Les autres sont recalculées avec les interruptions
+  actuelles (déclarées, annoncées, détectées) et le référentiel actuel, et seules celles dont le
+  résultat change sont réécrites : celles de l'arrêt, de la veille de son début (pannes « à un
+  jour près », voir « Règles métier ») à 48 h après sa fin. Une collecte modifiée hors de cette
+  période trahit un autre changement de `stations.toml` (détour, inventaire, lignes d'une
+  station) : le vérifier avant de committer. Committer `data/collectes.csv` avec la déclaration.
+  En cas de conflit avec une collecte du robot, reprendre la version de `main` puis relancer la
+  commande.
 
 ### 4. Vérifier
 
@@ -346,8 +349,7 @@ uv run python -m ascenseurs_lyon --maintenant 2026-12-08T10:00 generer
   cumul des arrêts pour les correspondances).
 - `b471e57` : grève du 8 décembre 2026, déclarée la veille (seul `stations.toml` change).
 - Détection automatique et alertes trafic : arrêts de D les soirs de travaux (30/11, 01/12)
-  et de A et B le 07/12 à midi, retirés des collectes déjà écrites (seul l'effet de la
-  détection, voir l'avertissement ci-dessus).
+  et de A et B le 07/12 à midi, retirés des collectes déjà écrites.
 
 ## Reste à faire
 
