@@ -16,10 +16,17 @@ Ce que le relevé du 10/12/2026 a appris :
   n'est qu'un rang : une alerte est reconnue à sa ligne, sa cause, son début et son titre ;
 - la cause, le titre et le message peuvent contenir des marques : seul un motif neutre tiré de
   la cause (``motif_neutre``) est affiché.
+
+Le 11/12/2026, une manifestation a fermé la station Debourg : « Station Debourg non desservie »,
+sur la ligne B (``typeobjet = line``), de 20 h 34 à 22 h 30. Une telle alerte crée une
+interruption limitée à la station (``stations_fermees``), retrouvée par son nom dans le
+référentiel. Les tronçons (« les stations de Debourg à ENS Lyon ne sont plus desservies »)
+ne sont pas lus : l'ordre des stations n'est pas connu.
 """
 
 import json
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
 from datetime import datetime
 from pathlib import Path
@@ -69,6 +76,23 @@ _PARTIEL = re.compile(
     r"|\b(?:un|une|\d+) (?:metro|rame|tram|tramway|funiculaire)s? sur\b"
 )
 _FIN_PHRASE = re.compile(r"(?<=[.!?])\s")
+
+# Fermeture de station, sur le texte normalisé (``normaliser`` : sans accents ni apostrophes).
+_LIEU = re.compile(r"\b(?:station|arret)s?\b")
+_FERMETURE = re.compile(
+    r"\bnon desservie?s?\b"
+    r"|\b(?:n est|ne sera|ne seront|ne sont) (?:plus |pas )?desservie?s?\b"
+    r"|\bne s arrete(?:nt|ra|ront)? (?:plus|pas)\b"
+    r"|\bfermee?s?\b|\bfermeture\b"
+)
+#: Ce qui empêche de lire la fermeture d'une station entière : plusieurs stations ou un
+#: tronçon (« entre » suivi d'un chiffre donne des heures), un seul sens, un accès ou un
+#: équipement.
+_PLUSIEURS = re.compile(r"\b(?:stations|arrets)\b|\bentre (?!\d)")
+_RESTRICTION = re.compile(
+    r"\b(?:acces|sorties?|entrees?|ascenseurs?|escaliers?|quais?|direction|sens)\b"
+)
+_DEUX_SENS = re.compile(r"\b(?:les )?(?:deux|2) sens\b")
 
 
 @dataclass(slots=True)
@@ -264,30 +288,83 @@ def motif_neutre(cause: str) -> str:
     return MOTIF_PAR_DEFAUT
 
 
+def _texte_principal(alerte: AlerteTrafic) -> str:
+    """Titre et première phrase du message, normalisés : la suite ne parle que de la reprise,
+    des bus relais ou des autres lignes."""
+    premiere_phrase = _FIN_PHRASE.split(alerte.message, maxsplit=1)[0]
+    return f"{normaliser(alerte.titre)} {normaliser(premiere_phrase)}"
+
+
 def est_arret_complet(alerte: AlerteTrafic) -> bool:
     """La ligne entière ne circule pas : « La ligne C ne circule pas ». Une alerte qui limite
     l'arrêt à une partie de la ligne ou du service (« circule uniquement de… à… », « entre…
     et… », « 1 métro sur 2 ») ne l'est pas."""
     if alerte.typeobjet and alerte.typeobjet != "line":
         return False
-    premiere_phrase = _FIN_PHRASE.split(alerte.message, maxsplit=1)[0]
-    texte = f"{normaliser(alerte.titre)} {normaliser(premiere_phrase)}"
+    texte = _texte_principal(alerte)
     return bool(_ARRET.search(texte)) and not _PARTIEL.search(texte)
 
 
-def interruptions(alertes: list[AlerteTrafic]) -> list[Interruption]:
-    """Une interruption par alerte annonçant que toute la ligne ne circule pas."""
-    return [
-        Interruption(
-            lignes=(alerte.ligne,),
-            debut=alerte.debut,
-            fin=alerte.fin_effective,
-            motif=motif_neutre(alerte.cause),
-            origine=ANNONCEE,
+def annonce_fermeture(alerte: AlerteTrafic) -> bool:
+    """L'alerte dit-elle qu'une station (ou plusieurs) n'est pas desservie ? (« Station
+    Debourg non desservie », « La station X est fermée », « Les métros ne s'arrêtent pas à
+    la station X »)."""
+    texte = _texte_principal(alerte)
+    return bool(_LIEU.search(texte) and _FERMETURE.search(texte)) and not est_arret_complet(alerte)
+
+
+def stations_fermees(alerte: AlerteTrafic, referentiel: Mapping) -> frozenset[int]:
+    """Code de la station fermée annoncée par l'alerte, retrouvée par son nom parmi celles de
+    la ligne de l'alerte dans ``referentiel`` (code -> ``StationRef``).
+
+    Vide si l'alerte n'annonce pas de fermeture, ou si elle ne se lit pas avec certitude :
+    plusieurs stations ou un tronçon, un seul sens de circulation (« dans les deux sens »
+    convient), un accès ou un équipement fermé, ou un nom absent du référentiel.
+    """
+    if not annonce_fermeture(alerte):
+        return frozenset()
+    texte = _texte_principal(alerte)
+    if _PLUSIEURS.search(texte) or _RESTRICTION.search(_DEUX_SENS.sub(" ", texte)):
+        return frozenset()
+    trouvees = []  # (début, fin, code) de chaque nom de station cité
+    for code, station in referentiel.items():
+        nom = normaliser(station.nom or "")
+        if nom and alerte.ligne in (station.lignes or []):
+            motif = rf"\b{re.escape(nom)}\b"
+            trouvees += [(m.start(), m.end(), code) for m in re.finditer(motif, texte)]
+    # Un nom contenu dans un nom plus long cité au même endroit ne compte pas.
+    codes = {
+        code
+        for debut, fin, code in trouvees
+        if not any(d <= debut and fin <= f and f - d > fin - debut for d, f, _ in trouvees)
+    }
+    return frozenset(codes) if len(codes) == 1 else frozenset()
+
+
+def interruptions(
+    alertes: list[AlerteTrafic], referentiel: Mapping | None = None
+) -> list[Interruption]:
+    """Une interruption par alerte annonçant que toute la ligne ne circule pas, ou qu'une
+    station n'est plus desservie (avec ``referentiel`` seulement : il faut la retrouver)."""
+    resultat = []
+    for alerte in alertes:
+        stations = frozenset()
+        if not est_arret_complet(alerte):
+            stations = stations_fermees(alerte, referentiel) if referentiel else frozenset()
+            if not stations:
+                continue
+        resultat.append(
+            Interruption(
+                lignes=(alerte.ligne,),
+                debut=alerte.debut,
+                fin=alerte.fin_effective,
+                motif=motif_neutre(alerte.cause),
+                stations=stations,
+                origine=ANNONCEE,
+                noms_stations=tuple(referentiel[code].nom for code in sorted(stations)),
+            )
         )
-        for alerte in alertes
-        if est_arret_complet(alerte)
-    ]
+    return resultat
 
 
 def motiver(detectees: list[Interruption], alertes: list[AlerteTrafic]) -> list[Interruption]:

@@ -2,14 +2,15 @@
 
 import json
 import shutil
+from dataclasses import replace
 
 import pytest
 
 from ascenseurs_lyon import trafic
-from ascenseurs_lyon.__main__ import main
+from ascenseurs_lyon.__main__ import _messages_fermetures, main
 from ascenseurs_lyon.interruptions import ANNONCEE, DETECTEE, Interruption, fusionner
 from ascenseurs_lyon.source import ErreurSource
-from ascenseurs_lyon.stations import charger_lignes
+from ascenseurs_lyon.stations import charger_lignes, charger_referentiel
 
 from .conftest import FIXTURES, RACINE, heure
 
@@ -17,6 +18,10 @@ from .conftest import FIXTURES, RACINE, heure
 EXTRAIT = FIXTURES / "alertes_trafic_extrait.json"
 RELEVE = heure("2026-12-10T16:30")
 LIGNES = set(charger_lignes(RACINE / "data" / "stations.toml"))
+#: Relevé du 11/12/2026 à 21 h : station Debourg fermée (manifestation), tronçons de T1 et T6.
+FERMETURE = FIXTURES / "alertes_trafic_fermeture.json"
+SOIR = heure("2026-12-11T21:00")
+REFERENTIEL = charger_referentiel(RACINE / "data" / "stations.toml")
 
 
 @pytest.fixture
@@ -129,6 +134,81 @@ def test_motif_d_un_arret_detecte(alertes):
     motivees = trafic.motiver([detectee, hors_periode, autre_ligne], alertes)
     assert [i.motif for i in motivees] == ["Travaux", "", ""]
     assert motivees[0].stations == detectee.stations
+
+
+@pytest.fixture
+def fermetures():
+    alertes = []
+    assert trafic.appliquer(alertes, trafic.lire_fichier(FERMETURE), SOIR, LIGNES) == 3
+    return alertes
+
+
+def _espaces(texte):
+    return texte.replace("\xa0", " ")
+
+
+def test_fermeture_de_station(fermetures):
+    debourg = _alerte(fermetures, "B", "Debourg")
+    assert trafic.annonce_fermeture(debourg) and not trafic.est_arret_complet(debourg)
+    assert trafic.stations_fermees(debourg, REFERENTIEL) == {47}
+    # T1 et T6 : « circule uniquement de… à… » ; le tronçon fermé n'est que dans la suite.
+    for ligne in ("T1", "T6"):
+        (alerte,) = [a for a in fermetures if a.ligne == ligne]
+        assert not trafic.annonce_fermeture(alerte) and not trafic.est_arret_complet(alerte)
+
+    assert trafic.interruptions(fermetures) == []  # sans référentiel, pas de station
+    (fermeture,) = trafic.interruptions(fermetures, REFERENTIEL)
+    assert fermeture.lignes == ("B",) and fermeture.stations == {47}
+    assert fermeture.noms_stations == ("Debourg",) and fermeture.fermeture
+    assert fermeture.origine == ANNONCEE and fermeture.motif == "Manifestation"
+    assert fermeture.debut == heure("2026-12-11T20:34")
+    assert fermeture.fin == heure("2026-12-11T22:30")
+    assert fermeture.designation == "la fermeture de la station Debourg"
+    assert _espaces(fermeture.libelle(SOIR)) == (
+        "Station Debourg non desservie par la ligne B depuis le vendredi 11 décembre 2026 à "
+        "20 h 34, jusqu'au vendredi 11 décembre 2026 à 22 h 30 selon l'annonce actuelle"
+    )
+    assert _espaces(fermeture.libelle(heure("2026-12-11T23:00"))) == (
+        "Station Debourg non desservie par la ligne B le vendredi 11 décembre 2026, "
+        "de 20 h 34 à 22 h 30"
+    )
+
+
+@pytest.mark.parametrize(
+    ("titre", "message", "station"),
+    [
+        ("Station Jean Macé fermée", "Une manifestation est en cours.", 45),
+        ("Arrêt", "Les métros ne s'arrêtent pas à la station Place Jean Jaurès.", 46),
+        ("Perturbation", "La station Charpennes n'est plus desservie dans les 2 sens.", 21),
+        ("Fermeture", "La station Debourg n'est pas desservie entre 20 h et 22 h.", 47),
+        ("Fermeture", "La station Debourg est fermée jusqu'à nouvel ordre.", 47),
+        # Un seul sens, un tronçon, un accès : la station reste desservie, ou on ne sait pas
+        # lesquelles le sont.
+        ("Fermeture", "La station Debourg n'est plus desservie direction Charpennes.", None),
+        ("Fermeture", "Les stations de Debourg à Stade de Gerland ne sont plus desservies.", None),
+        ("Fermeture", "Station fermée entre Jean Macé et Stade de Gerland.", None),
+        ("Accès fermé", "L'accès avenue Jean Jaurès de la station Debourg est fermé.", None),
+        ("Station fermée", "La station Vieux Port n'est plus desservie.", None),  # inconnue
+        ("La ligne B ne circule pas", "Station Debourg fermée.", None),  # toute la ligne
+    ],
+)
+def test_lecture_des_fermetures(fermetures, titre, message, station):
+    alerte = replace(_alerte(fermetures, "B", "Debourg"), titre=titre, message=message)
+    attendu = frozenset() if station is None else frozenset({station})
+    assert trafic.stations_fermees(alerte, REFERENTIEL) == attendu
+
+
+def test_message_de_collecte(fermetures):
+    (message,) = _messages_fermetures(fermetures, REFERENTIEL, SOIR)
+    assert message.startswith("Fermeture de station annoncée : Debourg, ligne B (manifestation).")
+    assert _messages_fermetures(fermetures, REFERENTIEL, heure("2026-12-11T21:30")) == []
+
+    debourg = _alerte(fermetures, "B", "Debourg")
+    debourg.message = "Les stations de Debourg à Stade de Gerland ne sont plus desservies."
+    debourg.titre = "Stations non desservies"
+    (message,) = _messages_fermetures(fermetures, REFERENTIEL, SOIR)
+    assert "mais pas reconnue : « Stations non desservies »" in message
+    assert "stations = [...]" in message
 
 
 def test_priorites(alertes):

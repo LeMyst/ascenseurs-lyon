@@ -66,6 +66,9 @@ couleur = "#992358"
 # qu'il a commencé pendant l'interruption (une panne antérieure reste comptée).
 # `fin` (facultative) : date de reprise annoncée, à mettre à jour si elle change. Un équipement
 # encore fermé 48 h après est de nouveau compté, à partir de cette date.
+# `stations` (facultative) : codes des stations fermées (manifestation), quand la ligne circule
+# mais ne s'y arrête pas, par exemple `stations = [47]` pour Debourg. Seuls les équipements vus
+# hors service à partir d'une heure avant `debut` sont alors écartés.
 # Dates au format TOML : 2027-03-31 ou 2026-11-05T16:35:00+01:00.
 #
 # Exemple pour la maintenance des funiculaires :
