@@ -43,6 +43,6 @@
 <p class="rien">Aucune indisponibilité relevée pour l'instant.</p>
 {% endif %}
 {% if nb_ecartees %}
-<p class="note">{{ pluriel(nb_ecartees, "fermeture n'est pas listée", "fermetures ne sont pas listées") }} : {{ "l'équipement a été fermé pendant l'interruption de sa ligne" if nb_ecartees == 1 else "les équipements ont été fermés pendant l'interruption de leur ligne" }}, sans circulation. Elles restent visibles sur la page de chaque équipement (<a href="methode.html#m-interruptions">voir la méthode</a>).</p>
+<p class="note">{{ pluriel(nb_ecartees, "fermeture n'est pas listée", "fermetures ne sont pas listées") }} : {% if nb_ecartees == 1 %}l'équipement a été arrêté pendant l'interruption de sa ligne ou la fermeture de sa station, ce n'est pas une panne{% else %}les équipements ont été arrêtés pendant l'interruption de leur ligne ou la fermeture de leur station, ce ne sont pas des pannes{% endif %}. Elles restent visibles sur la page de chaque équipement (<a href="methode.html#m-interruptions">voir la méthode</a>).</p>
 {% endif %}
 {% endblock %}

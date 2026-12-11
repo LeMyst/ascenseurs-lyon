@@ -74,11 +74,11 @@
 </section>
 
 <section class="bloc texte" aria-labelledby="m-interruptions">
-  <h2 id="m-interruptions">Les lignes interrompues</h2>
-  <p>Quand une ligne est arrêtée (travaux, maintenance des funiculaires, mouvement social…), la base signale ses ascenseurs et escaliers mécaniques comme indisponibles. Sans circulation, ce ne sont pas des pannes. Le site reconnaît ces arrêts de trois façons, de la plus sûre à la moins sûre :</p>
+  <h2 id="m-interruptions">Les lignes interrompues et les stations fermées</h2>
+  <p>Quand une ligne est arrêtée (travaux, maintenance des funiculaires, mouvement social…) ou qu'une station est fermée (manifestation, incident), la base signale leurs ascenseurs et escaliers mécaniques comme indisponibles. Sans rame qui s'arrête, ce ne sont pas des pannes. Le site reconnaît ces arrêts de trois façons, de la plus sûre à la moins sûre :</p>
   <ol>
-    <li><strong>déclaration</strong> dans le référentiel du site, d'après le communiqué de l'exploitant, avec les heures d'arrêt et de reprise ;</li>
-    <li><strong>annonce de l'exploitant</strong> dans la base « Alertes trafic », quand elle indique que toute la ligne ne circule pas. Le motif affiché est une catégorie (travaux, mouvement social, événement…) tirée de la cause annoncée ;</li>
+    <li><strong>déclaration</strong> dans le référentiel du site, d'après le communiqué de l'exploitant, avec les heures d'arrêt et de reprise, et les stations fermées si toute la ligne n'est pas arrêtée ;</li>
+    <li><strong>annonce de l'exploitant</strong> dans la base « Alertes trafic », quand elle indique que toute la ligne ne circule pas, ou qu'une station n'est plus desservie dans les deux sens. Le motif affiché est une catégorie (travaux, mouvement social, manifestation, événement…) tirée de la cause annoncée ;</li>
     <li><strong>détection automatique</strong> : au moins 15 ascenseurs et escaliers mécaniques d'une ligne de métro (4 pour un funiculaire) apparaissent hors service à la même collecte, avec les mêmes dates annoncées. Un jour ordinaire, une collecte en fait apparaître au plus 6 sur une même ligne. L'arrêt est limité aux stations touchées ; il prend fin à la collecte où la moitié de ces équipements est de nouveau en service. Si l'exploitant annonce au même moment une perturbation sur la ligne, son motif est repris.</li>
   </ol>
   <p>Pendant un arrêt :</p>
@@ -86,10 +86,11 @@
     <li>un équipement dont <strong>toutes</strong> les lignes sont interrompues, et fermé pendant l'interruption, n'est compté ni dans les chiffres, ni dans le graphique, ni dans les statistiques. Sa page reste consultable ;</li>
     <li>un équipement qui sert aussi une autre ligne (dans une station de correspondance) reste compté, sauf si cette autre ligne est arrêtée elle aussi ;</li>
     <li>un équipement déjà en panne avant l'interruption, ou signalé pour la première fois après la reprise de la ligne, reste compté : c'est une vraie panne ;</li>
-    <li>une station desservie seulement par des lignes interrompues n'est jamais classée « sans accès » ni « demi-tour », puisqu'aucune rame ne s'y arrête.</li>
+    <li>pour une station fermée, seuls les équipements signalés hors service à partir d'une heure avant la fermeture annoncée sont écartés, car l'arrêt des équipements et l'annonce de la fermeture ne sont pas toujours simultanés. Un équipement signalé plus tôt dans la journée reste compté comme une panne ;</li>
+    <li>une station fermée, ou desservie seulement par des lignes interrompues, n'est jamais classée « sans accès » ni « demi-tour », puisqu'aucune rame ne s'y arrête.</li>
   </ul>
-  <p>Un équipement encore hors service 48&nbsp;heures après la reprise annoncée de la ligne est de nouveau compté comme une panne, à partir de la date de reprise.</p>
-  <p>Limites de la détection automatique : la fermeture d'une ou deux stations seulement (manifestation, incident local) n'est pas reconnue, et ses équipements restent comptés comme des pannes. Les heures d'un arrêt détecté sont celles des collectes, à une demi-heure près ; faute de collecte entre minuit et 8&nbsp;h, un arrêt qui se prolonge la nuit prend fin une demi-heure après la dernière collecte de la soirée.</p>
+  <p>Un équipement encore hors service 48&nbsp;heures après la reprise annoncée de la ligne, ou la réouverture annoncée de la station, est de nouveau compté comme une panne, à partir de cette date.</p>
+  <p>Limites : une station fermée n'est reconnue que si l'exploitant annonce qu'une station précise n'est plus desservie, dans les deux sens. Un tronçon (« les stations de … à … »), un seul sens de circulation, ou un nom de station écrit autrement que sur ce site ne sont pas reconnus : leurs équipements restent comptés comme des pannes. Les heures d'un arrêt détecté sont celles des collectes, à une demi-heure près ; faute de collecte entre minuit et 8&nbsp;h, un arrêt qui se prolonge la nuit prend fin une demi-heure après la dernière collecte de la soirée.</p>
 </section>
 
 <section class="bloc texte" aria-labelledby="m-avant">

@@ -57,7 +57,8 @@ def collecter(args) -> int:
 
     alertes_trafic, messages_trafic = _alertes_trafic(args, chemin, maintenant)
     messages += messages_trafic
-    arrets_lignes = interruptions.toutes(chemin, hist, lignes_de, alertes_trafic)
+    messages += _messages_fermetures(alertes_trafic, referentiel, maintenant)
+    arrets_lignes = interruptions.toutes(chemin, hist, lignes_de, alertes_trafic, referentiel)
     messages += [
         _message_detection(i)
         for i in arrets_lignes
@@ -112,6 +113,32 @@ def _alertes_trafic(args, chemin, maintenant):
     nouvelles = trafic.appliquer(alertes, releve, maintenant, set(charger_lignes(chemin)))
     trafic.enregistrer(alertes, args.donnees)
     return alertes, [f"{nouvelles} nouvelle(s) alerte(s) trafic."] if nouvelles else []
+
+
+def _messages_fermetures(alertes_trafic, referentiel, maintenant) -> list[str]:
+    """Fermetures de station annoncées à cette collecte : reconnues, ou à déclarer."""
+    lignes_connues = {ligne for station in referentiel.values() for ligne in station.lignes or []}
+    messages = []
+    for alerte in alertes_trafic:
+        if alerte.premiere_observation != maintenant or alerte.ligne not in lignes_connues:
+            continue
+        if not trafic.annonce_fermeture(alerte):
+            continue
+        motif = trafic.motif_neutre(alerte.cause).lower()
+        codes = trafic.stations_fermees(alerte, referentiel)
+        if codes:
+            noms = ", ".join(sorted(referentiel[code].nom for code in codes))
+            messages.append(
+                f"Fermeture de station annoncée : {noms}, ligne {alerte.ligne} ({motif}). "
+                "Ses équipements arrêtés pendant la fermeture ne seront pas comptés."
+            )
+        else:
+            messages.append(
+                f"Fermeture de station annoncée sur la ligne {alerte.ligne} ({motif}), mais "
+                f"pas reconnue : « {alerte.titre} ». La déclarer dans stations.toml "
+                "(interruption avec stations = [...]) si des équipements sont fermés."
+            )
+    return messages
 
 
 def _message_detection(interruption) -> str:
@@ -179,7 +206,7 @@ def _interruptions(args, hist, chemin, referentiel):
     def lignes_de(indispo):
         return lignes_indispo(indispo, referentiel)
 
-    return interruptions.toutes(chemin, hist, lignes_de, trafic.charger(args.donnees))
+    return interruptions.toutes(chemin, hist, lignes_de, trafic.charger(args.donnees), referentiel)
 
 
 def recompter_collectes(args) -> int:

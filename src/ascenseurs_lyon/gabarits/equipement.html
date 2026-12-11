@@ -6,7 +6,7 @@
 <h1>{{ recent|type_libelle }} n°{{ recent.code_equipement }}, {{ nom_station(recent) }}</h1>
 <p class="chapo">{{ recent.equipement }}</p>
 <p class="lignes-touchees"><span class="etiquette">{{ "Ligne concernée :" if lignes_de(recent)|length == 1 else "Lignes concernées :" }}</span> {{ pastilles(lignes_de(recent), avec_noms=True) }}{% if lignes_station|length > 1 %} <span class="lignes">(station desservie par {{ lignes_station|lignes_texte }})</span>{% endif %}</p>
-<p>{{ pluriel(episodes|length, "indisponibilité relevée", "indisponibilités relevées") }}{% if nb_ecartes == episodes|length %}, {{ "toutes " if nb_ecartes > 1 else "" }}pendant une interruption de ligne : {{ "elle n'est pas comptée comme une panne" if nb_ecartes == 1 else "elles ne sont pas comptées comme des pannes" }}{% else %}, pour une durée cumulée de {{ duree_cumulee|duree }}{% if avec_interruption %} (hors fermetures pendant une interruption de ligne){% endif %}{% endif %}.</p>
+<p>{{ pluriel(episodes|length, "indisponibilité relevée", "indisponibilités relevées") }}{% if nb_ecartes == episodes|length %}, {{ "toutes " if nb_ecartes > 1 else "" }}pendant une interruption de ligne ou une fermeture de station : {{ "elle n'est pas comptée comme une panne" if nb_ecartes == 1 else "elles ne sont pas comptées comme des pannes" }}{% else %}, pour une durée cumulée de {{ duree_cumulee|duree }}{% if avec_interruption %} (hors arrêts pendant une interruption de ligne ou une fermeture de station){% endif %}{% endif %}.</p>
 
 {% for i, etapes, precedent, ecarte, tronque in episodes %}
 <section class="bloc episode" aria-labelledby="episode-{{ loop.index }}">
@@ -15,10 +15,19 @@
     {% else %}Hors service du {{ i.debut|date_courte }} au {{ i.fin_estimee|date_courte }}{% endif %}
   </h2>
 
-  {% if ecarte %}
+  {% if ecarte and ecarte.fermeture %}
+  <div class="encart">
+    <p><strong>Arrêté pendant {{ ecarte.designation }}</strong> : la station n'étant pas desservie, ce n'est pas une panne. Cet arrêt n'est compté ni dans les chiffres, ni dans les statistiques.</p>
+    <p class="note">{{ ecarte.libelle(maintenant) }}.{% if ecarte.retour_compte and i.en_cours %} Si l'équipement est encore hors service le {{ ecarte.retour_compte|date_longue }}, il sera compté comme une panne à partir de la fin de la fermeture.{% endif %}</p>
+  </div>
+  {% elif ecarte %}
   <div class="encart">
     <p><strong>Fermé pendant l'interruption {{ ecarte.de_lignes }}</strong>{% if ecarte.detectee %} (arrêt détecté automatiquement){% endif %} : sans circulation, ce n'est pas une panne. Cette fermeture n'est comptée ni dans les chiffres, ni dans les statistiques.</p>
     <p class="note">{{ ecarte.libelle(maintenant) }}.{% if ecarte.retour_compte and i.en_cours %} Si l'équipement est encore hors service le {{ ecarte.retour_compte|date_longue }}, il sera compté comme une panne à partir de la fin de l'interruption.{% endif %}</p>
+  </div>
+  {% elif tronque and tronque.fermeture %}
+  <div class="encart">
+    <p><strong>Arrêté pendant {{ tronque.designation }}, et resté hors service après sa réouverture</strong> : il est compté comme une panne à partir du {{ tronque.fin|date_longue }} seulement. Dans les statistiques, les annonces faites pendant la fermeture ne comptent pas comme des reports.</p>
   </div>
   {% elif tronque %}
   <div class="encart">

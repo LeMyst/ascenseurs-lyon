@@ -14,16 +14,20 @@ from ascenseurs_lyon.historique import (
     appliquer_releve,
 )
 from ascenseurs_lyon.interruptions import (
+    ANNONCEE,
+    DECLAREE,
     DETECTEE,
     Interruption,
     alertes_reouverture,
     charger,
     etats_comptes,
+    fusionner,
     neutraliser_stations,
     recompter_collectes,
     separer,
 )
 from ascenseurs_lyon.site import generer
+from ascenseurs_lyon.source import Alerte
 from ascenseurs_lyon.stations import (
     DEMI_TOUR,
     GENE,
@@ -467,3 +471,154 @@ def test_site_avec_arret_detecte(releve, referentiel, tmp_path):
     assert "(arrêt détecté automatiquement)" in croix_rousse
     henon = (tmp_path / "equipements" / "582.html").read_text(encoding="utf-8")
     assert "interruption" not in henon  # panne antérieure
+
+
+# --- fermeture d'une station ------------------------------------------------------------------
+#: Manifestation du 11/12/2026 : station Debourg (ligne B) non desservie de 20 h 34 à 22 h 30.
+FERMETURE_DEBOURG = Interruption(
+    ("B",),
+    heure("2026-12-11T20:34"),
+    heure("2026-12-11T22:30"),
+    "Manifestation",
+    stations=frozenset({47}),
+    origine=ANNONCEE,
+    noms_stations=("Debourg",),
+)
+SOIR_DEBOURG = heure("2026-12-11T21:00")
+#: Équipements de Debourg : (type, localisation).
+DEBOURG = {
+    471: ("ASCENSEUR", "direction St-Genis-Laval Hôpital Lyon Sud et accès avenue Jean Jaurès"),
+    472: ("ASCENSEUR", "direction Charpennes et accès avenue Jean Jaurès"),
+    4701: ("ESCALIER", "du quai direction St-Genis-Laval jusqu'à la sortie avenue Jean Jaures"),
+    4702: ("ESCALIER", "du quai direction Charpennes jusqu'à la sortie avenue Jean Jaures"),
+}
+
+
+def _debourg(*codes):
+    return [
+        Alerte(
+            code_equipement=code,
+            type_equipement=DEBOURG[code][0],
+            code_station=47,
+            nom_station="Debourg",
+            equipement=DEBOURG[code][1],
+            cause="Panne",
+            consequence=None,
+            debut_indispo=heure("2026-12-11T00:00"),
+            fin_indispo=heure("2026-12-11T23:00"),
+            date_maj=None,
+        )
+        for code in codes
+    ]
+
+
+def _soiree_debourg():
+    """Comme le 11/12 : 4702 en panne dès 14 h et 472 dès 18 h 30, tous deux datés de minuit
+    comme la fermeture ; 4701 arrêté à 20 h, peu avant l'heure annoncée ; 471 à 21 h."""
+    h = Historique()
+    for instant, codes in (
+        ("2026-12-11T14:00", (4702,)),
+        ("2026-12-11T18:30", (4702, 472)),
+        ("2026-12-11T20:00", (4702, 472, 4701)),
+        ("2026-12-11T21:00", (4702, 472, 4701, 471)),
+    ):
+        appliquer_releve(h, _debourg(*codes), heure(instant))
+        ajouter_collecte(h, heure(instant), 0)
+    return h
+
+
+def test_fermeture_de_station(referentiel, lignes_de):
+    h = _soiree_debourg()
+    comptees, ecartees = separer(h.en_cours, [FERMETURE_DEBOURG], lignes_de, SOIR_DEBOURG)
+    # Vus à partir d'une heure avant la fermeture annoncée : écartés. Avant : des pannes.
+    assert sorted(i.code_equipement for i, _ in ecartees) == [471, 4701]
+    assert sorted(i.code_equipement for i in comptees) == [472, 4702]
+
+    # Pendant la fermeture, la station n'est ni « sans accès » ni « demi-tour ».
+    (etat,) = etats_comptes(comptees, referentiel, {}, [FERMETURE_DEBOURG], SOIR_DEBOURG)
+    assert etat.niveau == GENE
+    assert etat.raisons[0].startswith("Station Debourg non desservie par la ligne B depuis")
+    # Rouverte : le 472, en panne avant la fermeture, oblige à faire demi-tour.
+    apres = heure("2026-12-11T22:45")
+    (etat,) = etats_comptes(comptees, referentiel, {}, [FERMETURE_DEBOURG], apres)
+    assert etat.niveau == DEMI_TOUR
+    # Sans la fermeture, les deux quais sont bloqués.
+    (etat,) = etats_comptes(h.en_cours, referentiel, {}, [], SOIR_DEBOURG)
+    assert etat.niveau == SANS_ACCES
+
+
+def test_fusion_des_fermetures():
+    jean_jaures = replace(FERMETURE_DEBOURG, stations=frozenset({46}), noms_stations=("Place",))
+    troncon = Interruption(
+        ("B",), heure("2026-12-11T20:30"), None, stations=frozenset({45, 46, 47}), origine=DETECTEE
+    )
+    # Des stations différentes se cumulent ; une fermeture ne couvre pas un tronçon plus large.
+    assert fusionner([], [FERMETURE_DEBOURG, jean_jaures], [troncon]) == [
+        FERMETURE_DEBOURG,
+        jean_jaures,
+        troncon,
+    ]
+    # Une grève de toute la ligne les couvre ; une déclaration l'emporte sur l'annonce.
+    greve = Interruption(("B",), heure("2026-12-11T04:30"), heure("2026-12-12T02:30"))
+    assert fusionner([greve], [FERMETURE_DEBOURG], [troncon]) == [greve]
+    declaree = replace(FERMETURE_DEBOURG, debut=heure("2026-12-11T20:00"), origine=DECLAREE)
+    assert fusionner([declaree], [FERMETURE_DEBOURG], []) == [declaree]
+
+
+def test_charger_une_fermeture_declaree(tmp_path):
+    chemin = tmp_path / "stations.toml"
+    chemin.write_text(
+        "[[interruptions]]\n"
+        'lignes = ["B"]\n'
+        "debut = 2026-12-11T20:00:00+01:00\n"
+        "fin = 2026-12-11T22:30:00+01:00\n"
+        'motif = "Manifestation"\n'
+        "stations = [47, 46]\n\n"
+        "[stations.46]\n"
+        'nom = "Place Jean Jaurès"\n'
+        'lignes = ["B"]\n\n'
+        "[stations.47]\n"
+        'nom = "Debourg"\n'
+        'lignes = ["B"]\n',
+        encoding="utf-8",
+    )
+    (fermeture,) = charger(chemin)
+    assert fermeture.stations == {46, 47} and fermeture.origine == DECLAREE
+    assert fermeture.noms_stations == ("Debourg", "Place Jean Jaurès") and fermeture.fermeture
+    assert fermeture.designation == "la fermeture des stations Debourg et Place Jean Jaurès"
+    assert fermeture.libelle(heure("2026-12-11T23:00")).startswith(
+        "Stations Debourg et Place Jean Jaurès non desservies par la ligne B le "
+    )
+
+
+def test_site_avec_fermeture(referentiel, tmp_path):
+    h = _soiree_debourg()
+    lignes = charger_lignes(RACINE / "data" / "stations.toml")
+    generer(h, referentiel, tmp_path, SOIR_DEBOURG, lignes, [FERMETURE_DEBOURG])
+
+    en_cours = (tmp_path / "en-cours.html").read_text(encoding="utf-8").replace("\xa0", " ")
+    section_b = en_cours.split('id="ligne-B"')[1].split('<section class="ligne"')[0]
+    encart, stations = section_b.split('class="interruption-ligne"')[1].split("</details>")
+    assert (
+        "Station Debourg non desservie par la ligne B depuis le vendredi 11 décembre 2026 à "
+        "20 h 34" in encart
+    )
+    assert (
+        "Fermeture annoncée par l'exploitant. Motif annoncé par l'exploitant : manifestation."
+        in encart
+    )
+    assert "2 équipements arrêtés pendant la fermeture" in encart
+    assert "equipements/471.html" in encart and "equipements/4701.html" in encart
+    # Les pannes antérieures restent listées dans la section de la station.
+    assert "equipements/472.html" in stations and "equipements/4702.html" in stations
+
+    accueil = (tmp_path / "index.html").read_text(encoding="utf-8")
+    sans_acces = accueil.split('id="titre-sans-acces"')[1].split("</section>")[0]
+    demi_tour = accueil.split('id="titre-demi-tour"')[1].split("</section>")[0]
+    assert "Debourg" not in sans_acces and "Debourg" not in demi_tour
+
+    page = (tmp_path / "equipements" / "471.html").read_text(encoding="utf-8")
+    assert "Arrêté pendant la fermeture de la station Debourg" in page
+    assert "fermeture de la station" not in (tmp_path / "equipements" / "472.html").read_text(
+        encoding="utf-8"
+    )

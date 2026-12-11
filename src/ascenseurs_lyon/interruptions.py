@@ -12,11 +12,15 @@ fermés. Les interruptions ont trois origines, par ordre de priorité (``fusionn
        debut = 2026-11-05T16:35:00+01:00
        fin = 2027-03-31          # facultative
        motif = "Travaux"
+       stations = [47]           # facultatif : fermeture de ces stations seulement
 
 2. **annoncées** par l'exploitant dans le jeu « Alertes trafic » (``trafic.py``), quand l'alerte
-   dit que la ligne entière ne circule pas ;
+   dit que la ligne entière ne circule pas, ou qu'une station n'est plus desservie ;
 3. **détectées** dans le flux des ascenseurs (``detection.py``) : beaucoup d'équipements d'une
    ligne fermés en même temps. L'interruption se limite alors aux stations touchées.
+
+Une interruption déclarée ou annoncée limitée à des stations est une **fermeture de station**
+(manifestation, incident) : ``fermeture``.
 
 Un épisode est **écarté** (ni compté, ni pris en compte pour les stations sans accès) quand :
 - toutes les lignes de l'équipement sont interrompues (à Hôtel de Ville, un ascenseur qui
@@ -24,7 +28,8 @@ Un épisode est **écarté** (ni compté, ni pris en compte pour les stations sa
   d'une grève qui arrête les lignes A et B, un ascenseur de Charpennes (A et B) est écarté ;
 - l'épisode a commencé pendant l'interruption (une panne antérieure reste une panne), et
   l'équipement a été vu hors service avant sa fin (un équipement apparu après la reprise
-  est en panne, même si l'exploitant date le début au matin).
+  est en panne, même si l'exploitant date le début au matin). Pour une fermeture de station
+  ou un arrêt détecté, seule compte la première observation (``pendant``).
 
 Un épisode écarté encore en cours 48 h après la fin déclarée redevient une panne, comptée à
 partir de la fin de l'interruption (``tronquer``).
@@ -50,6 +55,9 @@ from .stations import GENE, ORDRE_NIVEAUX, EtatStation, etats_stations, normalis
 
 #: L'exploitant date souvent le début d'une fermeture à minuit, avant l'heure réelle.
 MARGE_DEBUT = timedelta(days=1)
+#: Fermeture de station : les équipements arrêtés peu avant l'heure annoncée en font partie
+#: (l'arrêt des équipements et l'annonce ne sont pas synchronisés). Plus tôt, c'est une panne.
+MARGE_FERMETURE = timedelta(hours=1)
 
 #: Origines d'une interruption, de la plus sûre à la moins sûre.
 DECLAREE = "declaree"  # stations.toml
@@ -71,6 +79,8 @@ class Interruption:
     #: Arrêt détecté : équipements fermés en même temps, et dernière collecte où ils l'étaient.
     nb_equipements: int = 0
     constate_jusqu_a: datetime | None = None
+    #: Fermeture de station : noms des stations fermées, pour l'affichage.
+    noms_stations: tuple[str, ...] = ()
 
     def comprend(self, declaree: Interruption) -> bool:
         """Vrai si ``declaree`` est cette interruption, ou l'une de celles qu'elle cumule."""
@@ -87,6 +97,33 @@ class Interruption:
     def detectee(self) -> bool:
         """Vrai si l'interruption, ou l'une de celles qu'elle cumule, a été détectée."""
         return any(p.origine == DETECTEE for p in self.parties or (self,))
+
+    @property
+    def fermeture(self) -> bool:
+        """Fermeture de station(s) déclarée ou annoncée (pas un tronçon détecté), ou cumul
+        qui en comprend une."""
+        return any(p.stations and p.origine != DETECTEE for p in self.parties or (self,))
+
+    @property
+    def designation(self) -> str:
+        """« l'interruption de la ligne C », « la fermeture de la station Debourg »."""
+        if self.parties and self.fermeture:
+            return " et ".join(dict.fromkeys(p.designation for p in self.parties))
+        if self.fermeture:
+            return "la fermeture " + self._des_stations
+        return f"l'interruption {self.de_lignes}"
+
+    @property
+    def _noms(self) -> list[str]:
+        return list(self.noms_stations) or [f"n°{code}" for code in sorted(self.stations)]
+
+    @property
+    def _des_stations(self) -> str:
+        """« de la station Debourg », « des stations Debourg et Jean Macé »."""
+        noms = self._noms
+        if len(noms) == 1:
+            return f"de la station {noms[0]}"
+        return "des stations " + ", ".join(noms[:-1]) + " et " + noms[-1]
 
     @property
     def retour_compte(self) -> datetime | None:
@@ -106,8 +143,9 @@ class Interruption:
         return ("de la " if len(self.lignes) == 1 else "des ") + self.nom_lignes
 
     def libelle(self, maintenant: datetime | None = None) -> str:
-        """« Ligne C interrompue depuis le … jusqu'au … », ou « … du … au … » une fois
-        l'interruption terminée à ``maintenant``."""
+        """« Ligne C interrompue depuis le … jusqu'au … », « Station Debourg non desservie par
+        la ligne B depuis le … », ou « … du … au … » une fois l'interruption terminée à
+        ``maintenant``."""
         from .site import date_longue  # import tardif : site importe ce module
 
         if self.parties:
@@ -115,9 +153,19 @@ class Interruption:
             return " ; ".join([textes[0]] + [t[0].lower() + t[1:] for t in textes[1:]])
         if self.origine == DETECTEE:
             return self._libelle_detection(maintenant)
-        accord = "interrompue" if len(self.lignes) == 1 else "interrompues"
-        nom = self.nom_lignes
-        texte = f"{nom[0].upper()}{nom[1:]} {accord}"
+        if self.fermeture:
+            noms = self._noms
+            stations = noms[0] if len(noms) == 1 else ", ".join(noms[:-1]) + " et " + noms[-1]
+            par = "par la" if len(self.lignes) == 1 else "par les"
+            texte = (
+                f"Station {stations} non desservie {par} {self.nom_lignes}"
+                if len(noms) == 1
+                else f"Stations {stations} non desservies {par} {self.nom_lignes}"
+            )
+        else:
+            accord = "interrompue" if len(self.lignes) == 1 else "interrompues"
+            nom = self.nom_lignes
+            texte = f"{nom[0].upper()}{nom[1:]} {accord}"
         if self.fin is not None and maintenant is not None and self.fin <= maintenant:
             debut, fin = date_longue(self.debut), date_longue(self.fin)
             if self.debut.date() == self.fin.date() and " à " in debut and " à " in fin:
@@ -172,15 +220,27 @@ def charger(chemin: Path) -> list[Interruption]:
     if not chemin.exists():
         return []
     contenu = tomllib.loads(chemin.read_text(encoding="utf-8"))
+    referentiel = contenu.get("stations") or {}
     interruptions = []
     for valeurs in contenu.get("interruptions") or []:
         lignes = valeurs.get("lignes") or [valeurs["ligne"]]
+        # Fermeture de station : codes des sections [stations.N].
+        stations = frozenset(int(code) for code in valeurs.get("stations") or [])
+        noms = sorted(
+            (
+                str((referentiel.get(str(code)) or {}).get("nom") or f"n°{code}")
+                for code in stations
+            ),
+            key=normaliser,
+        )
         interruptions.append(
             Interruption(
                 lignes=tuple(str(ligne) for ligne in lignes),
                 debut=_instant(valeurs["debut"]),
                 fin=_instant(valeurs.get("fin")),
                 motif=valeurs.get("motif", ""),
+                stations=stations,
+                noms_stations=tuple(noms),
             )
         )
     return interruptions
@@ -203,20 +263,30 @@ def _chevauchent(a: Interruption, b: Interruption) -> bool:
     return (a.fin is None or b.debut < a.fin) and (b.fin is None or a.debut < b.fin)
 
 
+def _couvre(autre: Interruption, interruption: Interruption) -> bool:
+    """``autre`` rend-elle ``interruption`` inutile : même ligne, même période, et toutes ses
+    stations ? Une fermeture de station ne couvre pas un tronçon plus large."""
+    if not (set(interruption.lignes) & set(autre.lignes) and _chevauchent(interruption, autre)):
+        return False
+    return (
+        not autre.stations
+        or bool(interruption.stations)
+        and interruption.stations <= autre.stations
+    )
+
+
 def fusionner(
     declarees: list[Interruption],
     annoncees: list[Interruption],
     detectees: list[Interruption],
 ) -> list[Interruption]:
-    """Réunit les trois sources. Sur une même ligne et une même période, une déclaration
-    l'emporte sur une alerte de l'exploitant, et une alerte sur une détection."""
+    """Réunit les trois sources. Sur une même ligne, une même période et les mêmes stations,
+    une déclaration l'emporte sur une alerte de l'exploitant, et une alerte sur une
+    détection. Des fermetures de stations différentes se cumulent."""
     retenues = list(declarees)
     for candidates in (annoncees, detectees):
         for interruption in candidates:
-            if not any(
-                set(interruption.lignes) & set(autre.lignes) and _chevauchent(interruption, autre)
-                for autre in retenues
-            ):
+            if not any(_couvre(autre, interruption) for autre in retenues):
                 retenues.append(interruption)
     return retenues
 
@@ -226,15 +296,20 @@ def toutes(
     historique: Historique,
     lignes_de: LignesDe,
     alertes: Iterable = (),
+    referentiel: Mapping | None = None,
 ) -> list[Interruption]:
     """Interruptions déclarées (``chemin`` : ``stations.toml``), annoncées dans ``alertes``
-    (``trafic.AlerteTrafic``) et détectées dans ``historique``."""
+    (``trafic.AlerteTrafic``) et détectées dans ``historique``.
+
+    ``referentiel`` (code -> ``StationRef``) sert à retrouver une station fermée annoncée ;
+    sans lui, seules les lignes entières arrêtées sont lues dans les alertes.
+    """
     from . import detection, trafic  # import tardif : ces modules importent celui-ci
 
     alertes = list(alertes)
     # Une ligne sans ascenseur ni escalier connu (tramway T7…) n'a rien à écarter.
     suivies = {ligne for i in historique.indisponibilites for ligne in lignes_de(i)}
-    annoncees = [i for i in trafic.interruptions(alertes) if set(i.lignes) <= suivies]
+    annoncees = [i for i in trafic.interruptions(alertes, referentiel) if set(i.lignes) <= suivies]
     detectees = trafic.motiver(
         detection.detecter(historique, lignes_de, charger_ignorees(chemin)), alertes
     )
@@ -251,6 +326,11 @@ def concerne(lignes_equipement: Iterable[str], interruption: Interruption) -> bo
 def pendant(indispo: Indisponibilite, interruption: Interruption) -> bool:
     """L'épisode a-t-il commencé pendant l'interruption ?"""
     fin = interruption.fin
+    if interruption.fermeture:
+        # Station fermée quelques heures : une panne signalée plus tôt dans la journée reste une
+        # panne, même si l'exploitant date son début à minuit comme la fermeture.
+        vu = indispo.premiere_observation
+        return interruption.debut - MARGE_FERMETURE <= vu and (fin is None or vu <= fin)
     if interruption.origine == DETECTEE:
         # Les heures d'un arrêt détecté sont celles des collectes : la première observation
         # suffit (une panne vue avant le début reste une panne).
@@ -381,8 +461,8 @@ def alertes_reouverture(
         if interruption.fin <= instant <= interruption.retour_compte:
             messages.append(
                 f"Équipement n°{indispo.code_equipement} ({indispo.nom_station}) toujours "
-                f"hors service après la fin annoncée de l'interruption "
-                f"{interruption.de_lignes} : il sera compté comme une panne à partir du "
+                f"hors service après la fin annoncée de {interruption.designation} : "
+                "il sera compté comme une panne à partir du "
                 f"{date_longue(interruption.retour_compte)}. Si l'interruption est prolongée, "
                 "modifier sa date de fin dans stations.toml."
             )

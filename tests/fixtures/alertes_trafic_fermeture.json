@@ -1,0 +1,46 @@
+{
+ "values": [
+  {
+   "cause": "manifestation",
+   "debut": "2026-12-11 20:34:00",
+   "fin": "2026-12-11 22:30:00",
+   "ligne_cli": "B",
+   "ligne_com": "B",
+   "listeobjet": "B",
+   "message": "La station Debourg dans les deux sens de circulation n'est plus desservie. La reprise de la circulation est estimée à 22h30. Une manifestation est en cours .",
+   "mode": "Métro",
+   "titre": "Station Debourg non desservie - 11/12",
+   "type": "Perturbation",
+   "typeobjet": "line",
+   "typeseverite": "SIGNIFICANT_DELAYS"
+  },
+  {
+   "cause": "acte de malveillance",
+   "debut": "2026-12-11 20:29:00",
+   "fin": "2026-12-11 23:00:00",
+   "ligne_cli": "T1",
+   "ligne_com": "T1",
+   "listeobjet": "T1",
+   "message": "La ligne T1 circule uniquement de IUT Feyssine à Halle Tony Garnier. Les stations de Debourg à ENS Lyon ne sont plus desservies. La reprise de la circulation est estimée à 23h. Un acte de malveillance a eu lieu.",
+   "mode": "Tramway",
+   "titre": "Terminus Halle Tony Garnier - 11/12",
+   "type": "Perturbation",
+   "typeobjet": "line",
+   "typeseverite": "SIGNIFICANT_DELAYS"
+  },
+  {
+   "cause": "acte de malveillance",
+   "debut": "2026-12-11 20:34:00",
+   "fin": "2026-12-11 23:00:00",
+   "ligne_cli": "T6",
+   "ligne_com": "T6",
+   "listeobjet": "T6",
+   "message": "La ligne T6 circule uniquement de La Doua - Gaston Berger à Beauvisage CISL. Les stations de Debourg à Beauvisage - Pressensé ne sont plus desservies. La reprise de la circulation est estimée à 23h. Un acte de malveillance a eu lieu.",
+   "mode": "Tramway",
+   "titre": "Terminus Beauvisage CISL - 11/12",
+   "type": "Perturbation",
+   "typeobjet": "line",
+   "typeseverite": "SIGNIFICANT_DELAYS"
+  }
+ ]
+}

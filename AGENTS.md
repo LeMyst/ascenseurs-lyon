@@ -43,9 +43,9 @@ ascenseurs et alertes trafic). Avec `--fichier`, les alertes trafic ne sont rele
   Résultat dans `data/stations_auto.json` (généré). `stations.toml` reste prioritaire, et les
   noms affichés n'en viennent jamais (le jeu contient des noms commerciaux). Un échec du
   téléchargement n'arrête pas la collecte ; `--sans-arrets` le désactive.
-- `interruptions.py` : lignes arrêtées, de trois origines réunies par `toutes` / `fusionner`
-  (déclarées dans `stations.toml`, annoncées, détectées) ; écarte à la lecture les équipements
-  fermés pendant l'arrêt (collecte, site, statistiques). `indisponibilites.json` n'est pas
+- `interruptions.py` : lignes arrêtées et stations fermées, de trois origines réunies par
+  `toutes` / `fusionner` (déclarées dans `stations.toml`, annoncées, détectées) ; écarte à la
+  lecture les équipements fermés pendant l'arrêt (collecte, site, statistiques). `indisponibilites.json` n'est pas
   modifié. `recompter-collectes` (sous-commande ponctuelle) applique une interruption ou un
   détour nouvellement déclarés aux lignes déjà écrites de `collectes.csv`, avec les
   équipements de chaque relevé relus dans l'historique git (`historique.releves_enregistres`).
@@ -54,7 +54,8 @@ ascenseurs et alertes trafic). Avec `--fichier`, les alertes trafic ne sont rele
   `stations.toml` et gardé dans `data/alertes_trafic.json` (généré : clé ligne + cause + début
   + titre, fins successives, disparition). Un échec n'arrête pas la collecte. Cause, titre et
   message contiennent des marques (« match Groupama Stadium ») : seul `motif_neutre` (liste
-  fermée) est affiché.
+  fermée) est affiché. Y sont lues les lignes arrêtées (`est_arret_complet`) et les stations
+  fermées (`stations_fermees`, avec le référentiel pour retrouver la station par son nom).
 - `detection.py` : arrêts déduits des fermetures en bloc dans l'historique, recalculés à
   chaque lecture (rien n'est enregistré).
 - `stats.py` : statistiques. `site.py` : génération Jinja2 (`gabarits/`, `statique/`),
@@ -65,8 +66,9 @@ ascenseurs et alertes trafic). Avec `--fichier`, les alertes trafic ne sont rele
   repoussées, nombre de pannes par ligne) et renvoie au détail. Les interruptions de ligne n'y
   figurent pas : ce n'est pas le sujet du site. « Pannes en cours » (`en-cours.html`) a la
   fiche de chaque équipement par ligne (ancres `ligne-X`, `station-X`) et le tableau complet
-  des remises repoussées ; une interruption s'affiche en tête de la section de sa ligne, avec
-  ses équipements fermés (la ligne a sa section même sans autre panne). Une information
+  des remises repoussées ; une interruption (ou une fermeture de station) s'affiche en tête de
+  la section de sa ligne, avec ses équipements fermés (la ligne a sa section même sans autre
+  panne). Une information
   retirée de l'accueil doit rester sur une autre page.
 - `data/` : `indisponibilites.json` (source de vérité de l'historique), `stations_auto.json`, `collectes.csv`,
   `dernier_releve.json`, `alertes_trafic.json`, `stations.toml` (lignes, couleurs, stations,
@@ -136,15 +138,25 @@ ascenseurs et alertes trafic). Avec `--fichier`, les alertes trafic ne sont rele
   Sur un quai central (`quai_unique`, `quai_central` : Bellecour D, Valmy, Charpennes B), on
   fait demi-tour sans ascenseur. Métro seulement, jamais d'itinéraire proposé par le site.
 - **Interruptions de ligne** (ligne C du 05/11/2026 au 31/03/2027, maintenance des
-  funiculaires, mouvement social du 05/12/2026 sur A, B, D, F1 et F2). Trois origines ; sur
-  une même ligne et des périodes qui se chevauchent, la première l'emporte :
-  1. **déclarée** dans `stations.toml` (procédure plus bas) ;
+  funiculaires, mouvement social du 05/12/2026 sur A, B, D, F1 et F2) et **fermetures de
+  station** (Debourg, manifestation du 11/12/2026). Trois origines ; sur une même ligne, des
+  périodes qui se chevauchent et les mêmes stations, la première l'emporte (des fermetures de
+  stations différentes se cumulent ; une fermeture ne couvre pas un tronçon détecté) :
+  1. **déclarée** dans `stations.toml` (procédure plus bas) ; `stations = [47]` en fait une
+     fermeture de ces stations ;
   2. **annoncée** : alerte trafic sur toute la ligne (`typeobjet = line`) dont le titre ou la
      première phrase dit qu'elle ne circule pas (« ne circule pas », « ne circulera pas »,
      « interrompu », « aucun métro »), sans « uniquement », « entre … et … », « partiel » ni
      « 1 métro sur N ». La D des travaux de modernisation (« circule uniquement de Gare de
      Vaise à Vieux-Lyon » les lundis et mardis soir) n'en est pas une. Ligne sans équipement
-     connu (T7) : ignorée ;
+     connu (T7) : ignorée.
+     Ou alerte dont le titre ou la première phrase dit qu'une station n'est pas desservie
+     (« Station Debourg non desservie », « est fermée », « ne s'arrêtent pas à la station… ») :
+     fermeture de cette station, retrouvée par son nom parmi les stations de la ligne de
+     l'alerte (`trafic.stations_fermees`). Seulement une station entière, dans les deux sens :
+     ni « stations » au pluriel (tronçon), ni « entre X et Y », ni direction, sens, accès ou
+     équipement, ni nom inconnu du référentiel. Sinon, la collecte affiche « Fermeture de
+     station annoncée … mais pas reconnue » : la déclarer si des équipements sont fermés ;
   3. **détectée** (fermeture en bloc) : la *grappe* d'une ligne est le plus grand groupe de
      ses équipements apparus à une même collecte avec les mêmes dates annoncées (premier
      début, première fin). Arrêt si elle atteint `min(15, max(4, équipements connus // 4))`
@@ -164,12 +176,18 @@ ascenseurs et alertes trafic). Avec `--fichier`, les alertes trafic ne sont rele
   interrompues (Hôtel de Ville A + C reste compté quand seule C est arrêtée) et s'il a commencé
   pendant l'interruption (à un jour près ; une panne antérieure, comme le 582 à Hénon, reste
   comptée ; un équipement vu pour la première fois après la fin est compté, même daté de
-  minuit). Plusieurs interruptions se cumulent pour un équipement de correspondance
+  minuit). Pour une fermeture de station, pas de marge d'un jour : écarté seulement s'il est vu
+  pour la première fois entre 1 h avant le début (`MARGE_FERMETURE` : l'arrêt des équipements
+  et l'annonce ne sont pas synchronisés) et la fin. Le 11/12, le 471 (vu à 21 h) est écarté ; le
+  472 (18 h 30) et l'escalier 4702 (14 h), datés de minuit comme la fermeture mais à la fin
+  annoncée repoussée de 30 min à chaque collecte, restent des pannes.
+  Plusieurs interruptions se cumulent pour un équipement de correspondance
   (Charpennes A + B le 05/12) : l'écart dure jusqu'à la première reprise.
   Encore en cours 48 h après la fin déclarée (ou détectée) : de nouveau compté, à partir de
   cette fin ; seule une déclaration donne le message « toujours hors service après la fin
   annoncée » à la collecte. Une
-  station dont toutes les lignes sont interrompues n'est ni « sans accès » ni « demi-tour ».
+  station dont toutes les lignes sont interrompues, ou fermée, n'est ni « sans accès » ni
+  « demi-tour » tant que dure l'arrêt.
   Un équipement dont la ligne est inconnue (« ? ») n'est jamais écarté.
 - Compatibilité : `indisponibilites.json` doit rester relisible. Tout nouveau champ doit avoir
   une valeur par défaut au chargement (voir `debuts`). Ne jamais le modifier à la main.
@@ -223,12 +241,14 @@ métier » ; l'écart est calculé à la lecture, donc retirer une déclaration 
 chiffres.
 
 La plupart des arrêts sont maintenant reconnus sans déclaration : alerte trafic « la ligne ne
-circule pas », ou fermeture en bloc (la collecte affiche « Arrêt détecté : ligne B,
-46 équipements fermés en même temps… »). Déclarer encore :
+circule pas » ou « station X non desservie » (la collecte affiche « Fermeture de station
+annoncée : Debourg, ligne B (manifestation) »), ou fermeture en bloc (« Arrêt détecté :
+ligne B, 46 équipements fermés en même temps… »). Déclarer encore :
 
 - pour donner les heures exactes et le motif d'un arrêt connu à l'avance (grève annoncée) ou
   d'un arrêt détecté sans motif ;
-- pour un arrêt que ni l'une ni l'autre ne voit (fermeture limitée à quelques stations).
+- pour un arrêt qu'aucune ne voit, en particulier une fermeture de station annoncée mais
+  « pas reconnue » (tronçon, nom écrit autrement) : `stations = [...]` (voir plus bas).
 
 Une fausse détection (pannes sans rapport, apparues ensemble par hasard) se retire dans
 `stations.toml`, avec l'instant de la collecte affiché par le message :
@@ -289,6 +309,20 @@ motif = "Mouvement social"
   (heure d'été à partir du 28/03/2027). Une date seule (`2027-03-31`) vaut minuit, heure de
   Lyon.
 - `fin` est facultative (arrêt sans date de reprise) ; la renseigner dès qu'elle est connue.
+- `stations` est facultative : codes des sections `[stations.N]` fermées, quand la ligne
+  circule mais ne s'y arrête pas (manifestation). Seuls les équipements vus hors service pour
+  la première fois à partir d'une heure avant `debut` sont écartés : avancer `debut` pour
+  écarter un équipement arrêté plus tôt pour la même raison.
+
+  ```toml
+  # Manifestation du 11/12/2026 : station Debourg non desservie de 20 h 34 à 22 h 30.
+  [[interruptions]]
+  lignes = ["B"]
+  stations = [47]
+  debut = 2026-12-11T20:34:00+01:00
+  fin = 2026-12-11T22:30:00+01:00
+  motif = "Manifestation"
+  ```
 - Ne jamais supprimer une déclaration passée : les pages et les statistiques en ont besoin pour
   continuer à écarter les fermetures de cette période.
 
@@ -350,6 +384,8 @@ uv run python -m ascenseurs_lyon --maintenant 2026-12-08T10:00 generer
 - `b471e57` : grève du 8 décembre 2026, déclarée la veille (seul `stations.toml` change).
 - Détection automatique et alertes trafic : arrêts de D les soirs de travaux (30/11, 01/12)
   et de A et B le 07/12 à midi, retirés des collectes déjà écrites.
+- Fermeture de station annoncée : Debourg (ligne B), manifestation du 11/12 au soir, lue dans
+  les alertes trafic sans déclaration.
 
 ## Reste à faire
 
