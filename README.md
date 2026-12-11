@@ -1,5 +1,7 @@
 # Ascenseurs en panne à Lyon
 
+[![On GitHub's Eye View](https://img.shields.io/badge/on-GitHub's_Eye_View-39d0ff)](https://johnnythetank.github.io/githubs-eye-view/#layers=lyon-elevator-outages)
+
 Site statique (GitHub Pages) qui garde la mémoire des pannes d'ascenseurs et d'escaliers
 mécaniques du métro, des funiculaires et du tramway lyonnais :
 
