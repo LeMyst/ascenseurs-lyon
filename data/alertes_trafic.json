@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-12T15:30+01:00",
+   "derniere_observation": "2026-12-12T16:00+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-12T15:30+01:00",
+   "derniere_observation": "2026-12-12T16:00+01:00",
    "disparue_le": null
   },
   {
@@ -60,7 +60,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-12T15:30+01:00",
+   "derniere_observation": "2026-12-12T16:00+01:00",
    "disparue_le": null
   },
   {
@@ -80,7 +80,7 @@
    "typeobjet": "line",
    "listeobjet": "T5",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-12T15:30+01:00",
+   "derniere_observation": "2026-12-12T16:00+01:00",
    "disparue_le": null
   },
   {
@@ -242,6 +242,26 @@
    "premiere_observation": "2026-12-11T23:00+01:00",
    "derniere_observation": "2026-12-11T23:00+01:00",
    "disparue_le": "2026-12-11T23:30+01:00"
+  },
+  {
+   "ligne": "T6",
+   "mode": "Tramway",
+   "type": "Perturbation",
+   "cause": "malaise voyageur",
+   "debut": "2026-12-12T15:40+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-12T16:05+01:00",
+     "observee_le": "2026-12-12T16:00+01:00"
+    }
+   ],
+   "titre": "Reprise de la circulation",
+   "message": "La circulation reprend progressivement sur l'ensemble de l'itinéraire. Le trafic reste irrégulier.",
+   "typeobjet": "line",
+   "listeobjet": "T6",
+   "premiere_observation": "2026-12-12T16:00+01:00",
+   "derniere_observation": "2026-12-12T16:00+01:00",
+   "disparue_le": null
   }
  ]
 }
