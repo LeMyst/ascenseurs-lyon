@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-12T18:30+01:00",
+   "derniere_observation": "2026-12-12T19:00+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-12T18:30+01:00",
+   "derniere_observation": "2026-12-12T19:00+01:00",
    "disparue_le": null
   },
   {
@@ -60,7 +60,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-12T18:30+01:00",
+   "derniere_observation": "2026-12-12T19:00+01:00",
    "disparue_le": null
   },
   {
@@ -80,7 +80,7 @@
    "typeobjet": "line",
    "listeobjet": "T5",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-12T18:30+01:00",
+   "derniere_observation": "2026-12-12T19:00+01:00",
    "disparue_le": null
   },
   {
@@ -262,6 +262,26 @@
    "premiere_observation": "2026-12-12T16:00+01:00",
    "derniere_observation": "2026-12-12T16:00+01:00",
    "disparue_le": "2026-12-12T16:30+01:00"
+  },
+  {
+   "ligne": "T7",
+   "mode": "Tramway",
+   "type": "Perturbation",
+   "cause": "match Groupama Stadium",
+   "debut": "2026-12-13T18:30+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-14T01:30+01:00",
+     "observee_le": "2026-12-12T19:00+01:00"
+    }
+   ],
+   "titre": "Ne circulera pas - 13/12",
+   "message": "La ligne T7 ne circulera pas afin de laisser sa place aux Navettes Tramway qui desserviront le Groupama Stadium où aura lieu le match OL / OM. Les derniers départs auront lieu à : de Vaulx-en-Velin la Soie : 18h15 de Décines OL Vallée : 18h31La circulation de la ligne reprendra le lendemain.",
+   "typeobjet": "line",
+   "listeobjet": "T7",
+   "premiere_observation": "2026-12-12T19:00+01:00",
+   "derniere_observation": "2026-12-12T19:00+01:00",
+   "disparue_le": null
   }
  ]
 }
