@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-12T20:00+01:00",
+   "derniere_observation": "2026-12-12T20:30+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-12T20:00+01:00",
+   "derniere_observation": "2026-12-12T20:30+01:00",
    "disparue_le": null
   },
   {
@@ -60,7 +60,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-12T20:00+01:00",
+   "derniere_observation": "2026-12-12T20:30+01:00",
    "disparue_le": null
   },
   {
@@ -80,7 +80,7 @@
    "typeobjet": "line",
    "listeobjet": "T5",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-12T20:00+01:00",
+   "derniere_observation": "2026-12-12T20:30+01:00",
    "disparue_le": null
   },
   {
@@ -280,7 +280,227 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-12T19:00+01:00",
-   "derniere_observation": "2026-12-12T20:00+01:00",
+   "derniere_observation": "2026-12-12T20:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "A",
+   "mode": "Métro",
+   "type": "Perturbation majeure",
+   "cause": "mouvement social",
+   "debut": "2026-12-14T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-14T06:00+01:00",
+     "observee_le": "2026-12-12T20:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 14/12",
+   "message": "La ligne A ne circulera qu'à partir de 06h du matin.",
+   "typeobjet": "line",
+   "listeobjet": "A",
+   "premiere_observation": "2026-12-12T20:30+01:00",
+   "derniere_observation": "2026-12-12T20:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "B",
+   "mode": "Métro",
+   "type": "Perturbation majeure",
+   "cause": "mouvement social",
+   "debut": "2026-12-14T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-14T06:00+01:00",
+     "observee_le": "2026-12-12T20:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 14/12",
+   "message": "La ligne B ne circulera qu'à partir de 06h du matin. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "B",
+   "premiere_observation": "2026-12-12T20:30+01:00",
+   "derniere_observation": "2026-12-12T20:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "D",
+   "mode": "Métro",
+   "type": "Perturbation majeure",
+   "cause": "mouvement social",
+   "debut": "2026-12-14T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-14T06:00+01:00",
+     "observee_le": "2026-12-12T20:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 14/12",
+   "message": "La ligne D ne circulera qu'à partir de 6h du matin. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "D",
+   "premiere_observation": "2026-12-12T20:30+01:00",
+   "derniere_observation": "2026-12-12T20:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "F1",
+   "mode": "Funiculaire",
+   "type": "Perturbation majeure",
+   "cause": "mouvement social",
+   "debut": "2026-12-14T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-14T06:00+01:00",
+     "observee_le": "2026-12-12T20:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 14/12",
+   "message": "La ligne F1 ne circulera qu'à partir de 6h du matin. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "F1",
+   "premiere_observation": "2026-12-12T20:30+01:00",
+   "derniere_observation": "2026-12-12T20:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "F2",
+   "mode": "Funiculaire",
+   "type": "Perturbation majeure",
+   "cause": "mouvement social",
+   "debut": "2026-12-14T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-14T06:00+01:00",
+     "observee_le": "2026-12-12T20:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 14/12",
+   "message": "La ligne F2 ne circulera qu'à partir de 6h du matin. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "F2",
+   "premiere_observation": "2026-12-12T20:30+01:00",
+   "derniere_observation": "2026-12-12T20:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "B",
+   "mode": "Métro",
+   "type": "Perturbation majeure",
+   "cause": "mouvement social",
+   "debut": "2026-12-14T12:50+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-14T14:00+01:00",
+     "observee_le": "2026-12-12T20:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 14/12",
+   "message": "Lundi 14 décembre, la ligne B ne circulera pas de 12h50 à 14h.",
+   "typeobjet": "line",
+   "listeobjet": "B",
+   "premiere_observation": "2026-12-12T20:30+01:00",
+   "derniere_observation": "2026-12-12T20:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "A",
+   "mode": "Métro",
+   "type": "Perturbation majeure",
+   "cause": "mouvement social",
+   "debut": "2026-12-14T20:45+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-14T22:00+01:00",
+     "observee_le": "2026-12-12T20:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 14/12",
+   "message": "La ligne A ne circulera pas de 20h45 à 22h. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "A",
+   "premiere_observation": "2026-12-12T20:30+01:00",
+   "derniere_observation": "2026-12-12T20:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "B",
+   "mode": "Métro",
+   "type": "Perturbation majeure",
+   "cause": "mouvement social",
+   "debut": "2026-12-14T20:50+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-14T22:00+01:00",
+     "observee_le": "2026-12-12T20:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 14/12",
+   "message": "Lundi 14 décembre, la ligne B ne circulera pas de 20h50 à 22h.",
+   "typeobjet": "line",
+   "listeobjet": "B",
+   "premiere_observation": "2026-12-12T20:30+01:00",
+   "derniere_observation": "2026-12-12T20:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "D",
+   "mode": "Métro",
+   "type": "Perturbation majeure",
+   "cause": "mouvement social",
+   "debut": "2026-12-14T20:50+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-14T22:00+01:00",
+     "observee_le": "2026-12-12T20:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 14/12",
+   "message": "La ligne D ne circulera pas de 20h50 à 22h. A partir de 22h, la ligne circulera uniquement de Gare de Vaise à Vieux-Lyon dans le cadre des travaux de modernisation de la ligne. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "D",
+   "premiere_observation": "2026-12-12T20:30+01:00",
+   "derniere_observation": "2026-12-12T20:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "F1",
+   "mode": "Funiculaire",
+   "type": "Perturbation majeure",
+   "cause": "mouvement social",
+   "debut": "2026-12-14T21:00+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-14T22:00+01:00",
+     "observee_le": "2026-12-12T20:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 14/12",
+   "message": "La ligne F1 ne circulera pas de 21h à 22h. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "F1",
+   "premiere_observation": "2026-12-12T20:30+01:00",
+   "derniere_observation": "2026-12-12T20:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "F2",
+   "mode": "Funiculaire",
+   "type": "Perturbation majeure",
+   "cause": "mouvement social",
+   "debut": "2026-12-14T21:00+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-14T22:00+01:00",
+     "observee_le": "2026-12-12T20:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 14/12",
+   "message": "La ligne F2 ne circulera pas de 21h à 22h. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "F2",
+   "premiere_observation": "2026-12-12T20:30+01:00",
+   "derniere_observation": "2026-12-12T20:30+01:00",
    "disparue_le": null
   }
  ]
