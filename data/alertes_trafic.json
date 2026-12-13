@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-13T15:00+01:00",
+   "derniere_observation": "2026-12-13T15:30+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-13T15:00+01:00",
+   "derniere_observation": "2026-12-13T15:30+01:00",
    "disparue_le": null
   },
   {
@@ -60,7 +60,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-13T15:00+01:00",
+   "derniere_observation": "2026-12-13T15:30+01:00",
    "disparue_le": null
   },
   {
@@ -304,6 +304,26 @@
    "disparue_le": "2026-12-13T09:30+01:00"
   },
   {
+   "ligne": "T6",
+   "mode": "Tramway",
+   "type": "Perturbation",
+   "cause": "intervention Police",
+   "debut": "2026-12-13T14:53+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-13T17:00+01:00",
+     "observee_le": "2026-12-13T15:30+01:00"
+    }
+   ],
+   "titre": "Terminus Beauvisage CISL - 13/12",
+   "message": "La ligne T6 circule uniquement de La Doua - Gaston Berger à Beauvisage CISL. Les stations de Debourg à Beauvisage - Pressensé ne sont plus desservies. La reprise de la circulation est estimée à 17h. Une intervention Police est en cours .",
+   "typeobjet": "line",
+   "listeobjet": "T6",
+   "premiere_observation": "2026-12-13T15:30+01:00",
+   "derniere_observation": "2026-12-13T15:30+01:00",
+   "disparue_le": null
+  },
+  {
    "ligne": "T7",
    "mode": "Tramway",
    "type": "Perturbation",
@@ -320,7 +340,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-12T19:00+01:00",
-   "derniere_observation": "2026-12-13T15:00+01:00",
+   "derniere_observation": "2026-12-13T15:30+01:00",
    "disparue_le": null
   },
   {
@@ -340,7 +360,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-12T20:30+01:00",
-   "derniere_observation": "2026-12-13T15:00+01:00",
+   "derniere_observation": "2026-12-13T15:30+01:00",
    "disparue_le": null
   },
   {
@@ -360,7 +380,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-12T20:30+01:00",
-   "derniere_observation": "2026-12-13T15:00+01:00",
+   "derniere_observation": "2026-12-13T15:30+01:00",
    "disparue_le": null
   },
   {
@@ -380,7 +400,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-12T20:30+01:00",
-   "derniere_observation": "2026-12-13T15:00+01:00",
+   "derniere_observation": "2026-12-13T15:30+01:00",
    "disparue_le": null
   },
   {
@@ -400,7 +420,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-12T20:30+01:00",
-   "derniere_observation": "2026-12-13T15:00+01:00",
+   "derniere_observation": "2026-12-13T15:30+01:00",
    "disparue_le": null
   },
   {
@@ -420,7 +440,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-12T20:30+01:00",
-   "derniere_observation": "2026-12-13T15:00+01:00",
+   "derniere_observation": "2026-12-13T15:30+01:00",
    "disparue_le": null
   },
   {
@@ -440,7 +460,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-12T20:30+01:00",
-   "derniere_observation": "2026-12-13T15:00+01:00",
+   "derniere_observation": "2026-12-13T15:30+01:00",
    "disparue_le": null
   },
   {
@@ -460,7 +480,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-12T20:30+01:00",
-   "derniere_observation": "2026-12-13T15:00+01:00",
+   "derniere_observation": "2026-12-13T15:30+01:00",
    "disparue_le": null
   },
   {
@@ -480,7 +500,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-12T20:30+01:00",
-   "derniere_observation": "2026-12-13T15:00+01:00",
+   "derniere_observation": "2026-12-13T15:30+01:00",
    "disparue_le": null
   },
   {
@@ -500,7 +520,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-12T20:30+01:00",
-   "derniere_observation": "2026-12-13T15:00+01:00",
+   "derniere_observation": "2026-12-13T15:30+01:00",
    "disparue_le": null
   },
   {
@@ -520,7 +540,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-12T20:30+01:00",
-   "derniere_observation": "2026-12-13T15:00+01:00",
+   "derniere_observation": "2026-12-13T15:30+01:00",
    "disparue_le": null
   },
   {
@@ -540,7 +560,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-12T20:30+01:00",
-   "derniere_observation": "2026-12-13T15:00+01:00",
+   "derniere_observation": "2026-12-13T15:30+01:00",
    "disparue_le": null
   }
  ]
