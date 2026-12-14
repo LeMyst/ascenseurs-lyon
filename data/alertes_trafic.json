@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-14T18:00+01:00",
+   "derniere_observation": "2026-12-14T18:30+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-14T18:00+01:00",
+   "derniere_observation": "2026-12-14T18:30+01:00",
    "disparue_le": null
   },
   {
@@ -60,7 +60,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-14T18:00+01:00",
+   "derniere_observation": "2026-12-14T18:30+01:00",
    "disparue_le": null
   },
   {
@@ -524,6 +524,26 @@
    "disparue_le": "2026-12-14T15:00+01:00"
   },
   {
+   "ligne": "D",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "bagage oublié",
+   "debut": "2026-12-14T18:09+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-14T19:00+01:00",
+     "observee_le": "2026-12-14T18:30+01:00"
+    }
+   ],
+   "titre": "Terminus Gorge de Loup - 14/12",
+   "message": "La ligne D circule uniquement de Gare de Vénissieux à Gorge de Loup. Les stations de Gare de Vaise-G.Collomb à Valmy ne sont plus desservies. La reprise de la circulation est estimée à 19h. Un bagage oublié est présent .",
+   "typeobjet": "line",
+   "listeobjet": "D",
+   "premiere_observation": "2026-12-14T18:30+01:00",
+   "derniere_observation": "2026-12-14T18:30+01:00",
+   "disparue_le": null
+  },
+  {
    "ligne": "A",
    "mode": "Métro",
    "type": "Perturbation majeure",
@@ -540,7 +560,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-12T20:30+01:00",
-   "derniere_observation": "2026-12-14T18:00+01:00",
+   "derniere_observation": "2026-12-14T18:30+01:00",
    "disparue_le": null
   },
   {
@@ -560,7 +580,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-12T20:30+01:00",
-   "derniere_observation": "2026-12-14T18:00+01:00",
+   "derniere_observation": "2026-12-14T18:30+01:00",
    "disparue_le": null
   },
   {
@@ -580,7 +600,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-12T20:30+01:00",
-   "derniere_observation": "2026-12-14T18:00+01:00",
+   "derniere_observation": "2026-12-14T18:30+01:00",
    "disparue_le": null
   },
   {
@@ -600,7 +620,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-12T20:30+01:00",
-   "derniere_observation": "2026-12-14T18:00+01:00",
+   "derniere_observation": "2026-12-14T18:30+01:00",
    "disparue_le": null
   },
   {
@@ -620,7 +640,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-12T20:30+01:00",
-   "derniere_observation": "2026-12-14T18:00+01:00",
+   "derniere_observation": "2026-12-14T18:30+01:00",
    "disparue_le": null
   },
   {
@@ -640,7 +660,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-13T18:30+01:00",
-   "derniere_observation": "2026-12-14T18:00+01:00",
+   "derniere_observation": "2026-12-14T18:30+01:00",
    "disparue_le": null
   },
   {
@@ -660,7 +680,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-13T18:30+01:00",
-   "derniere_observation": "2026-12-14T18:00+01:00",
+   "derniere_observation": "2026-12-14T18:30+01:00",
    "disparue_le": null
   },
   {
@@ -680,7 +700,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-13T18:30+01:00",
-   "derniere_observation": "2026-12-14T18:00+01:00",
+   "derniere_observation": "2026-12-14T18:30+01:00",
    "disparue_le": null
   },
   {
@@ -700,7 +720,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-13T18:30+01:00",
-   "derniere_observation": "2026-12-14T18:00+01:00",
+   "derniere_observation": "2026-12-14T18:30+01:00",
    "disparue_le": null
   },
   {
@@ -720,7 +740,107 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-13T18:30+01:00",
-   "derniere_observation": "2026-12-14T18:00+01:00",
+   "derniere_observation": "2026-12-14T18:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "A",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-16T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-16T22:15+01:00",
+     "observee_le": "2026-12-14T18:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 16/12",
+   "message": "Le 16 décembre, la ligne A ne circulera pas jusqu'à 6h, puis de 20h45 à 22h.",
+   "typeobjet": "line",
+   "listeobjet": "A",
+   "premiere_observation": "2026-12-14T18:30+01:00",
+   "derniere_observation": "2026-12-14T18:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "B",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-16T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-16T22:15+01:00",
+     "observee_le": "2026-12-14T18:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 16/12",
+   "message": "Le 16 décembre, la ligne B ne circulera pas jusqu'à 6h, puis de 12h50 à 14h, puis de 20h50 à 22h.",
+   "typeobjet": "line",
+   "listeobjet": "B",
+   "premiere_observation": "2026-12-14T18:30+01:00",
+   "derniere_observation": "2026-12-14T18:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "D",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-16T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-16T22:15+01:00",
+     "observee_le": "2026-12-14T18:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 16/12",
+   "message": "Le 16 décembre, la ligne D ne circulera pas jusqu'à 6h du matin, puis de 20h50 à 22h.",
+   "typeobjet": "line",
+   "listeobjet": "D",
+   "premiere_observation": "2026-12-14T18:30+01:00",
+   "derniere_observation": "2026-12-14T18:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "F1",
+   "mode": "Funiculaire",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-16T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-16T22:15+01:00",
+     "observee_le": "2026-12-14T18:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 16/12",
+   "message": "Le 16 décembre, la ligne F1 ne circulera pas jusqu'à 6h du matin, puis de 21h à 22h.",
+   "typeobjet": "line",
+   "listeobjet": "F1",
+   "premiere_observation": "2026-12-14T18:30+01:00",
+   "derniere_observation": "2026-12-14T18:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "F2",
+   "mode": "Funiculaire",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-16T21:00+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-16T22:15+01:00",
+     "observee_le": "2026-12-14T18:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 16/12",
+   "message": "La ligne F2 ne circulera pas de 21h à 22h. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "F2",
+   "premiere_observation": "2026-12-14T18:30+01:00",
+   "derniere_observation": "2026-12-14T18:30+01:00",
    "disparue_le": null
   }
  ]
