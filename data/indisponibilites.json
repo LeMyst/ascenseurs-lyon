@@ -152,7 +152,7 @@
    "equipement": "du quai direction Charpennes, accès mezzanine de correspondance avec le quai direction St-Genis-Laval Hôpital Lyon Sud et accès place Jules Ferry",
    "debut_indispo": "2026-03-03T00:00+01:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne",
@@ -636,7 +636,7 @@
    "equipement": "direction Hôtel de Ville, accès rue Hénon",
    "debut_indispo": "2026-09-09T00:00+02:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -812,7 +812,7 @@
    "equipement": "Parc Relais, ascenseur de gauche",
    "debut_indispo": "2026-11-26T00:00+01:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -916,7 +916,7 @@
    "equipement": "du quai direction Vaulx-en-Velin La Soie jusqu'à la sortie cours Emile Zola",
    "debut_indispo": "2026-11-13T00:00+01:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -948,7 +948,7 @@
    "equipement": "du quai direction Perrache jusqu'à la sortie cours Emile Zola",
    "debut_indispo": "2026-05-22T00:00+02:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Entretien programmé"
@@ -1044,7 +1044,7 @@
    "equipement": "de la mezzanine sud jusqu'à la sortie avenue Jean Jaurès",
    "debut_indispo": "2026-10-01T00:00+02:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -1104,7 +1104,7 @@
    "equipement": "du quai direction St-Genis-Laval Hôpital Lyon Sud jusqu'à la sortie avenue Jean Jaures",
    "debut_indispo": "2026-03-03T00:00+01:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne",
@@ -1220,7 +1220,7 @@
    "equipement": "de la mezzanine niveau Point Contact jusqu'au quai direction Charpennes",
    "debut_indispo": "2026-10-31T00:00+01:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -1539,7 +1539,7 @@
    "equipement": "de la mezzanine côté hôpital Edouard Herriot jusqu'à la sortie Hôpital Edouard Herriot",
    "debut_indispo": "2026-11-27T00:00+01:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Entretien programmé"
@@ -1627,7 +1627,7 @@
    "equipement": "sortie Place Basse (côté agence commerciale) niveau Parc Relais, jusqu'à la mezzanine niveau départ gare de bus, rue Sergent Michel Berthet",
    "debut_indispo": "2026-08-12T00:00+02:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Entretien programmé"
@@ -1887,7 +1887,7 @@
    "equipement": "direction Cuire, correspondance avec le quai direction Hôtel de Ville, et accès Bd de la Croix Rousse",
    "debut_indispo": "2026-11-29T00:00+01:00",
    "premiere_observation": "2026-11-29T15:16+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux"
@@ -1963,6 +1963,10 @@
     {
      "debut": "2026-12-14T00:00+01:00",
      "observe_le": "2026-12-14T08:00+01:00"
+    },
+    {
+     "debut": "2026-12-15T00:00+01:00",
+     "observe_le": "2026-12-15T08:00+01:00"
     }
    ]
   },
@@ -1975,7 +1979,7 @@
    "equipement": "direction Hôtel de Ville, correspondance avec le quai direction Cuire",
    "debut_indispo": "2026-11-29T00:00+01:00",
    "premiere_observation": "2026-11-29T15:16+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux"
@@ -2051,6 +2055,10 @@
     {
      "debut": "2026-12-14T00:00+01:00",
      "observe_le": "2026-12-14T08:00+01:00"
+    },
+    {
+     "debut": "2026-12-15T00:00+01:00",
+     "observe_le": "2026-12-15T08:00+01:00"
     }
    ]
   },
@@ -2063,7 +2071,7 @@
    "equipement": "direction Cuire, accès Bd des Canuts",
    "debut_indispo": "2026-11-29T00:00+01:00",
    "premiere_observation": "2026-11-29T15:16+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux"
@@ -2139,6 +2147,10 @@
     {
      "debut": "2026-12-14T00:00+01:00",
      "observe_le": "2026-12-14T08:00+01:00"
+    },
+    {
+     "debut": "2026-12-15T00:00+01:00",
+     "observe_le": "2026-12-15T08:00+01:00"
     }
    ]
   },
@@ -2372,7 +2384,7 @@
    "equipement": "du quai direction Charpennes jusqu'à la sortie avenue Jean Jaures",
    "debut_indispo": "2026-11-29T00:00+01:00",
    "premiere_observation": "2026-11-29T15:16+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux",
@@ -2469,7 +2481,7 @@
    "equipement": "du quai direction Cuire jusqu'à la mezzanine",
    "debut_indispo": "2026-11-29T00:00+01:00",
    "premiere_observation": "2026-11-29T15:16+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux"
@@ -2545,6 +2557,10 @@
     {
      "debut": "2026-12-14T00:00+01:00",
      "observe_le": "2026-12-14T08:00+01:00"
+    },
+    {
+     "debut": "2026-12-15T00:00+01:00",
+     "observe_le": "2026-12-15T08:00+01:00"
     }
    ]
   },
@@ -2557,7 +2573,7 @@
    "equipement": "du quai direction Hôtel de Ville jusqu'à la mezzanine",
    "debut_indispo": "2026-11-29T00:00+01:00",
    "premiere_observation": "2026-11-29T15:16+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux"
@@ -2633,6 +2649,10 @@
     {
      "debut": "2026-12-14T00:00+01:00",
      "observe_le": "2026-12-14T08:00+01:00"
+    },
+    {
+     "debut": "2026-12-15T00:00+01:00",
+     "observe_le": "2026-12-15T08:00+01:00"
     }
    ]
   },
@@ -2645,7 +2665,7 @@
    "equipement": "du quai direction Cuire jusqu'à la sortie angle rue Hénon / boulevard des Canuts",
    "debut_indispo": "2026-11-29T00:00+01:00",
    "premiere_observation": "2026-11-29T15:16+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux"
@@ -2721,6 +2741,10 @@
     {
      "debut": "2026-12-14T00:00+01:00",
      "observe_le": "2026-12-14T08:00+01:00"
+    },
+    {
+     "debut": "2026-12-15T00:00+01:00",
+     "observe_le": "2026-12-15T08:00+01:00"
     }
    ]
   },
@@ -5142,7 +5166,7 @@
    "equipement": "Liaison entre les quais arrivée et départ et le Boulevard Laurent Bonnevay",
    "debut_indispo": "2026-11-30T00:00+01:00",
    "premiere_observation": "2026-11-30T23:29+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -7831,7 +7855,7 @@
    "equipement": "du quai direction Gare de Vénissieux jusqu'à la sortie rue Guillaume Paradin",
    "debut_indispo": "2026-12-01T00:00+01:00",
    "premiere_observation": "2026-12-01T10:30+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Entretien programmé"
@@ -28895,7 +28919,7 @@
    "equipement": "correspondance entre la mezzanine et l'avenue Jean Jaurès",
    "debut_indispo": "2026-12-06T00:00+01:00",
    "premiere_observation": "2026-12-06T10:00+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -29019,7 +29043,7 @@
    "equipement": "direction Charpennes, correspondance avec la gare SNCF et accès Bd Vivier Merle",
    "debut_indispo": "2026-12-06T00:00+01:00",
    "premiere_observation": "2026-12-06T10:30+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -48436,7 +48460,7 @@
    "equipement": "du quai direction Perrache ou direction St-Genis-Laval Hôpital Lyon Sud par le couloir de liaison jusqu'à la sortie Place Charles Hernu",
    "debut_indispo": "2026-12-11T00:00+01:00",
    "premiere_observation": "2026-12-11T08:00+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -49067,7 +49091,7 @@
    "debut_indispo": "2026-12-11T00:00+01:00",
    "premiere_observation": "2026-12-11T12:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne",
     "Accès fermé pour travaux"
@@ -49515,7 +49539,7 @@
    "equipement": "direction Perrache, accès cours Emile Zola",
    "debut_indispo": "2026-12-10T00:00+01:00",
    "premiere_observation": "2026-12-11T15:30+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -50339,7 +50363,7 @@
    "equipement": "du quai direction Vaulx-en-Velin La Soie, accès à la mezzanine",
    "debut_indispo": "2026-12-11T00:00+01:00",
    "premiere_observation": "2026-12-11T22:30+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -50435,7 +50459,7 @@
    "equipement": "direction Perrache, accès rue Victor Hugo",
    "debut_indispo": "2026-12-12T00:00+01:00",
    "premiere_observation": "2026-12-12T08:00+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -52788,7 +52812,7 @@
    "equipement": "Parc relais ascenseur gauche",
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T08:00+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -52914,12 +52938,20 @@
     {
      "fin_prevue": "2026-12-15T01:30+01:00",
      "observee_le": "2026-12-14T23:30+01:00"
+    },
+    {
+     "fin_prevue": "2026-12-15T10:00+01:00",
+     "observee_le": "2026-12-15T08:00+01:00"
     }
    ],
    "debuts": [
     {
      "debut": "2026-12-14T00:00+01:00",
      "observe_le": "2026-12-14T08:00+01:00"
+    },
+    {
+     "debut": "2026-12-15T00:00+01:00",
+     "observe_le": "2026-12-15T08:00+01:00"
     }
    ]
   },
@@ -53110,7 +53142,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T09:00+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne",
     "Entretien programmé"
@@ -53175,7 +53207,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T09:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -53210,7 +53242,7 @@
    "equipement": "du quai direction Perrache jusqu'à la sortie cours Emile Zola",
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T10:00+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -53276,12 +53308,20 @@
     {
      "fin_prevue": "2026-12-15T01:30+01:00",
      "observee_le": "2026-12-14T23:30+01:00"
+    },
+    {
+     "fin_prevue": "2026-12-15T10:00+01:00",
+     "observee_le": "2026-12-15T08:00+01:00"
     }
    ],
    "debuts": [
     {
      "debut": "2026-12-14T00:00+01:00",
      "observe_le": "2026-12-14T10:00+01:00"
+    },
+    {
+     "debut": "2026-12-15T00:00+01:00",
+     "observe_le": "2026-12-15T08:00+01:00"
     }
    ]
   },
@@ -53571,7 +53611,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T13:00+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -53610,7 +53650,7 @@
    "equipement": "direction St-Genis-Laval Hôpital Lyon Sud et accès place Jean Macé",
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T13:00+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -53746,7 +53786,7 @@
    "equipement": "direction Charpennes et accès avenue Jean Jaurès",
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T13:00+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -54255,7 +54295,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T14:00+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -54505,7 +54545,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T16:00+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -54665,7 +54705,7 @@
    "equipement": "de la mezzanine jusqu'à la sortie cours Gambetta",
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T18:00+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -54730,7 +54770,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T19:00+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -54790,7 +54830,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T19:00+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -54826,7 +54866,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T19:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -55318,7 +55358,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T20:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -55362,7 +55402,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T20:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -55474,7 +55514,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:00+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -55510,7 +55550,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:00+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -55546,7 +55586,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:00+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -55581,7 +55621,7 @@
    "equipement": "direction Gare de Vénissieux, accès rue Guillaume Paradin",
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:00+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -55599,12 +55639,20 @@
     {
      "fin_prevue": "2026-12-15T01:30+01:00",
      "observee_le": "2026-12-14T23:30+01:00"
+    },
+    {
+     "fin_prevue": "2026-12-15T11:00+01:00",
+     "observee_le": "2026-12-15T08:00+01:00"
     }
    ],
    "debuts": [
     {
      "debut": "2026-12-14T00:00+01:00",
      "observe_le": "2026-12-14T21:00+01:00"
+    },
+    {
+     "debut": "2026-12-15T00:00+01:00",
+     "observe_le": "2026-12-15T08:00+01:00"
     }
    ]
   },
@@ -55618,7 +55666,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:00+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -55654,7 +55702,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:00+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -55690,7 +55738,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:00+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -55838,7 +55886,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:00+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -55906,7 +55954,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -55942,7 +55990,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -55978,7 +56026,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -56014,7 +56062,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -56050,7 +56098,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -56086,7 +56134,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -56122,7 +56170,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -56158,7 +56206,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -56194,7 +56242,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -56230,7 +56278,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Entretien programmé"
    ],
@@ -56266,7 +56314,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -56302,7 +56350,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -56338,7 +56386,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -56374,7 +56422,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -56410,7 +56458,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -56530,7 +56578,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -56566,7 +56614,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T21:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -56601,7 +56649,7 @@
    "equipement": "direction Gare de Vaise, correspondance avec le quai direction Gare de Vénissieux",
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T22:00+01:00",
-   "derniere_observation": "2026-12-14T23:30+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -56611,12 +56659,20 @@
     {
      "fin_prevue": "2026-12-14T23:30+01:00",
      "observee_le": "2026-12-14T22:00+01:00"
+    },
+    {
+     "fin_prevue": "2026-12-15T11:00+01:00",
+     "observee_le": "2026-12-15T08:00+01:00"
     }
    ],
    "debuts": [
     {
      "debut": "2026-12-14T00:00+01:00",
      "observe_le": "2026-12-14T22:00+01:00"
+    },
+    {
+     "debut": "2026-12-15T00:00+01:00",
+     "observe_le": "2026-12-15T08:00+01:00"
     }
    ]
   },
@@ -56630,7 +56686,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T23:00+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Entretien programmé"
    ],
@@ -56686,7 +56742,7 @@
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T23:30+01:00",
    "derniere_observation": "2026-12-14T23:30+01:00",
-   "fin_constatee": null,
+   "fin_constatee": "2026-12-15T08:00+01:00",
    "causes": [
     "Panne"
    ],
@@ -56701,6 +56757,146 @@
     {
      "debut": "2026-12-14T00:00+01:00",
      "observe_le": "2026-12-14T23:30+01:00"
+    }
+   ]
+  },
+  {
+   "id": "462-20261215T0800",
+   "code_equipement": 462,
+   "type_equipement": "ASCENSEUR",
+   "code_station": 46,
+   "nom_station": "Place Jean Jaurès",
+   "equipement": "direction Charpennes et accès avenue Jean Jaurès",
+   "debut_indispo": "2026-12-15T00:00+01:00",
+   "premiere_observation": "2026-12-15T08:00+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": "Pour accéder au quai : métro B direction Saint-Genis-Laval, changement de quai à Debourg. Pour sortir, poursuivre jusqu'à Jean Macé, faire demi-touret utiliser l'ascenseur du quai opposé",
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-15T12:30+01:00",
+     "observee_le": "2026-12-15T08:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-15T00:00+01:00",
+     "observe_le": "2026-12-15T08:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "1701-20261215T0800",
+   "code_equipement": 1701,
+   "type_equipement": "ESCALIER",
+   "code_station": 17,
+   "nom_station": "Cusset",
+   "equipement": "du quai direction Perrache jusqu'à la sortie Rue Pierre Voyant",
+   "debut_indispo": "2026-12-15T00:00+01:00",
+   "premiere_observation": "2026-12-15T08:00+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": null,
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-15T13:30+01:00",
+     "observee_le": "2026-12-15T08:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-15T00:00+01:00",
+     "observe_le": "2026-12-15T08:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "1902-20261215T0800",
+   "code_equipement": 1902,
+   "type_equipement": "ESCALIER",
+   "code_station": 19,
+   "nom_station": "Gratte Ciel",
+   "equipement": "du quai direction Vaulx-en-Velin La Soie jusqu'à la sortie square Henri Bertrand",
+   "debut_indispo": "2026-12-15T00:00+01:00",
+   "premiere_observation": "2026-12-15T08:00+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": null,
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-15T10:00+01:00",
+     "observee_le": "2026-12-15T08:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-15T00:00+01:00",
+     "observe_le": "2026-12-15T08:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "2002-20261215T0800",
+   "code_equipement": 2002,
+   "type_equipement": "ESCALIER",
+   "code_station": 20,
+   "nom_station": "République Villeurbanne",
+   "equipement": "du quai direction Vaulx-en-Velin La Soie jusqu'à la sortie cours Emile Zola",
+   "debut_indispo": "2026-12-15T00:00+01:00",
+   "premiere_observation": "2026-12-15T08:00+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": null,
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-15T10:00+01:00",
+     "observee_le": "2026-12-15T08:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-15T00:00+01:00",
+     "observe_le": "2026-12-15T08:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "2401-20261215T0800",
+   "code_equipement": 2401,
+   "type_equipement": "ESCALIER",
+   "code_station": 24,
+   "nom_station": "Hôtel de Ville L. Pradel",
+   "equipement": "du quai direction Perrache jusqu'à la sortie Opéra",
+   "debut_indispo": "2026-12-15T00:00+01:00",
+   "premiere_observation": "2026-12-15T08:00+01:00",
+   "derniere_observation": "2026-12-15T08:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": null,
+   "previsions": [
+    {
+     "fin_prevue": "2026-12-15T09:00+01:00",
+     "observee_le": "2026-12-15T08:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2026-12-15T00:00+01:00",
+     "observe_le": "2026-12-15T08:00+01:00"
     }
    ]
   }
