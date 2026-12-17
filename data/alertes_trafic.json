@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-16T23:30+01:00",
+   "derniere_observation": "2026-12-17T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-16T23:30+01:00",
+   "derniere_observation": "2026-12-17T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -976,11 +976,11 @@
     }
    ],
    "titre": "Mouvement social 17/12",
-   "message": "Le 17 décembre, la ligne A ne circulera pas jusqu'à 6h, puis de 20h15 à 22h.",
+   "message": "Le 17 décembre, la ligne A ne circule pas jusqu'à 6h, puis de 20h15 à 22h.",
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-15T20:30+01:00",
-   "derniere_observation": "2026-12-16T23:30+01:00",
+   "derniere_observation": "2026-12-17T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -996,11 +996,11 @@
     }
    ],
    "titre": "Mouvement social 17/12",
-   "message": "Le 17 décembre, la ligne B ne circulera pas jusqu'à 6h, puis de 12h30 à 14h, puis de 20h30 à 22h.",
+   "message": "Le 17 décembre, la ligne B ne circule pas jusqu'à 6h, puis de 12h30 à 14h, puis de 20h30 à 22h.",
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-15T20:30+01:00",
-   "derniere_observation": "2026-12-16T23:30+01:00",
+   "derniere_observation": "2026-12-17T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -1016,11 +1016,11 @@
     }
    ],
    "titre": "Mouvement social 17/12",
-   "message": "Le 17 décembre, la ligne D ne circulera pas jusqu'à 6h, puis de 20h30 à 22h.",
+   "message": "Le 17 décembre, la ligne D ne circule pas jusqu'à 6h, puis de 20h30 à 22h.",
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-15T20:30+01:00",
-   "derniere_observation": "2026-12-16T23:30+01:00",
+   "derniere_observation": "2026-12-17T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -1036,11 +1036,31 @@
     }
    ],
    "titre": "Mouvement social 17/12",
-   "message": "La ligne F1 ne circulera pas jusqu'à 6h du matin, puis de 21h à 22h. Mouvement social",
+   "message": "La ligne F1 ne circule pas jusqu'à 6h du matin, puis de 21h à 22h. Mouvement social",
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-15T20:30+01:00",
-   "derniere_observation": "2026-12-16T23:30+01:00",
+   "derniere_observation": "2026-12-17T08:00+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "T3",
+   "mode": "Tramway",
+   "type": "Perturbation",
+   "cause": "panne de signalisation",
+   "debut": "2026-12-17T07:34+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-17T09:00+01:00",
+     "observee_le": "2026-12-17T08:00+01:00"
+    }
+   ],
+   "titre": "Terminus Part Dieu Sud - 17/12",
+   "message": "La ligne T3 circule uniquement de Meyzieu les Panettes à Part Dieu Sud. La station Gare Part-Dieu Villette n'est plus desservie. La reprise de la circulation est estimée à 9h. Une panne de signalisation empêche la ligne de circuler normalement.",
+   "typeobjet": "line",
+   "listeobjet": "T3",
+   "premiere_observation": "2026-12-17T08:00+01:00",
+   "derniere_observation": "2026-12-17T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -1060,7 +1080,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-15T20:30+01:00",
-   "derniere_observation": "2026-12-16T23:30+01:00",
+   "derniere_observation": "2026-12-17T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -1080,7 +1100,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-16T19:00+01:00",
-   "derniere_observation": "2026-12-16T23:30+01:00",
+   "derniere_observation": "2026-12-17T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -1100,7 +1120,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-16T19:00+01:00",
-   "derniere_observation": "2026-12-16T23:30+01:00",
+   "derniere_observation": "2026-12-17T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -1120,7 +1140,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-16T19:00+01:00",
-   "derniere_observation": "2026-12-16T23:30+01:00",
+   "derniere_observation": "2026-12-17T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -1140,7 +1160,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-16T19:00+01:00",
-   "derniere_observation": "2026-12-16T23:30+01:00",
+   "derniere_observation": "2026-12-17T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -1160,7 +1180,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-16T19:00+01:00",
-   "derniere_observation": "2026-12-16T23:30+01:00",
+   "derniere_observation": "2026-12-17T08:00+01:00",
    "disparue_le": null
   }
  ]
