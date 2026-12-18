@@ -11,6 +11,8 @@ from .stations import SANS_ACCES, charger_lignes, charger_referentiel, lignes_in
 
 VAR_IDENTIFIANT = "DATAGRANDLYON_IDENTIFIANT"
 VAR_MOT_DE_PASSE = "DATAGRANDLYON_MOT_DE_PASSE"
+#: Code de sortie de « collecter » quand le flux ne répond pas (voir collecte.yml).
+CODE_FLUX_INJOIGNABLE = 3
 
 
 def _maintenant(texte: str | None) -> datetime:
@@ -36,6 +38,10 @@ def collecter(args) -> int:
                 )
                 return 2
             alertes = source.telecharger(identifiant, mot_de_passe, url=args.url)
+    except source.ErreurReseau as erreur:
+        # Code distinct : le workflow relance alors la collecte sur une autre machine.
+        print(f"Erreur de lecture du flux : {erreur}", file=sys.stderr)
+        return CODE_FLUX_INJOIGNABLE
     except source.ErreurSource as erreur:
         print(f"Erreur de lecture du flux : {erreur}", file=sys.stderr)
         return 1

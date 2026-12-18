@@ -8,10 +8,13 @@ Le flux ne liste que les équipements *actuellement* indisponibles. Il est servi
 
 import base64
 import csv
+import http.client
 import io
 import json
+import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 from datetime import datetime
@@ -23,6 +26,15 @@ URL_FLUX = (
     "https://download.data.grandlyon.com/ws/rdata/"
     "tcl_sytral.tclalerteaccessibilite/all.json?maxfeatures=1000"
 )
+
+#: Délai d'attente de chaque opération réseau (connexion, lecture), en secondes. Une collecte
+#: complète (flux, alertes trafic) prend de 2 à 9 s.
+DELAI = 20
+#: Tentatives par adresse, séparées de PAUSE, puis 2 × PAUSE secondes. Un serveur injoignable
+#: depuis une machine l'est en général pendant toutes ses tentatives : la collecte est alors
+#: relancée sur une autre machine (voir .github/workflows/collecte.yml).
+TENTATIVES = 3
+PAUSE = 10
 
 TYPE_ASCENSEUR = "ASCENSEUR"
 TYPE_ESCALIER = "ESCALIER"
@@ -37,6 +49,14 @@ _VALEURS_VIDES = {"", ".", "-", "null", "none"}
 
 class ErreurSource(Exception):
     """Le flux est inaccessible ou son contenu est illisible."""
+
+
+class ErreurReseau(ErreurSource):
+    """Flux injoignable (délai dépassé, connexion impossible, erreur 5xx du serveur).
+
+    Contrairement à un refus d'accès ou à un contenu illisible, une nouvelle tentative depuis
+    une autre machine peut réussir : la collecte la signale par un code de sortie distinct.
+    """
 
 
 @dataclass(frozen=True, slots=True)
@@ -164,8 +184,8 @@ def telecharger(
     identifiant: str,
     mot_de_passe: str,
     url: str = URL_FLUX,
-    delai: float = 60,
-    tentatives: int = 3,
+    delai: float = DELAI,
+    tentatives: int = TENTATIVES,
 ) -> list[Alerte]:
     """Télécharge le flux complet (pagination comprise) avec le compte plateforme data.grandlyon."""
     lignes = lire_pages(url, authentification(identifiant, mot_de_passe), delai, tentatives)
@@ -179,7 +199,7 @@ def authentification(identifiant: str, mot_de_passe: str) -> dict:
 
 
 def lire_pages(
-    url: str, entetes: dict | None = None, delai: float = 60, tentatives: int = 3
+    url: str, entetes: dict | None = None, delai: float = DELAI, tentatives: int = TENTATIVES
 ) -> list[dict]:
     """Lit tous les enregistrements d'une API data.grandlyon.com, en suivant la pagination."""
     entetes = {
@@ -205,7 +225,13 @@ def lire_pages(
 
 
 def _lire_url(url: str, entetes: dict, delai: float, tentatives: int) -> bytes:
+    """Lit une adresse, avec de nouvelles tentatives si le serveur ne répond pas.
+
+    Chaque échec est écrit sur la sortie d'erreur : les journaux de la collecte montrent ainsi
+    si une tentative suivante a réussi.
+    """
     requete = urllib.request.Request(url, headers=entetes)
+    hote = urllib.parse.urlsplit(url).hostname or url
     for essai in range(1, tentatives + 1):
         try:
             with urllib.request.urlopen(requete, timeout=delai) as reponse:
@@ -217,10 +243,28 @@ def _lire_url(url: str, entetes: dict, delai: float, tentatives: int) -> bytes:
                     "passe « plateforme » data.grandlyon.com (différent du mot de passe "
                     "GrandLyon Connect)."
                 ) from erreur
-            if erreur.code < 500 or essai == tentatives:
+            if erreur.code < 500:
                 raise ErreurSource(f"Erreur HTTP {erreur.code} sur {url}") from erreur
-        except (urllib.error.URLError, TimeoutError) as erreur:
             if essai == tentatives:
-                raise ErreurSource(f"Connexion impossible : {erreur}") from erreur
-        time.sleep(10 * essai)
-    raise ErreurSource("Téléchargement impossible.")
+                raise ErreurReseau(f"Erreur HTTP {erreur.code} sur {url}") from erreur
+            cause = f"erreur HTTP {erreur.code}"
+        except (OSError, http.client.HTTPException) as erreur:
+            # URLError (connexion), TimeoutError (lecture), connexion coupée, réponse tronquée.
+            if essai == tentatives:
+                raise ErreurReseau(f"Connexion impossible : {erreur}") from erreur
+            cause = _cause(erreur, delai)
+        pause = PAUSE * essai
+        print(
+            f"Tentative {essai}/{tentatives} : {cause} ({hote}), nouvel essai dans {pause:g} s.",
+            file=sys.stderr,
+        )
+        time.sleep(pause)
+    raise ErreurReseau("Téléchargement impossible.")
+
+
+def _cause(erreur: BaseException, delai: float) -> str:
+    """Cause lisible d'un échec réseau (« délai dépassé (20 s) », « connexion impossible »)."""
+    raison = erreur.reason if isinstance(erreur, urllib.error.URLError) else erreur
+    if isinstance(raison, TimeoutError):
+        return f"délai dépassé ({delai:g} s)"
+    return f"connexion impossible ({raison})"
