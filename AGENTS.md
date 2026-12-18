@@ -76,6 +76,12 @@ ascenseurs et alertes trafic). Avec `--fichier`, les alertes trafic ne sont rele
 - `.github/workflows/collecte.yml` : collecte toutes les 30 minutes de 8 h à minuit, lancée par un
   déclencheur externe (`workflow_dispatch`, voir `README.md`), commit de `data/`, publication. Le
   `schedule` de GitHub, souvent en retard de plusieurs heures, n'est qu'un secours.
+- Flux injoignable : `source._lire_url` fait 3 tentatives (délai de 20 s, chaque échec écrit
+  sur la sortie d'erreur), puis `collecter` sort avec le code 3 (`ErreurReseau` ; 1 pour les
+  autres erreurs). Une machine qui ne se connecte pas échoue en général à toutes ses
+  tentatives alors que les collectes voisines réussissent : le workflow relance alors la
+  collecte sur une autre machine, au plus deux fois (entrée `reprise`). L'envoi du commit
+  (`git pull --rebase`, `git push`) est réessayé 3 fois.
 - Pas de collecte entre minuit et 8 h (heure de Lyon), sauf entrée `forcer` : le flux est alors
   trompeur (équipements en panne qui disparaissent, escaliers à l'arrêt). Le job `plage` s'en
   charge. Ne pas élargir la plage sans revoir les règles d'épisode.

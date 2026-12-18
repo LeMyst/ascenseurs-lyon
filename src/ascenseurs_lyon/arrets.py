@@ -22,7 +22,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
-from .source import lire_pages
+from .source import DELAI, TENTATIVES, lire_pages
 from .stations import StationRef, cle_ligne, normaliser
 
 URL_ARRETS = (
@@ -46,7 +46,9 @@ class StationAuto:
     maj: str  # date du rapprochement, ISO 8601
 
 
-def telecharger(url: str = URL_ARRETS, delai: float = 60, tentatives: int = 3) -> list[dict]:
+def telecharger(
+    url: str = URL_ARRETS, delai: float = DELAI, tentatives: int = TENTATIVES
+) -> list[dict]:
     """Points d'arrêt du réseau (jeu ouvert : pas d'authentification)."""
     return lire_pages(url, delai=delai, tentatives=tentatives)
 

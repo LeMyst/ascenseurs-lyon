@@ -13,6 +13,10 @@ on:
         description: "Collecter même entre minuit et 8 h (le flux est alors peu fiable)"
         type: boolean
         default: false
+      reprise:
+        description: "Automatique : nouvel essai après un flux injoignable (0 pour une collecte normale)"
+        type: number
+        default: 0
   # Code ou données modifiés à la main (ex. recompter-collectes) : site régénéré sans collecte.
   # Les commits de collecte, poussés avec GITHUB_TOKEN, ne déclenchent pas ce workflow.
   push:
@@ -55,6 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write # pour enregistrer les données dans le dépôt
+      actions: write # pour relancer la collecte si le flux est injoignable (dernière étape)
     steps:
       - uses: actions/checkout@v7
         with:
@@ -70,12 +75,18 @@ jobs:
         run: python -m pip install --quiet .
 
       - name: Relever le flux SYTRAL
+        id: releve
         # Un simple « push » de code régénère le site sans faire de collecte.
         if: github.event_name != 'push'
         env:
           DATAGRANDLYON_IDENTIFIANT: ${{ secrets.DATAGRANDLYON_IDENTIFIANT }}
           DATAGRANDLYON_MOT_DE_PASSE: ${{ secrets.DATAGRANDLYON_MOT_DE_PASSE }}
-        run: python -m ascenseurs_lyon collecter
+        # Code de sortie gardé pour la dernière étape (3 : flux injoignable).
+        run: |
+          code=0
+          python -m ascenseurs_lyon collecter || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit "$code"
 
       - name: Enregistrer les données
         if: github.event_name != 'push'
@@ -87,8 +98,19 @@ jobs:
             echo "Aucune donnée nouvelle."
           else
             git commit --quiet -m "Collecte du $(TZ=Europe/Paris date '+%d/%m/%Y à %H:%M')"
-            git pull --quiet --rebase
-            git push --quiet
+            # github.com est parfois injoignable quelques secondes : sans nouvel essai, le
+            # relevé, pourtant réussi, serait perdu.
+            for essai in 1 2 3; do
+              if git pull --quiet --rebase && git push --quiet; then
+                break
+              fi
+              git rebase --abort 2>/dev/null || true
+              if [ "$essai" -eq 3 ]; then
+                exit 1
+              fi
+              echo "Envoi impossible (tentative $essai/3), nouvel essai dans $((15 * essai)) s."
+              sleep $((15 * essai))
+            done
           fi
 
       - name: Générer le site
@@ -97,6 +119,23 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+
+      # Flux injoignable (code 3) : la machine n'a pas pu s'y connecter pendant toutes ses
+      # tentatives, alors que les collectes voisines réussissent. Nouvelle exécution, donc
+      # nouvelle machine, au plus deux fois. Elle attend la fin de celle-ci (groupe
+      # « collecte ») ; le déclencheur externe la remplace s'il passe entre-temps, et le job
+      # « plage » l'arrête après minuit.
+      - name: Relancer sur une autre machine
+        if: failure() && steps.releve.outputs.code == '3' && inputs.reprise < 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPRISE: ${{ inputs.reprise }}
+          FORCER: ${{ inputs.forcer }}
+        run: |
+          suivante=$(( ${REPRISE:-0} + 1 ))
+          gh workflow run collecte.yml --repo "$GITHUB_REPOSITORY" --ref main \
+            -f reprise="$suivante" -f forcer="${FORCER:-false}"
+          echo "Collecte relancée sur une autre machine (reprise $suivante sur 2)."
 
   publication:
     needs: collecte
