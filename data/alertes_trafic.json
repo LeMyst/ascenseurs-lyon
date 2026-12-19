@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-19T14:00+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-19T14:00+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
    "disparue_le": null
   },
   {
@@ -1240,7 +1240,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-17T20:30+01:00",
-   "derniere_observation": "2026-12-19T14:00+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
    "disparue_le": null
   },
   {
@@ -1260,7 +1260,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-17T20:30+01:00",
-   "derniere_observation": "2026-12-19T14:00+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
    "disparue_le": null
   },
   {
@@ -1280,7 +1280,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-17T20:30+01:00",
-   "derniere_observation": "2026-12-19T14:00+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
    "disparue_le": null
   },
   {
@@ -1300,7 +1300,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-17T20:30+01:00",
-   "derniere_observation": "2026-12-19T14:00+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
    "disparue_le": null
   },
   {
@@ -1321,7 +1321,7 @@
    "listeobjet": "B",
    "premiere_observation": "2026-12-19T13:00+01:00",
    "derniere_observation": "2026-12-19T14:00+01:00",
-   "disparue_le": null
+   "disparue_le": "2026-12-19T14:30+01:00"
   },
   {
    "ligne": "B",
@@ -1342,6 +1342,26 @@
    "premiere_observation": "2026-12-19T12:00+01:00",
    "derniere_observation": "2026-12-19T12:30+01:00",
    "disparue_le": "2026-12-19T13:00+01:00"
+  },
+  {
+   "ligne": "B",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "périmètre de sécurité",
+   "debut": "2026-12-19T11:26+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-19T16:00+01:00",
+     "observee_le": "2026-12-19T14:30+01:00"
+    }
+   ],
+   "titre": "Terminus Stade de Gerland Le LOU - 19/12",
+   "message": "La ligne B circule uniquement de St-Genis-Laval Hôp. Sud à Stade de Gerland Le LOU. Les stations de Charpennes Charles Hernu à Debourg ne sont plus desservies. La reprise de la circulation est estimée à 16h. Un périmètre de sécurité est mis en place.",
+   "typeobjet": "line",
+   "listeobjet": "B",
+   "premiere_observation": "2026-12-19T14:30+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
+   "disparue_le": null
   },
   {
    "ligne": "B",
@@ -1420,7 +1440,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-19T14:00+01:00",
-   "derniere_observation": "2026-12-19T14:00+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
    "disparue_le": null
   },
   {
@@ -1440,7 +1460,7 @@
    "typeobjet": "line",
    "listeobjet": "T1",
    "premiere_observation": "2026-12-19T12:00+01:00",
-   "derniere_observation": "2026-12-19T14:00+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
    "disparue_le": null
   },
   {
@@ -1461,6 +1481,26 @@
    "listeobjet": "T4",
    "premiere_observation": "2026-12-19T12:30+01:00",
    "derniere_observation": "2026-12-19T14:00+01:00",
+   "disparue_le": "2026-12-19T14:30+01:00"
+  },
+  {
+   "ligne": "T4",
+   "mode": "Tramway",
+   "type": "Perturbation",
+   "cause": "manifestation",
+   "debut": "2026-12-19T12:02+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-19T20:00+01:00",
+     "observee_le": "2026-12-19T14:30+01:00"
+    }
+   ],
+   "titre": "Terminus Lycée Lumière - 19/12",
+   "message": "La ligne T4 circule uniquement de Hôp. Feyzin Vénissieux à Lycée Lumière. Les stations de IUT Feyssine à Jet d'Eau - M. France ne sont plus desservies. La reprise de la circulation est estimée à 20h. Une manifestation est en cours .",
+   "typeobjet": "line",
+   "listeobjet": "T4",
+   "premiere_observation": "2026-12-19T14:30+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
    "disparue_le": null
   },
   {
@@ -1481,7 +1521,7 @@
    "listeobjet": "D",
    "premiere_observation": "2026-12-19T13:00+01:00",
    "derniere_observation": "2026-12-19T14:00+01:00",
-   "disparue_le": null
+   "disparue_le": "2026-12-19T14:30+01:00"
   },
   {
    "ligne": "D",
@@ -1496,12 +1536,12 @@
     }
    ],
    "titre": "Terminus Grange Blanche - 19/12",
-   "message": "La ligne D circule uniquement de Gare de Vénissieux à Grange Blanche. Les stations de Gare de Vaise-G.Collomb à Monplaisir Lumière ne sont plus desservies. La reprise de la circulation est estimée à 16h. Une périmètre de sécurité est en cours.",
+   "message": "La ligne D circule uniquement de Gare de Vénissieux à Grange Blanche. Les stations de Gare de Vaise-G.Collomb à Monplaisir Lumière ne sont plus desservies. La reprise de la circulation est estimée à 16h. Un périmètre de sécurité est mis en place sur la ligne .",
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-19T12:30+01:00",
-   "derniere_observation": "2026-12-19T12:30+01:00",
-   "disparue_le": "2026-12-19T13:00+01:00"
+   "derniere_observation": "2026-12-19T14:30+01:00",
+   "disparue_le": null
   },
   {
    "ligne": "F1",
@@ -1520,7 +1560,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-19T12:30+01:00",
-   "derniere_observation": "2026-12-19T14:00+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
    "disparue_le": null
   },
   {
@@ -1540,7 +1580,7 @@
    "typeobjet": "line",
    "listeobjet": "T2",
    "premiere_observation": "2026-12-19T12:30+01:00",
-   "derniere_observation": "2026-12-19T14:00+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
    "disparue_le": null
   },
   {
@@ -1560,7 +1600,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-19T12:30+01:00",
-   "derniere_observation": "2026-12-19T14:00+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
    "disparue_le": null
   },
   {
@@ -1580,7 +1620,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-17T20:30+01:00",
-   "derniere_observation": "2026-12-19T14:00+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
    "disparue_le": null
   },
   {
@@ -1600,7 +1640,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-17T20:30+01:00",
-   "derniere_observation": "2026-12-19T14:00+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
    "disparue_le": null
   },
   {
@@ -1620,7 +1660,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-18T18:30+01:00",
-   "derniere_observation": "2026-12-19T14:00+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
    "disparue_le": null
   },
   {
@@ -1640,7 +1680,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-18T20:30+01:00",
-   "derniere_observation": "2026-12-19T14:00+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
    "disparue_le": null
   },
   {
@@ -1660,7 +1700,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-18T18:30+01:00",
-   "derniere_observation": "2026-12-19T14:00+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
    "disparue_le": null
   },
   {
@@ -1680,7 +1720,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-18T18:30+01:00",
-   "derniere_observation": "2026-12-19T14:00+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
    "disparue_le": null
   },
   {
@@ -1700,7 +1740,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-18T20:30+01:00",
-   "derniere_observation": "2026-12-19T14:00+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
    "disparue_le": null
   },
   {
@@ -1720,7 +1760,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-19T13:00+01:00",
-   "derniere_observation": "2026-12-19T14:00+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
    "disparue_le": null
   },
   {
@@ -1740,7 +1780,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-18T18:30+01:00",
-   "derniere_observation": "2026-12-19T14:00+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
    "disparue_le": null
   },
   {
@@ -1760,7 +1800,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-18T20:30+01:00",
-   "derniere_observation": "2026-12-19T14:00+01:00",
+   "derniere_observation": "2026-12-19T14:30+01:00",
    "disparue_le": null
   }
  ]
