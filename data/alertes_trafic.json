@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-19T19:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-19T19:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
    "disparue_le": null
   },
   {
@@ -1240,7 +1240,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-17T20:30+01:00",
-   "derniere_observation": "2026-12-19T19:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
    "disparue_le": null
   },
   {
@@ -1260,7 +1260,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-17T20:30+01:00",
-   "derniere_observation": "2026-12-19T19:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
    "disparue_le": null
   },
   {
@@ -1280,7 +1280,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-17T20:30+01:00",
-   "derniere_observation": "2026-12-19T19:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
    "disparue_le": null
   },
   {
@@ -1300,7 +1300,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-17T20:30+01:00",
-   "derniere_observation": "2026-12-19T19:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
    "disparue_le": null
   },
   {
@@ -1361,14 +1361,18 @@
     {
      "fin": "2026-12-19T20:00+01:00",
      "observee_le": "2026-12-19T18:00+01:00"
+    },
+    {
+     "fin": "2026-12-19T20:30+01:00",
+     "observee_le": "2026-12-19T20:00+01:00"
     }
    ],
    "titre": "Terminus Stade de Gerland Le LOU - 19/12",
-   "message": "La ligne B circule uniquement de St-Genis-Laval Hôp. Sud à Stade de Gerland Le LOU. Les stations de Charpennes Charles Hernu à Debourg ne sont plus desservies. La reprise de la circulation est estimée à 20h. Un périmètre de sécurité est mis en place.",
+   "message": "La ligne B circule uniquement de St-Genis-Laval Hôp. Sud à Stade de Gerland Le LOU. Les stations de Charpennes Charles Hernu à Debourg ne sont plus desservies. La reprise de la circulation est estimée à 20h30. Un périmètre de sécurité est mis en place.",
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-19T14:30+01:00",
-   "derniere_observation": "2026-12-19T19:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
    "disparue_le": null
   },
   {
@@ -1449,14 +1453,18 @@
     {
      "fin": "2026-12-19T20:00+01:00",
      "observee_le": "2026-12-19T17:30+01:00"
+    },
+    {
+     "fin": "2026-12-19T20:30+01:00",
+     "observee_le": "2026-12-19T20:00+01:00"
     }
    ],
    "titre": "Terminus République Villeurbanne - 19/12",
-   "message": "La ligne A circule uniquement de Vaulx-en-Velin La Soie à République Villeurbanne. Les stations de Perrache à Charpennes Charles Hernu ne sont plus desservies. La reprise de la circulation est estimée à 20h. Un périmètre de sécurité est mis en place.",
+   "message": "La ligne A circule uniquement de Vaulx-en-Velin La Soie à République Villeurbanne. Les stations de Perrache à Charpennes Charles Hernu ne sont plus desservies. La reprise de la circulation est estimée à 20h30. Un périmètre de sécurité est mis en place.",
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-19T14:00+01:00",
-   "derniere_observation": "2026-12-19T19:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
    "disparue_le": null
   },
   {
@@ -1476,7 +1484,27 @@
    "typeobjet": "line",
    "listeobjet": "T1",
    "premiere_observation": "2026-12-19T12:00+01:00",
-   "derniere_observation": "2026-12-19T19:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "T4",
+   "mode": "Tramway",
+   "type": "Perturbation",
+   "cause": "manifestation",
+   "debut": "2026-12-19T12:02+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-19T19:59+01:00",
+     "observee_le": "2026-12-19T20:00+01:00"
+    }
+   ],
+   "titre": "Reprise de la circulation",
+   "message": "La circulation reprend progressivement sur l'ensemble de l'itinéraire. Le trafic reste irrégulier.",
+   "typeobjet": "line",
+   "listeobjet": "T4",
+   "premiere_observation": "2026-12-19T20:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
    "disparue_le": null
   },
   {
@@ -1517,7 +1545,7 @@
    "listeobjet": "T4",
    "premiere_observation": "2026-12-19T14:30+01:00",
    "derniere_observation": "2026-12-19T19:00+01:00",
-   "disparue_le": null
+   "disparue_le": "2026-12-19T20:00+01:00"
   },
   {
    "ligne": "D",
@@ -1557,14 +1585,18 @@
     {
      "fin": "2026-12-19T20:00+01:00",
      "observee_le": "2026-12-19T18:00+01:00"
+    },
+    {
+     "fin": "2026-12-19T20:30+01:00",
+     "observee_le": "2026-12-19T20:00+01:00"
     }
    ],
    "titre": "Terminus Grange Blanche - 19/12",
-   "message": "La ligne D circule uniquement de Gare de Vénissieux à Grange Blanche. Les stations de Gare de Vaise-G.Collomb à Monplaisir Lumière ne sont plus desservies. La reprise de la circulation est estimée à 20h. Un périmètre de sécurité est mis en place sur la ligne .",
+   "message": "La ligne D circule uniquement de Gare de Vénissieux à Grange Blanche. Les stations de Gare de Vaise-G.Collomb à Monplaisir Lumière ne sont plus desservies. La reprise de la circulation est estimée à 20h30. Un périmètre de sécurité est mis en place sur la ligne .",
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-19T12:30+01:00",
-   "derniere_observation": "2026-12-19T19:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
    "disparue_le": null
   },
   {
@@ -1585,14 +1617,38 @@
     {
      "fin": "2026-12-19T20:00+01:00",
      "observee_le": "2026-12-19T17:30+01:00"
+    },
+    {
+     "fin": "2026-12-19T20:30+01:00",
+     "observee_le": "2026-12-19T20:00+01:00"
     }
    ],
    "titre": "Ne circule plus - 19/12",
-   "message": "La ligne F1 ne circule plus. La reprise de la circulation est estimée à 20h. Un périmètre de sécurité est mis en place.",
+   "message": "La ligne F1 ne circule plus. La reprise de la circulation est estimée à 20h30. Un périmètre de sécurité est mis en place.",
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-19T12:30+01:00",
-   "derniere_observation": "2026-12-19T19:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "T2",
+   "mode": "Tramway",
+   "type": "Perturbation",
+   "cause": "manifestation",
+   "debut": "2026-12-19T12:10+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-19T19:59+01:00",
+     "observee_le": "2026-12-19T20:00+01:00"
+    }
+   ],
+   "titre": "Reprise de la circulation",
+   "message": "La circulation reprend progressivement sur l'ensemble de l'itinéraire. Le trafic reste irrégulier.",
+   "typeobjet": "line",
+   "listeobjet": "T2",
+   "premiere_observation": "2026-12-19T20:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
    "disparue_le": null
   },
   {
@@ -1613,7 +1669,7 @@
    "listeobjet": "T2",
    "premiere_observation": "2026-12-19T12:30+01:00",
    "derniere_observation": "2026-12-19T19:00+01:00",
-   "disparue_le": null
+   "disparue_le": "2026-12-19T20:00+01:00"
   },
   {
    "ligne": "F2",
@@ -1633,14 +1689,18 @@
     {
      "fin": "2026-12-19T20:00+01:00",
      "observee_le": "2026-12-19T17:30+01:00"
+    },
+    {
+     "fin": "2026-12-19T20:30+01:00",
+     "observee_le": "2026-12-19T20:00+01:00"
     }
    ],
    "titre": "Ne circule plus - 19/12",
-   "message": "La ligne F2 ne circule plus. La reprise de la circulation est estimée à 20h. Un périmètre de sécurité est mis en place sur la ligne.",
+   "message": "La ligne F2 ne circule plus. La reprise de la circulation est estimée à 20h30. Un périmètre de sécurité est mis en place sur la ligne.",
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-19T12:30+01:00",
-   "derniere_observation": "2026-12-19T19:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
    "disparue_le": null
   },
   {
@@ -1660,7 +1720,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-17T20:30+01:00",
-   "derniere_observation": "2026-12-19T19:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
    "disparue_le": null
   },
   {
@@ -1681,7 +1741,7 @@
    "listeobjet": "T3",
    "premiere_observation": "2026-12-19T15:30+01:00",
    "derniere_observation": "2026-12-19T19:00+01:00",
-   "disparue_le": null
+   "disparue_le": "2026-12-19T20:00+01:00"
   },
   {
    "ligne": "B",
@@ -1701,7 +1761,7 @@
    "listeobjet": "B",
    "premiere_observation": "2026-12-17T20:30+01:00",
    "derniere_observation": "2026-12-19T19:00+01:00",
-   "disparue_le": null
+   "disparue_le": "2026-12-19T20:00+01:00"
   },
   {
    "ligne": "A",
@@ -1720,7 +1780,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-18T18:30+01:00",
-   "derniere_observation": "2026-12-19T19:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
    "disparue_le": null
   },
   {
@@ -1740,7 +1800,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-18T20:30+01:00",
-   "derniere_observation": "2026-12-19T19:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
    "disparue_le": null
   },
   {
@@ -1760,7 +1820,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-18T18:30+01:00",
-   "derniere_observation": "2026-12-19T19:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
    "disparue_le": null
   },
   {
@@ -1780,7 +1840,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-18T18:30+01:00",
-   "derniere_observation": "2026-12-19T19:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
    "disparue_le": null
   },
   {
@@ -1800,7 +1860,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-18T20:30+01:00",
-   "derniere_observation": "2026-12-19T19:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
    "disparue_le": null
   },
   {
@@ -1820,7 +1880,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-19T13:00+01:00",
-   "derniere_observation": "2026-12-19T19:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
    "disparue_le": null
   },
   {
@@ -1840,7 +1900,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-18T18:30+01:00",
-   "derniere_observation": "2026-12-19T19:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
    "disparue_le": null
   },
   {
@@ -1860,7 +1920,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-18T20:30+01:00",
-   "derniere_observation": "2026-12-19T19:00+01:00",
+   "derniere_observation": "2026-12-19T20:00+01:00",
    "disparue_le": null
   }
  ]
