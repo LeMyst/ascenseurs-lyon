@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-20T11:00+01:00",
+   "derniere_observation": "2026-12-20T11:30+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-20T11:00+01:00",
+   "derniere_observation": "2026-12-20T11:30+01:00",
    "disparue_le": null
   },
   {
@@ -1800,7 +1800,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-18T18:30+01:00",
-   "derniere_observation": "2026-12-20T11:00+01:00",
+   "derniere_observation": "2026-12-20T11:30+01:00",
    "disparue_le": null
   },
   {
@@ -1820,7 +1820,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-18T20:30+01:00",
-   "derniere_observation": "2026-12-20T11:00+01:00",
+   "derniere_observation": "2026-12-20T11:30+01:00",
    "disparue_le": null
   },
   {
@@ -1840,7 +1840,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-18T18:30+01:00",
-   "derniere_observation": "2026-12-20T11:00+01:00",
+   "derniere_observation": "2026-12-20T11:30+01:00",
    "disparue_le": null
   },
   {
@@ -1860,7 +1860,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-18T18:30+01:00",
-   "derniere_observation": "2026-12-20T11:00+01:00",
+   "derniere_observation": "2026-12-20T11:30+01:00",
    "disparue_le": null
   },
   {
@@ -1888,6 +1888,26 @@
    "mode": "Métro",
    "type": "Perturbation",
    "cause": "mouvement social",
+   "debut": "2026-12-20T11:15+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-20T12:30+01:00",
+     "observee_le": "2026-12-20T11:30+01:00"
+    }
+   ],
+   "titre": "Terminus Stade de Gerland Le LOU - 20/12",
+   "message": "La ligne B circule uniquement de St-Genis-Laval Hôp. Sud à Stade de Gerland Le LOU. Les stations de Charpennes Charles Hernu à Debourg ne sont plus desservies. La reprise de la circulation est estimée à 12h30. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "B",
+   "premiere_observation": "2026-12-20T11:30+01:00",
+   "derniere_observation": "2026-12-20T11:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "B",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "mouvement social",
    "debut": "2026-12-20T11:20+01:00",
    "fins": [
     {
@@ -1896,11 +1916,11 @@
     }
    ],
    "titre": "Mouvement social 20/12",
-   "message": "La ligne B circulera uniquement de St-Genis-Laval Hôp. Sud à Stade de Gerland Le LOU, de 11h20 à 12h30. Les stations de Charpennes Charles Hernu à Debourg ne seront plus desservies. Mouvement social",
+   "message": "La ligne B circule uniquement de St-Genis-Laval Hôp. Sud à Stade de Gerland Le LOU, de 11h20 à 12h30. Les stations de Charpennes Charles Hernu à Debourg ne sont plus desservies. Mouvement social",
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-18T20:30+01:00",
-   "derniere_observation": "2026-12-20T11:00+01:00",
+   "derniere_observation": "2026-12-20T11:30+01:00",
    "disparue_le": null
   },
   {
@@ -1920,7 +1940,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-19T13:00+01:00",
-   "derniere_observation": "2026-12-20T11:00+01:00",
+   "derniere_observation": "2026-12-20T11:30+01:00",
    "disparue_le": null
   },
   {
@@ -1940,7 +1960,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-18T18:30+01:00",
-   "derniere_observation": "2026-12-20T11:00+01:00",
+   "derniere_observation": "2026-12-20T11:30+01:00",
    "disparue_le": null
   },
   {
@@ -1960,7 +1980,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-18T20:30+01:00",
-   "derniere_observation": "2026-12-20T11:00+01:00",
+   "derniere_observation": "2026-12-20T11:30+01:00",
    "disparue_le": null
   },
   {
@@ -1980,7 +2000,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-19T22:00+01:00",
-   "derniere_observation": "2026-12-20T11:00+01:00",
+   "derniere_observation": "2026-12-20T11:30+01:00",
    "disparue_le": null
   },
   {
@@ -2000,7 +2020,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-19T22:00+01:00",
-   "derniere_observation": "2026-12-20T11:00+01:00",
+   "derniere_observation": "2026-12-20T11:30+01:00",
    "disparue_le": null
   },
   {
@@ -2020,7 +2040,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-19T22:00+01:00",
-   "derniere_observation": "2026-12-20T11:00+01:00",
+   "derniere_observation": "2026-12-20T11:30+01:00",
    "disparue_le": null
   },
   {
@@ -2040,7 +2060,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-19T22:00+01:00",
-   "derniere_observation": "2026-12-20T11:00+01:00",
+   "derniere_observation": "2026-12-20T11:30+01:00",
    "disparue_le": null
   },
   {
@@ -2060,7 +2080,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-19T22:00+01:00",
-   "derniere_observation": "2026-12-20T11:00+01:00",
+   "derniere_observation": "2026-12-20T11:30+01:00",
    "disparue_le": null
   }
  ]
