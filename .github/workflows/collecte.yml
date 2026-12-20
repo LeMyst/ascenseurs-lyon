@@ -40,6 +40,22 @@ jobs:
     outputs:
       continuer: ${{ steps.heure.outputs.continuer }}
     steps:
+      # Reprises espacées : 1, 3, 5 puis 5 min d'attente. Avec environ 2 min 20 par essai raté,
+      # les cinq essais s'étalent sur 26 min, avant le passage suivant du déclencheur externe.
+      # L'attente précède le contrôle de l'heure, qui arrête ainsi une reprise après minuit.
+      - name: Attendre avant un nouvel essai
+        if: inputs.reprise > 0
+        env:
+          REPRISE: ${{ inputs.reprise }}
+        run: |
+          case "$REPRISE" in
+            1) minutes=1 ;;
+            2) minutes=3 ;;
+            *) minutes=5 ;;
+          esac
+          echo "Reprise $REPRISE : nouvel essai dans $minutes min."
+          sleep "${minutes}m"
+
       - id: heure
         env:
           EVENEMENT: ${{ github.event_name }}
@@ -122,11 +138,11 @@ jobs:
 
       # Flux injoignable (code 3) : la machine n'a pas pu s'y connecter pendant toutes ses
       # tentatives, alors que les collectes voisines réussissent. Nouvelle exécution, donc
-      # nouvelle machine, au plus deux fois. Elle attend la fin de celle-ci (groupe
-      # « collecte ») ; le déclencheur externe la remplace s'il passe entre-temps, et le job
-      # « plage » l'arrête après minuit.
+      # nouvelle machine, au plus quatre fois. Elle attend la fin de celle-ci (groupe
+      # « collecte ») ; le déclencheur externe la remplace s'il passe entre-temps. Le job
+      # « plage » espace les reprises et les arrête après minuit.
       - name: Relancer sur une autre machine
-        if: failure() && steps.releve.outputs.code == '3' && inputs.reprise < 2
+        if: failure() && steps.releve.outputs.code == '3' && inputs.reprise < 4
         env:
           GH_TOKEN: ${{ github.token }}
           REPRISE: ${{ inputs.reprise }}
@@ -135,7 +151,7 @@ jobs:
           suivante=$(( ${REPRISE:-0} + 1 ))
           gh workflow run collecte.yml --repo "$GITHUB_REPOSITORY" --ref main \
             -f reprise="$suivante" -f forcer="${FORCER:-false}"
-          echo "Collecte relancée sur une autre machine (reprise $suivante sur 2)."
+          echo "Collecte relancée sur une autre machine (reprise $suivante sur 4)."
 
   publication:
     needs: collecte
