@@ -13,10 +13,6 @@ on:
         description: "Collecter même entre minuit et 8 h (le flux est alors peu fiable)"
         type: boolean
         default: false
-      reprise:
-        description: "Automatique : nouvel essai après un flux injoignable (0 pour une collecte normale)"
-        type: number
-        default: 0
   # Code ou données modifiés à la main (ex. recompter-collectes) : site régénéré sans collecte.
   # Les commits de collecte, poussés avec GITHUB_TOKEN, ne déclenchent pas ce workflow.
   push:
@@ -26,135 +22,71 @@ on:
       - "data/stations.toml"
       - "data/collectes.csv"
       - ".github/workflows/collecte.yml"
+      - ".github/workflows/releve.yml"
 
+# Une collecte demandée pendant les essais de la précédente attend leur fin.
 concurrency:
   group: collecte
   cancel-in-progress: false
 
+# Droits des essais (releve.yml enregistre les données dans le dépôt).
+permissions:
+  contents: write
+
 jobs:
-  # La nuit, des équipements en panne disparaissent du flux et des escaliers à l'arrêt y
-  # apparaissent : pas de relevé entre minuit et 8 h (heure de Lyon), même en retard.
-  plage:
-    runs-on: ubuntu-latest
-    permissions: {}
-    outputs:
-      continuer: ${{ steps.heure.outputs.continuer }}
-    steps:
-      # Reprises espacées : 1, 3, 5 puis 5 min d'attente. Avec environ 2 min 20 par essai raté,
-      # les cinq essais s'étalent sur 26 min, avant le passage suivant du déclencheur externe.
-      # L'attente précède le contrôle de l'heure, qui arrête ainsi une reprise après minuit.
-      - name: Attendre avant un nouvel essai
-        if: inputs.reprise > 0
-        env:
-          REPRISE: ${{ inputs.reprise }}
-        run: |
-          case "$REPRISE" in
-            1) minutes=1 ;;
-            2) minutes=3 ;;
-            *) minutes=5 ;;
-          esac
-          echo "Reprise $REPRISE : nouvel essai dans $minutes min."
-          sleep "${minutes}m"
+  # Cinq essais au plus, chacun sur une autre machine : celle qui ne joint pas le flux échoue à
+  # toutes ses tentatives. Un essai n'a lieu que si le précédent a trouvé le flux injoignable.
+  # Attentes de 1, 3, 5 puis 5 min : avec environ 2 min 20 par essai raté, les cinq s'étalent
+  # sur 26 min, avant le passage suivant du déclencheur externe. Seul le dernier essai met
+  # l'exécution en échec pour un flux injoignable.
+  essai-1:
+    uses: ./.github/workflows/releve.yml
+    with:
+      forcer: ${{ inputs.forcer || false }}
+    secrets: inherit
 
-      - id: heure
-        env:
-          EVENEMENT: ${{ github.event_name }}
-          FORCER: ${{ inputs.forcer }}
-        run: |
-          heure=$(TZ=Europe/Paris date +%-H)
-          if [ "$EVENEMENT" = "push" ] || [ "$FORCER" = "true" ] || [ "$heure" -ge 8 ]; then
-            echo "continuer=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "Il est $heure h à Lyon : pas de relevé entre minuit et 8 h."
-            echo "continuer=false" >> "$GITHUB_OUTPUT"
-          fi
+  essai-2:
+    needs: essai-1
+    if: needs.essai-1.outputs.injoignable == 'true'
+    uses: ./.github/workflows/releve.yml
+    with:
+      attente: 1
+      forcer: ${{ inputs.forcer || false }}
+    secrets: inherit
 
-  collecte:
-    needs: plage
-    if: needs.plage.outputs.continuer == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write # pour enregistrer les données dans le dépôt
-      actions: write # pour relancer la collecte si le flux est injoignable (dernière étape)
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          # Dernier état de main, et non le commit du déclenchement : une exécution mise en
-          # attente repartirait sinon d'un historique périmé.
-          ref: main
+  essai-3:
+    needs: essai-2
+    if: needs.essai-2.outputs.injoignable == 'true'
+    uses: ./.github/workflows/releve.yml
+    with:
+      attente: 3
+      forcer: ${{ inputs.forcer || false }}
+    secrets: inherit
 
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.15"
+  essai-4:
+    needs: essai-3
+    if: needs.essai-3.outputs.injoignable == 'true'
+    uses: ./.github/workflows/releve.yml
+    with:
+      attente: 5
+      forcer: ${{ inputs.forcer || false }}
+    secrets: inherit
 
-      - name: Installer
-        run: python -m pip install --quiet .
+  essai-5:
+    needs: essai-4
+    if: needs.essai-4.outputs.injoignable == 'true'
+    uses: ./.github/workflows/releve.yml
+    with:
+      attente: 5
+      dernier: true
+      forcer: ${{ inputs.forcer || false }}
+    secrets: inherit
 
-      - name: Relever le flux SYTRAL
-        id: releve
-        # Un simple « push » de code régénère le site sans faire de collecte.
-        if: github.event_name != 'push'
-        env:
-          DATAGRANDLYON_IDENTIFIANT: ${{ secrets.DATAGRANDLYON_IDENTIFIANT }}
-          DATAGRANDLYON_MOT_DE_PASSE: ${{ secrets.DATAGRANDLYON_MOT_DE_PASSE }}
-        # Code de sortie gardé pour la dernière étape (3 : flux injoignable).
-        run: |
-          code=0
-          python -m ascenseurs_lyon collecter || code=$?
-          echo "code=$code" >> "$GITHUB_OUTPUT"
-          exit "$code"
-
-      - name: Enregistrer les données
-        if: github.event_name != 'push'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          if git diff --cached --quiet; then
-            echo "Aucune donnée nouvelle."
-          else
-            git commit --quiet -m "Collecte du $(TZ=Europe/Paris date '+%d/%m/%Y à %H:%M')"
-            # github.com est parfois injoignable quelques secondes : sans nouvel essai, le
-            # relevé, pourtant réussi, serait perdu.
-            for essai in 1 2 3; do
-              if git pull --quiet --rebase && git push --quiet; then
-                break
-              fi
-              git rebase --abort 2>/dev/null || true
-              if [ "$essai" -eq 3 ]; then
-                exit 1
-              fi
-              echo "Envoi impossible (tentative $essai/3), nouvel essai dans $((15 * essai)) s."
-              sleep $((15 * essai))
-            done
-          fi
-
-      - name: Générer le site
-        run: python -m ascenseurs_lyon generer --sortie _site
-
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: _site
-
-      # Flux injoignable (code 3) : la machine n'a pas pu s'y connecter pendant toutes ses
-      # tentatives, alors que les collectes voisines réussissent. Nouvelle exécution, donc
-      # nouvelle machine, au plus quatre fois. Elle attend la fin de celle-ci (groupe
-      # « collecte ») ; le déclencheur externe la remplace s'il passe entre-temps. Le job
-      # « plage » espace les reprises et les arrête après minuit.
-      - name: Relancer sur une autre machine
-        if: failure() && steps.releve.outputs.code == '3' && inputs.reprise < 4
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPRISE: ${{ inputs.reprise }}
-          FORCER: ${{ inputs.forcer }}
-        run: |
-          suivante=$(( ${REPRISE:-0} + 1 ))
-          gh workflow run collecte.yml --repo "$GITHUB_REPOSITORY" --ref main \
-            -f reprise="$suivante" -f forcer="${FORCER:-false}"
-          echo "Collecte relancée sur une autre machine (reprise $suivante sur 4)."
-
+  # Après l'essai qui a réussi. « !cancelled() » : sans lui, les essais suivants, sautés,
+  # feraient aussi sauter la publication.
   publication:
-    needs: collecte
+    needs: [essai-1, essai-2, essai-3, essai-4, essai-5]
+    if: ${{ !cancelled() && contains(needs.*.outputs.publier, 'true') }}
     runs-on: ubuntu-latest
     permissions:
       pages: write

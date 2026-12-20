@@ -1,0 +1,142 @@
+name: Relevé du flux
+
+# Un essai de collecte, appelé jusqu'à cinq fois par collecte.yml dans une même exécution. Chaque
+# job a sa propre machine : si l'une n'arrive pas à joindre le flux, l'essai suivant en change.
+on:
+  workflow_call:
+    inputs:
+      attente:
+        description: "Minutes d'attente avant l'essai"
+        type: number
+        default: 0
+      dernier:
+        description: "Dernier essai : un flux injoignable met l'exécution en échec"
+        type: boolean
+        default: false
+      forcer:
+        description: "Collecter même entre minuit et 8 h"
+        type: boolean
+        default: false
+    secrets:
+      DATAGRANDLYON_IDENTIFIANT:
+        required: true
+      DATAGRANDLYON_MOT_DE_PASSE:
+        required: true
+    outputs:
+      injoignable:
+        description: "« true » si le flux n'a pas répondu : un autre essai est utile"
+        value: ${{ jobs.collecte.outputs.injoignable }}
+      publier:
+        description: "« true » si le site a été généré"
+        value: ${{ jobs.collecte.outputs.publier }}
+
+jobs:
+  # La nuit, des équipements en panne disparaissent du flux et des escaliers à l'arrêt y
+  # apparaissent : pas de relevé entre minuit et 8 h (heure de Lyon), même en retard.
+  plage:
+    runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      continuer: ${{ steps.heure.outputs.continuer }}
+    steps:
+      # Avant le contrôle de l'heure, qui arrête ainsi un nouvel essai après minuit.
+      - name: Attendre avant un nouvel essai
+        if: inputs.attente > 0
+        env:
+          ATTENTE: ${{ inputs.attente }}
+        run: |
+          echo "Nouvel essai dans $ATTENTE min."
+          sleep "${ATTENTE}m"
+
+      - id: heure
+        env:
+          EVENEMENT: ${{ github.event_name }}
+          FORCER: ${{ inputs.forcer }}
+        run: |
+          heure=$(TZ=Europe/Paris date +%-H)
+          if [ "$EVENEMENT" = "push" ] || [ "$FORCER" = "true" ] || [ "$heure" -ge 8 ]; then
+            echo "continuer=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Il est $heure h à Lyon : pas de relevé entre minuit et 8 h."
+            echo "continuer=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  collecte:
+    needs: plage
+    if: needs.plage.outputs.continuer == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # pour enregistrer les données dans le dépôt
+    outputs:
+      injoignable: ${{ steps.releve.outputs.code == '3' }}
+      publier: ${{ steps.site.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Dernier état de main, et non le commit du déclenchement : une exécution mise en
+          # attente repartirait sinon d'un historique périmé.
+          ref: main
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+
+      - name: Installer
+        run: python -m pip install --quiet .
+
+      - name: Relever le flux SYTRAL
+        id: releve
+        # Un simple « push » de code régénère le site sans faire de collecte.
+        if: github.event_name != 'push'
+        env:
+          DATAGRANDLYON_IDENTIFIANT: ${{ secrets.DATAGRANDLYON_IDENTIFIANT }}
+          DATAGRANDLYON_MOT_DE_PASSE: ${{ secrets.DATAGRANDLYON_MOT_DE_PASSE }}
+          DERNIER: ${{ inputs.dernier }}
+        # Flux injoignable (code 3) : avertissement seulement s'il reste un essai, pour que
+        # l'exécution ne soit en échec que si le relevé est perdu. Toute autre erreur (accès
+        # refusé, contenu illisible) est un échec immédiat, sans nouvel essai.
+        run: |
+          code=0
+          python -m ascenseurs_lyon collecter || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -eq 3 ] && [ "$DERNIER" != "true" ]; then
+            echo "::warning title=Flux injoignable::Nouvel essai sur une autre machine."
+            exit 0
+          fi
+          exit "$code"
+
+      - name: Enregistrer les données
+        if: steps.releve.outputs.code == '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "Aucune donnée nouvelle."
+          else
+            git commit --quiet -m "Collecte du $(TZ=Europe/Paris date '+%d/%m/%Y à %H:%M')"
+            # github.com est parfois injoignable quelques secondes : sans nouvel essai, le
+            # relevé, pourtant réussi, serait perdu.
+            for essai in 1 2 3; do
+              if git pull --quiet --rebase && git push --quiet; then
+                break
+              fi
+              git rebase --abort 2>/dev/null || true
+              if [ "$essai" -eq 3 ]; then
+                exit 1
+              fi
+              echo "Envoi impossible (tentative $essai/3), nouvel essai dans $((15 * essai)) s."
+              sleep $((15 * essai))
+            done
+          fi
+
+      # Sans relevé (code vide, « push »), le site est généré quand même.
+      - name: Générer le site
+        if: steps.releve.outputs.code != '3'
+        run: python -m ascenseurs_lyon generer --sortie _site
+
+      - uses: actions/upload-pages-artifact@v5
+        id: site
+        if: steps.releve.outputs.code != '3'
+        with:
+          path: _site
