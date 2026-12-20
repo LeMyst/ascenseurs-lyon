@@ -134,6 +134,21 @@ def test_detour_a_pied_plutot_que_sans_acces(releve, referentiel):
     assert _etats(releve, referentiel)["IUT Feyssine"].niveau == SANS_ACCES
 
 
+def test_manufacture_montluc_detour(referentiel):
+    # Le 971, seul ascenseur, dessert les deux quais ; la rue du Général Mouton-Duvernet y
+    # mène aussi, une centaine de mètres plus loin.
+    panne = _ascenseur(
+        971, 97, "Liaison entre les quais d'arrivée et de départ", "Liaison impossible"
+    )
+    (etat,) = etats_stations([panne], referentiel, {})
+    assert etat.niveau == DETOUR
+    assert "détour à pied d'environ 100\u00a0m" in etat.raisons[0]
+    assert "Mouton-Duvernet" in etat.raisons[0]
+    sans_detour = {**referentiel, 97: replace(referentiel[97], detours={})}
+    (etat,) = etats_stations([panne], sans_detour, {})
+    assert etat.niveau == SANS_ACCES
+
+
 def test_detour_n_efface_pas_les_autres_ascenseurs(releve, referentiel):
     referentiel = dict(referentiel)
     referentiel[58] = StationRef(58, "Hénon", ["C"], detours={581: Detour(581, 300, "test.")})

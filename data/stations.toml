@@ -343,3 +343,15 @@ lignes = ["T1"]
 ascenseur = 961
 distance = 470
 itineraire = "pour rejoindre le boulevard Laurent Bonnevay et le parc de la Feyssine, longer le boulevard Laurent Bonnevay vers l'ouest sur environ 220 m jusqu'au carrefour, puis revenir vers la station par le boulevard Niels Bohr (et inversement)."
+
+[stations.97]
+nom = "Manufacture Montluc"
+lignes = ["T4"]
+
+# 971 : seul ascenseur de la station ; il dessert les deux quais (on traverse les voies à sa
+# sortie). Sans lui, la rue du Général Mouton-Duvernet mène au niveau des quais des deux
+# voies en une centaine de mètres.
+[[stations.97.detours]]
+ascenseur = 971
+distance = 100
+itineraire = "longer la rue du Général Mouton-Duvernet sur une centaine de mètres pour arriver au niveau des quais des deux sens (et inversement)."
