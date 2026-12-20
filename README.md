@@ -219,9 +219,9 @@ Ces points relèvent d'une lecture attentive des textes, pas d'un avis juridique
   externe fonctionne ; sinon, il ne reste que les trois relevés de secours de GitHub, souvent en
   retard.
 - Le flux de data.grandlyon.com ne répond parfois pas à la machine de GitHub qui fait le
-  relevé. La collecte est alors relancée sur une autre machine (deux fois au plus, quelques
-  minutes plus tard) ; si elle échoue encore, ce relevé manque et la précision tombe à
-  1 heure.
+  relevé. La collecte est alors relancée sur une autre machine (quatre fois au plus, de plus en
+  plus espacées, sur moins de 30 minutes) ; si elle échoue encore, ce relevé manque et la
+  précision tombe à 1 heure.
 - Jusqu'à fin novembre 2026 : quatre relevés par jour au plus, donc des reports moins bien vus.
 - Le nombre de reports est un minimum (plusieurs changements entre deux relevés comptent pour un).
 - La date de début est fournie au jour près.

@@ -80,7 +80,11 @@ ascenseurs et alertes trafic). Avec `--fichier`, les alertes trafic ne sont rele
   sur la sortie d'erreur), puis `collecter` sort avec le code 3 (`ErreurReseau` ; 1 pour les
   autres erreurs). Une machine qui ne se connecte pas échoue en général à toutes ses
   tentatives alors que les collectes voisines réussissent : le workflow relance alors la
-  collecte sur une autre machine, au plus deux fois (entrée `reprise`). L'envoi du commit
+  collecte sur une autre machine, au plus quatre fois (entrée `reprise`), après 1, 3, 5 puis
+  5 min d'attente (job `plage`) : les cinq essais tiennent dans les 30 minutes entre deux
+  collectes. Les 19 et 20/12/2026, aucune nouvelle tentative sur la même machine n'a réussi, et
+  16 des 20 échecs venaient des régions `us-west-2` et `us-east-1` (ligne « Region » du
+  journal) : c'est le changement de machine qui compte. L'envoi du commit
   (`git pull --rebase`, `git push`) est réessayé 3 fois.
 - Pas de collecte entre minuit et 8 h (heure de Lyon), sauf entrée `forcer` : le flux est alors
   trompeur (équipements en panne qui disparaissent, escaliers à l'arrêt). Le job `plage` s'en
