@@ -181,7 +181,8 @@ le site applique une détection automatique, signalée comme telle :
   « impossible ».
 
 Quand un chemin sans marches, plus long, remplace un ascenseur (IUT Feyssine : quais ->
-boulevard Laurent Bonnevay), on le déclare dans `[[stations.N.detours]]` (ascenseur, distance,
+boulevard Laurent Bonnevay ; Manufacture Montluc : rue du Général Mouton-Duvernet -> quais),
+on le déclare dans `[[stations.N.detours]]` (ascenseur, distance,
 itinéraire) : sa panne classe la station « détour à pied » et non « sans accès ».
 
 Les plans des stations publiés par l'exploitant, ou une demande au producteur des données
