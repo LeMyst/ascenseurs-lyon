@@ -75,20 +75,25 @@ ascenseurs et alertes trafic). Avec `--fichier`, les alertes trafic ne sont rele
   inventaires facultatifs, interruptions déclarées, détections ignorées).
 - `.github/workflows/collecte.yml` : collecte toutes les 30 minutes de 8 h à minuit, lancée par un
   déclencheur externe (`workflow_dispatch`, voir `README.md`), commit de `data/`, publication. Le
-  `schedule` de GitHub, souvent en retard de plusieurs heures, n'est qu'un secours.
+  `schedule` de GitHub, souvent en retard de plusieurs heures, n'est qu'un secours. Chaque
+  exécution enchaîne jusqu'à cinq essais (jobs `essai-1` à `essai-5`), qui appellent
+  `releve.yml` (workflow réutilisable : contrôle de l'heure, collecte, commit, génération).
 - Flux injoignable : `source._lire_url` fait 3 tentatives (délai de 20 s, chaque échec écrit
   sur la sortie d'erreur), puis `collecter` sort avec le code 3 (`ErreurReseau` ; 1 pour les
   autres erreurs). Une machine qui ne se connecte pas échoue en général à toutes ses
-  tentatives alors que les collectes voisines réussissent : le workflow relance alors la
-  collecte sur une autre machine, au plus quatre fois (entrée `reprise`), après 1, 3, 5 puis
-  5 min d'attente (job `plage`) : les cinq essais tiennent dans les 30 minutes entre deux
-  collectes. Les 19 et 20/12/2026, aucune nouvelle tentative sur la même machine n'a réussi, et
-  16 des 20 échecs venaient des régions `us-west-2` et `us-east-1` (ligne « Region » du
-  journal) : c'est le changement de machine qui compte. L'envoi du commit
+  tentatives alors que les collectes voisines réussissent : l'essai suivant a lieu sur une autre
+  machine (chaque job a la sienne), après 1, 3, 5 puis 5 min d'attente (job `plage`) : les cinq
+  essais tiennent dans les 30 minutes entre deux collectes. Un essai au flux injoignable ne donne
+  qu'un avertissement ; l'exécution n'est en échec que si le cinquième échoue aussi (relevé
+  perdu), ou tout de suite pour une autre erreur, sans nouvel essai. Les 19 et 20/12/2026,
+  aucune nouvelle tentative sur la même machine n'a réussi, et 16 des 20 échecs venaient des
+  régions `us-west-2` et `us-east-1` (ligne « Region » du journal) : c'est le changement de
+  machine qui compte. L'envoi du commit
   (`git pull --rebase`, `git push`) est réessayé 3 fois.
 - Pas de collecte entre minuit et 8 h (heure de Lyon), sauf entrée `forcer` : le flux est alors
-  trompeur (équipements en panne qui disparaissent, escaliers à l'arrêt). Le job `plage` s'en
-  charge. Ne pas élargir la plage sans revoir les règles d'épisode.
+  trompeur (équipements en panne qui disparaissent, escaliers à l'arrêt). Le job `plage` de
+  `releve.yml` s'en charge, avant chaque essai. Ne pas élargir la plage sans revoir les règles
+  d'épisode.
 - Thème sombre par défaut ; interrupteur soleil / lune dans l'en-tête (`role="switch"`, nom
   « Thème sombre » ; `statique/theme.js`, choix retenu dans `localStorage`). Le thème est porté par `<meta name="color-scheme">` ; les
   couleurs sont des `light-dark(clair, sombre)` dans `style.css`. Impression en thème clair.
