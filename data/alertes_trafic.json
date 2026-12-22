@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-22T19:00+01:00",
+   "derniere_observation": "2026-12-22T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-22T19:00+01:00",
+   "derniere_observation": "2026-12-22T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2120,7 +2120,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-20T19:30+01:00",
-   "derniere_observation": "2026-12-22T19:00+01:00",
+   "derniere_observation": "2026-12-22T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2140,7 +2140,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-20T19:30+01:00",
-   "derniere_observation": "2026-12-22T19:00+01:00",
+   "derniere_observation": "2026-12-22T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2160,7 +2160,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-20T19:30+01:00",
-   "derniere_observation": "2026-12-22T19:00+01:00",
+   "derniere_observation": "2026-12-22T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2180,7 +2180,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-20T19:30+01:00",
-   "derniere_observation": "2026-12-22T19:00+01:00",
+   "derniere_observation": "2026-12-22T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2201,7 +2201,7 @@
    "listeobjet": "B",
    "premiere_observation": "2026-12-22T19:00+01:00",
    "derniere_observation": "2026-12-22T19:00+01:00",
-   "disparue_le": null
+   "disparue_le": "2026-12-22T19:30+01:00"
   },
   {
    "ligne": "F2",
@@ -2220,7 +2220,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-20T19:30+01:00",
-   "derniere_observation": "2026-12-22T19:00+01:00",
+   "derniere_observation": "2026-12-22T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2240,7 +2240,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-21T19:30+01:00",
-   "derniere_observation": "2026-12-22T19:00+01:00",
+   "derniere_observation": "2026-12-22T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2260,7 +2260,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-21T19:30+01:00",
-   "derniere_observation": "2026-12-22T19:00+01:00",
+   "derniere_observation": "2026-12-22T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2280,7 +2280,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-21T19:30+01:00",
-   "derniere_observation": "2026-12-22T19:00+01:00",
+   "derniere_observation": "2026-12-22T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2300,7 +2300,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-21T19:30+01:00",
-   "derniere_observation": "2026-12-22T19:00+01:00",
+   "derniere_observation": "2026-12-22T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2320,7 +2320,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-21T19:30+01:00",
-   "derniere_observation": "2026-12-22T19:00+01:00",
+   "derniere_observation": "2026-12-22T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2340,7 +2340,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-21T19:30+01:00",
-   "derniere_observation": "2026-12-22T19:00+01:00",
+   "derniere_observation": "2026-12-22T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2360,7 +2360,167 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-21T19:30+01:00",
-   "derniere_observation": "2026-12-22T19:00+01:00",
+   "derniere_observation": "2026-12-22T19:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "A",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-24T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-24T22:15+01:00",
+     "observee_le": "2026-12-22T19:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 24/12",
+   "message": "La ligne A ne circulera pas jusqu'à 6h du matin, puis de 12h15 à 14h, puis de 20h à 22h. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "A",
+   "premiere_observation": "2026-12-22T19:30+01:00",
+   "derniere_observation": "2026-12-22T19:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "B",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-24T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-24T22:15+01:00",
+     "observee_le": "2026-12-22T19:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 24/12",
+   "message": "La ligne B ne circulera pas jusqu'à 6h, puis de 12h30 à 14h, puis de 20h30 à 22h. Des circulations partielles sont également à prévoir le 24/12. Consultez les informations ci-après. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "B",
+   "premiere_observation": "2026-12-22T19:30+01:00",
+   "derniere_observation": "2026-12-22T19:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "D",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-24T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-24T22:15+01:00",
+     "observee_le": "2026-12-22T19:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 24/12",
+   "message": "La ligne D ne circulera pas jusqu'à 6h du matin, puis de 12h30 à 14h, puis de 20h30 à 22h. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "D",
+   "premiere_observation": "2026-12-22T19:30+01:00",
+   "derniere_observation": "2026-12-22T19:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "F1",
+   "mode": "Funiculaire",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-24T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-24T22:15+01:00",
+     "observee_le": "2026-12-22T19:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 24/12",
+   "message": "La ligne F1 ne circulera pas jusqu'à 6h du matin, puis de 13h à 14h, puis de 21h à 22h. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "F1",
+   "premiere_observation": "2026-12-22T19:30+01:00",
+   "derniere_observation": "2026-12-22T19:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "B",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-24T11:00+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-24T12:30+01:00",
+     "observee_le": "2026-12-22T19:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 24/12",
+   "message": "La ligne B circulera uniquement de Jean Macé à Charpennes Charles Hernu, de 11h à 12h30. Les stations de Place Jean Jaurès à St-Genis-Laval Hôp. Sud ne seront plus desservies. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "B",
+   "premiere_observation": "2026-12-22T19:30+01:00",
+   "derniere_observation": "2026-12-22T19:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "F2",
+   "mode": "Funiculaire",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-24T13:00+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-24T22:15+01:00",
+     "observee_le": "2026-12-22T19:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 24/12",
+   "message": "La ligne F2 ne circulera pas de 13h à 14h puis de 21h à 22h. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "F2",
+   "premiere_observation": "2026-12-22T19:30+01:00",
+   "derniere_observation": "2026-12-22T19:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "B",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-24T18:45+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-24T19:00+01:00",
+     "observee_le": "2026-12-22T19:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 24/12",
+   "message": "La ligne B circulera uniquement de Jean Macé à Charpennes Charles Hernu, de 18h45 à 19h. Les stations de Place Jean Jaurès à St-Genis-Laval Hôp. Sud ne seront plus desservies. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "B",
+   "premiere_observation": "2026-12-22T19:30+01:00",
+   "derniere_observation": "2026-12-22T19:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "B",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-24T19:00+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-24T19:30+01:00",
+     "observee_le": "2026-12-22T19:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 24/12",
+   "message": "La ligne B circulera uniquement de Gare d'Oullins à Charpennes Charles Hernu, de 19h à 19h30. Les stations de Oullins Centre à St-Genis-Laval Hôp. Sud ne seront plus desservies. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "B",
+   "premiere_observation": "2026-12-22T19:30+01:00",
+   "derniere_observation": "2026-12-22T19:30+01:00",
    "disparue_le": null
   }
  ]
