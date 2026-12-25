@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-25T18:30+01:00",
+   "derniere_observation": "2026-12-25T19:00+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-25T18:30+01:00",
+   "derniere_observation": "2026-12-25T19:00+01:00",
    "disparue_le": null
   },
   {
@@ -2744,7 +2744,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-23T19:30+01:00",
-   "derniere_observation": "2026-12-25T18:30+01:00",
+   "derniere_observation": "2026-12-25T19:00+01:00",
    "disparue_le": null
   },
   {
@@ -2764,7 +2764,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-23T19:30+01:00",
-   "derniere_observation": "2026-12-25T18:30+01:00",
+   "derniere_observation": "2026-12-25T19:00+01:00",
    "disparue_le": null
   },
   {
@@ -2784,7 +2784,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-23T19:30+01:00",
-   "derniere_observation": "2026-12-25T18:30+01:00",
+   "derniere_observation": "2026-12-25T19:00+01:00",
    "disparue_le": null
   },
   {
@@ -2804,7 +2804,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-23T19:30+01:00",
-   "derniere_observation": "2026-12-25T18:30+01:00",
+   "derniere_observation": "2026-12-25T19:00+01:00",
    "disparue_le": null
   },
   {
@@ -2824,7 +2824,27 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-23T19:30+01:00",
-   "derniere_observation": "2026-12-25T18:30+01:00",
+   "derniere_observation": "2026-12-25T19:00+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "T3",
+   "mode": "Tramway",
+   "type": "Perturbation",
+   "cause": "panne d'aiguillage",
+   "debut": "2026-12-25T18:43+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-25T22:00+01:00",
+     "observee_le": "2026-12-25T19:00+01:00"
+    }
+   ],
+   "titre": "Station Vaulx - la Soie non desservie - 25/12",
+   "message": "La station Vaulx-en-Velin La Soie en direction de Meyzieu ZI n'est plus desservie. La reprise de la circulation est estimée à 22h. Vous pouvez prendre le tramway T7 en direction de Decines OL Vallée. Une panne d'aiguillage empêche la ligne de circuler normalement.",
+   "typeobjet": "line",
+   "listeobjet": "T3",
+   "premiere_observation": "2026-12-25T19:00+01:00",
+   "derniere_observation": "2026-12-25T19:00+01:00",
    "disparue_le": null
   },
   {
@@ -2844,7 +2864,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-23T20:00+01:00",
-   "derniere_observation": "2026-12-25T18:30+01:00",
+   "derniere_observation": "2026-12-25T19:00+01:00",
    "disparue_le": null
   },
   {
@@ -2864,7 +2884,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-24T19:33+01:00",
-   "derniere_observation": "2026-12-25T18:30+01:00",
+   "derniere_observation": "2026-12-25T19:00+01:00",
    "disparue_le": null
   },
   {
@@ -2884,7 +2904,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-24T19:33+01:00",
-   "derniere_observation": "2026-12-25T18:30+01:00",
+   "derniere_observation": "2026-12-25T19:00+01:00",
    "disparue_le": null
   },
   {
@@ -2904,7 +2924,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-24T19:33+01:00",
-   "derniere_observation": "2026-12-25T18:30+01:00",
+   "derniere_observation": "2026-12-25T19:00+01:00",
    "disparue_le": null
   },
   {
@@ -2924,7 +2944,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-24T19:33+01:00",
-   "derniere_observation": "2026-12-25T18:30+01:00",
+   "derniere_observation": "2026-12-25T19:00+01:00",
    "disparue_le": null
   },
   {
@@ -2944,7 +2964,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-24T19:33+01:00",
-   "derniere_observation": "2026-12-25T18:30+01:00",
+   "derniere_observation": "2026-12-25T19:00+01:00",
    "disparue_le": null
   }
  ]
