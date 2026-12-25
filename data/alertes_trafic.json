@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-25T19:00+01:00",
+   "derniere_observation": "2026-12-25T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-25T19:00+01:00",
+   "derniere_observation": "2026-12-25T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2744,7 +2744,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-23T19:30+01:00",
-   "derniere_observation": "2026-12-25T19:00+01:00",
+   "derniere_observation": "2026-12-25T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2764,7 +2764,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-23T19:30+01:00",
-   "derniere_observation": "2026-12-25T19:00+01:00",
+   "derniere_observation": "2026-12-25T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2784,7 +2784,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-23T19:30+01:00",
-   "derniere_observation": "2026-12-25T19:00+01:00",
+   "derniere_observation": "2026-12-25T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2804,7 +2804,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-23T19:30+01:00",
-   "derniere_observation": "2026-12-25T19:00+01:00",
+   "derniere_observation": "2026-12-25T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2824,7 +2824,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-23T19:30+01:00",
-   "derniere_observation": "2026-12-25T19:00+01:00",
+   "derniere_observation": "2026-12-25T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2844,7 +2844,7 @@
    "typeobjet": "line",
    "listeobjet": "T3",
    "premiere_observation": "2026-12-25T19:00+01:00",
-   "derniere_observation": "2026-12-25T19:00+01:00",
+   "derniere_observation": "2026-12-25T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2860,11 +2860,31 @@
     }
    ],
    "titre": "Mouvement social 25/12",
-   "message": "La ligne B circulera uniquement de Jean Macé à Charpennes Charles Hernu, de 19h à 19h30. Les stations de Place Jean Jaurès à St-Genis-Laval Hôp. Sud ne seront plus desservies. Mouvement social",
+   "message": "La ligne B circule uniquement de Jean Macé à Charpennes Charles Hernu, de 19h à 19h30. Les stations de Place Jean Jaurès à St-Genis-Laval Hôp. Sud ne sont plus desservies. Mouvement social",
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-23T20:00+01:00",
-   "derniere_observation": "2026-12-25T19:00+01:00",
+   "derniere_observation": "2026-12-25T19:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "B",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-25T19:07+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-25T20:30+01:00",
+     "observee_le": "2026-12-25T19:30+01:00"
+    }
+   ],
+   "titre": "Terminus Jean Macé - 25/12",
+   "message": "La ligne B circule uniquement de Jean Macé à Charpennes Charles Hernu. Les stations de Place Jean Jaurès à St-Genis-Laval Hôp. Sud ne sont plus desservies. La reprise de la circulation est estimée à 20h30. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "B",
+   "premiere_observation": "2026-12-25T19:30+01:00",
+   "derniere_observation": "2026-12-25T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2884,7 +2904,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-24T19:33+01:00",
-   "derniere_observation": "2026-12-25T19:00+01:00",
+   "derniere_observation": "2026-12-25T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2904,7 +2924,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-24T19:33+01:00",
-   "derniere_observation": "2026-12-25T19:00+01:00",
+   "derniere_observation": "2026-12-25T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2917,14 +2937,18 @@
     {
      "fin": "2026-12-26T22:00+01:00",
      "observee_le": "2026-12-24T19:33+01:00"
+    },
+    {
+     "fin": "2026-12-26T14:00+01:00",
+     "observee_le": "2026-12-25T19:30+01:00"
     }
    ],
    "titre": "Mouvement social 26/12",
-   "message": "La ligne D ne circulera pas jusqu'à 6h du matin, puis de 12h30 à 14h, puis de 20h30 à 22h. Mouvement social",
+   "message": "La ligne D ne circulera pas jusqu'à 6h du matin, puis de 12h30 à 14h. Mouvement social",
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-24T19:33+01:00",
-   "derniere_observation": "2026-12-25T19:00+01:00",
+   "derniere_observation": "2026-12-25T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2944,7 +2968,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-24T19:33+01:00",
-   "derniere_observation": "2026-12-25T19:00+01:00",
+   "derniere_observation": "2026-12-25T19:30+01:00",
    "disparue_le": null
   },
   {
@@ -2964,7 +2988,107 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-24T19:33+01:00",
-   "derniere_observation": "2026-12-25T19:00+01:00",
+   "derniere_observation": "2026-12-25T19:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "A",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-27T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-27T22:00+01:00",
+     "observee_le": "2026-12-25T19:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 27/12",
+   "message": "La ligne A ne circulera pas jusqu'à 6h du matin, puis de 12h à 14h, puis de 17h30 à 22h. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "A",
+   "premiere_observation": "2026-12-25T19:30+01:00",
+   "derniere_observation": "2026-12-25T19:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "B",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-27T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-27T22:00+01:00",
+     "observee_le": "2026-12-25T19:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 27/12",
+   "message": "La ligne B ne circulera pas jusqu'à 6h du matin, puis de 11h10 à 14h, puis de 18h15 à 22h. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "B",
+   "premiere_observation": "2026-12-25T19:30+01:00",
+   "derniere_observation": "2026-12-25T19:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "D",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-27T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-27T14:00+01:00",
+     "observee_le": "2026-12-25T19:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 27/12",
+   "message": "La ligne D ne circulera pas jusqu'à 6h du matin, puis de 12h30 à 14h. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "D",
+   "premiere_observation": "2026-12-25T19:30+01:00",
+   "derniere_observation": "2026-12-25T19:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "F1",
+   "mode": "Funiculaire",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-27T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-27T14:00+01:00",
+     "observee_le": "2026-12-25T19:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 27/12",
+   "message": "La ligne F1 ne circulera pas jusqu'à 6h du matin, puis de 13h à 14h. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "F1",
+   "premiere_observation": "2026-12-25T19:30+01:00",
+   "derniere_observation": "2026-12-25T19:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "F2",
+   "mode": "Funiculaire",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-27T13:00+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-27T14:00+01:00",
+     "observee_le": "2026-12-25T19:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 27/12",
+   "message": "La ligne F2 ne circulera pas de 13h à 14h. Mouvement social",
+   "typeobjet": "line",
+   "listeobjet": "F2",
+   "premiere_observation": "2026-12-25T19:30+01:00",
+   "derniere_observation": "2026-12-25T19:30+01:00",
    "disparue_le": null
   }
  ]
