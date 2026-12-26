@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-25T23:30+01:00",
+   "derniere_observation": "2026-12-26T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-25T23:30+01:00",
+   "derniere_observation": "2026-12-26T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -2745,7 +2745,7 @@
    "listeobjet": "A",
    "premiere_observation": "2026-12-23T19:30+01:00",
    "derniere_observation": "2026-12-25T23:30+01:00",
-   "disparue_le": null
+   "disparue_le": "2026-12-26T08:00+01:00"
   },
   {
    "ligne": "B",
@@ -2765,7 +2765,7 @@
    "listeobjet": "B",
    "premiere_observation": "2026-12-23T19:30+01:00",
    "derniere_observation": "2026-12-25T23:30+01:00",
-   "disparue_le": null
+   "disparue_le": "2026-12-26T08:00+01:00"
   },
   {
    "ligne": "D",
@@ -2785,7 +2785,7 @@
    "listeobjet": "D",
    "premiere_observation": "2026-12-23T19:30+01:00",
    "derniere_observation": "2026-12-25T23:30+01:00",
-   "disparue_le": null
+   "disparue_le": "2026-12-26T08:00+01:00"
   },
   {
    "ligne": "F1",
@@ -2805,7 +2805,7 @@
    "listeobjet": "F1",
    "premiere_observation": "2026-12-23T19:30+01:00",
    "derniere_observation": "2026-12-25T23:30+01:00",
-   "disparue_le": null
+   "disparue_le": "2026-12-26T08:00+01:00"
   },
   {
    "ligne": "F2",
@@ -2825,7 +2825,7 @@
    "listeobjet": "F2",
    "premiere_observation": "2026-12-23T19:30+01:00",
    "derniere_observation": "2026-12-25T23:30+01:00",
-   "disparue_le": null
+   "disparue_le": "2026-12-26T08:00+01:00"
   },
   {
    "ligne": "T3",
@@ -2849,7 +2849,7 @@
    "listeobjet": "T3",
    "premiere_observation": "2026-12-25T19:00+01:00",
    "derniere_observation": "2026-12-25T23:30+01:00",
-   "disparue_le": null
+   "disparue_le": "2026-12-26T08:00+01:00"
   },
   {
    "ligne": "B",
@@ -2904,11 +2904,11 @@
     }
    ],
    "titre": "Mouvement social 26/12",
-   "message": "La ligne A ne circulera pas jusqu'à 6h du matin, puis de 12h à 14h, puis de 20h à 22h. Mouvement social",
+   "message": "La ligne A ne circule pas jusqu'à 6h du matin, puis de 12h à 14h, puis de 20h à 22h. Mouvement social",
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-24T19:33+01:00",
-   "derniere_observation": "2026-12-25T23:30+01:00",
+   "derniere_observation": "2026-12-26T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -2924,11 +2924,11 @@
     }
    ],
    "titre": "Mouvement social 26/12",
-   "message": "La ligne B ne circulera pas jusqu'à 6h, puis de 11h10 à 22h. Mouvement social",
+   "message": "La ligne B ne circule pas jusqu'à 6h, puis de 11h10 à 22h. Mouvement social",
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-24T19:33+01:00",
-   "derniere_observation": "2026-12-25T23:30+01:00",
+   "derniere_observation": "2026-12-26T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -2948,11 +2948,11 @@
     }
    ],
    "titre": "Mouvement social 26/12",
-   "message": "La ligne D ne circulera pas jusqu'à 6h du matin, puis de 12h30 à 14h. Mouvement social",
+   "message": "La ligne D ne circule pas jusqu'à 6h du matin, puis de 12h30 à 14h. Mouvement social",
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-24T19:33+01:00",
-   "derniere_observation": "2026-12-25T23:30+01:00",
+   "derniere_observation": "2026-12-26T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -2968,11 +2968,11 @@
     }
    ],
    "titre": "Mouvement social 26/12",
-   "message": "La ligne F1 ne circulera pas jusqu'à 6h, puis de 13h à 14h. Mouvement social",
+   "message": "La ligne F1 ne circule pas jusqu'à 6h, puis de 13h à 14h. Mouvement social",
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-24T19:33+01:00",
-   "derniere_observation": "2026-12-25T23:30+01:00",
+   "derniere_observation": "2026-12-26T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -2992,7 +2992,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-24T19:33+01:00",
-   "derniere_observation": "2026-12-25T23:30+01:00",
+   "derniere_observation": "2026-12-26T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -3012,7 +3012,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-25T19:30+01:00",
-   "derniere_observation": "2026-12-25T23:30+01:00",
+   "derniere_observation": "2026-12-26T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -3032,7 +3032,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-25T19:30+01:00",
-   "derniere_observation": "2026-12-25T23:30+01:00",
+   "derniere_observation": "2026-12-26T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -3052,7 +3052,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-25T19:30+01:00",
-   "derniere_observation": "2026-12-25T23:30+01:00",
+   "derniere_observation": "2026-12-26T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -3072,7 +3072,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-25T19:30+01:00",
-   "derniere_observation": "2026-12-25T23:30+01:00",
+   "derniere_observation": "2026-12-26T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -3092,7 +3092,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-25T19:30+01:00",
-   "derniere_observation": "2026-12-25T23:30+01:00",
+   "derniere_observation": "2026-12-26T08:00+01:00",
    "disparue_le": null
   }
  ]
