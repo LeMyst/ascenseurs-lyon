@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-26T16:03+01:00",
+   "derniere_observation": "2026-12-26T16:30+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-26T16:03+01:00",
+   "derniere_observation": "2026-12-26T16:30+01:00",
    "disparue_le": null
   },
   {
@@ -2908,7 +2908,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-24T19:33+01:00",
-   "derniere_observation": "2026-12-26T16:03+01:00",
+   "derniere_observation": "2026-12-26T16:30+01:00",
    "disparue_le": null
   },
   {
@@ -2928,7 +2928,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-24T19:33+01:00",
-   "derniere_observation": "2026-12-26T16:03+01:00",
+   "derniere_observation": "2026-12-26T16:30+01:00",
    "disparue_le": null
   },
   {
@@ -2996,6 +2996,46 @@
    "disparue_le": "2026-12-26T14:30+01:00"
   },
   {
+   "ligne": "T1",
+   "mode": "Tramway",
+   "type": "Perturbation",
+   "cause": "panne de signalisation",
+   "debut": "2026-12-26T16:19+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-26T17:30+01:00",
+     "observee_le": "2026-12-26T16:30+01:00"
+    }
+   ],
+   "titre": "Terminus Université Lyon 1 - 26/12",
+   "message": "La ligne T1 circule uniquement de Université Lyon 1 à Debourg. Les stations de La Doua - Gaston Berger à IUT Feyssine ne sont plus desservies. La reprise de la circulation est estimée à 17h30. Une panne de signalisation empêche la ligne de circuler normalement.",
+   "typeobjet": "line",
+   "listeobjet": "T1",
+   "premiere_observation": "2026-12-26T16:30+01:00",
+   "derniere_observation": "2026-12-26T16:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "T4",
+   "mode": "Tramway",
+   "type": "Perturbation",
+   "cause": "panne de signalisation",
+   "debut": "2026-12-26T16:21+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-26T17:30+01:00",
+     "observee_le": "2026-12-26T16:30+01:00"
+    }
+   ],
+   "titre": "Terminus Université Lyon 1 - 26/12",
+   "message": "La ligne T4 circule uniquement de Hôp. Feyzin Vénissieux à Université Lyon 1. Les stations de IUT Feyssine à La Doua - Gaston Berger ne sont plus desservies. La reprise de la circulation est estimée à 17h30. Une panne de signalisation empêche la ligne de circuler normalement.",
+   "typeobjet": "line",
+   "listeobjet": "T4",
+   "premiere_observation": "2026-12-26T16:30+01:00",
+   "derniere_observation": "2026-12-26T16:30+01:00",
+   "disparue_le": null
+  },
+  {
    "ligne": "A",
    "mode": "Métro",
    "type": "Perturbation",
@@ -3012,7 +3052,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-25T19:30+01:00",
-   "derniere_observation": "2026-12-26T16:03+01:00",
+   "derniere_observation": "2026-12-26T16:30+01:00",
    "disparue_le": null
   },
   {
@@ -3032,7 +3072,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-25T19:30+01:00",
-   "derniere_observation": "2026-12-26T16:03+01:00",
+   "derniere_observation": "2026-12-26T16:30+01:00",
    "disparue_le": null
   },
   {
@@ -3052,7 +3092,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-25T19:30+01:00",
-   "derniere_observation": "2026-12-26T16:03+01:00",
+   "derniere_observation": "2026-12-26T16:30+01:00",
    "disparue_le": null
   },
   {
@@ -3072,7 +3112,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-25T19:30+01:00",
-   "derniere_observation": "2026-12-26T16:03+01:00",
+   "derniere_observation": "2026-12-26T16:30+01:00",
    "disparue_le": null
   },
   {
@@ -3092,7 +3132,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-25T19:30+01:00",
-   "derniere_observation": "2026-12-26T16:03+01:00",
+   "derniere_observation": "2026-12-26T16:30+01:00",
    "disparue_le": null
   }
  ]
