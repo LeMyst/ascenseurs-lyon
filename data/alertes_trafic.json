@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-27T21:00+01:00",
+   "derniere_observation": "2026-12-27T21:30+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-27T21:00+01:00",
+   "derniere_observation": "2026-12-27T21:30+01:00",
    "disparue_le": null
   },
   {
@@ -3052,7 +3052,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-25T19:30+01:00",
-   "derniere_observation": "2026-12-27T21:00+01:00",
+   "derniere_observation": "2026-12-27T21:30+01:00",
    "disparue_le": null
   },
   {
@@ -3072,7 +3072,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-25T19:30+01:00",
-   "derniere_observation": "2026-12-27T21:00+01:00",
+   "derniere_observation": "2026-12-27T21:30+01:00",
    "disparue_le": null
   },
   {
@@ -3152,7 +3152,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-26T19:30+01:00",
-   "derniere_observation": "2026-12-27T21:00+01:00",
+   "derniere_observation": "2026-12-27T21:30+01:00",
    "disparue_le": null
   },
   {
@@ -3172,7 +3172,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-26T19:30+01:00",
-   "derniere_observation": "2026-12-27T21:00+01:00",
+   "derniere_observation": "2026-12-27T21:30+01:00",
    "disparue_le": null
   },
   {
@@ -3192,7 +3192,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-26T19:30+01:00",
-   "derniere_observation": "2026-12-27T21:00+01:00",
+   "derniere_observation": "2026-12-27T21:30+01:00",
    "disparue_le": null
   },
   {
@@ -3212,7 +3212,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-26T19:30+01:00",
-   "derniere_observation": "2026-12-27T21:00+01:00",
+   "derniere_observation": "2026-12-27T21:30+01:00",
    "disparue_le": null
   },
   {
@@ -3232,7 +3232,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-26T19:30+01:00",
-   "derniere_observation": "2026-12-27T21:00+01:00",
+   "derniere_observation": "2026-12-27T21:30+01:00",
    "disparue_le": null
   },
   {
@@ -3252,7 +3252,107 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-26T19:30+01:00",
-   "derniere_observation": "2026-12-27T21:00+01:00",
+   "derniere_observation": "2026-12-27T21:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "A",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-29T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-29T22:00+01:00",
+     "observee_le": "2026-12-27T21:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 29/12",
+   "message": "Le 29 décembre, la ligne A ne circulera pas jusqu'à 6h du matin, puis de 12h à 14h, puis de 20h à 22h.",
+   "typeobjet": "line",
+   "listeobjet": "A",
+   "premiere_observation": "2026-12-27T21:30+01:00",
+   "derniere_observation": "2026-12-27T21:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "B",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-29T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-29T22:00+01:00",
+     "observee_le": "2026-12-27T21:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 29/12",
+   "message": "Le 29 décembre, la ligne B ne circulera pas jusqu'à 6h du matin, puis de 11h10 à 14h, puis de 20h30 à 22h. Des circulations partielles sont également à prévoir le 29/12. Voir information ci-après.",
+   "typeobjet": "line",
+   "listeobjet": "B",
+   "premiere_observation": "2026-12-27T21:30+01:00",
+   "derniere_observation": "2026-12-27T21:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "D",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-29T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-29T14:00+01:00",
+     "observee_le": "2026-12-27T21:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 29/12",
+   "message": "Le 29 décembre, la ligne D ne circulera pas jusqu'à 6h du matin, puis de 12h30 à 14h.",
+   "typeobjet": "line",
+   "listeobjet": "D",
+   "premiere_observation": "2026-12-27T21:30+01:00",
+   "derniere_observation": "2026-12-27T21:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "F1",
+   "mode": "Funiculaire",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-29T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-29T06:00+01:00",
+     "observee_le": "2026-12-27T21:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 29/12",
+   "message": "Le 29 décembre, la ligne F1 ne circulera qu'à partir de 6h du matin.",
+   "typeobjet": "line",
+   "listeobjet": "F1",
+   "premiere_observation": "2026-12-27T21:30+01:00",
+   "derniere_observation": "2026-12-27T21:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "B",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "mouvement social",
+   "debut": "2026-12-29T18:45+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-29T19:15+01:00",
+     "observee_le": "2026-12-27T21:30+01:00"
+    }
+   ],
+   "titre": "Mouvement social 29/12",
+   "message": "La ligne B circulera uniquement de Stade de Gerland Le LOU à Charpennes Charles Hernu, de 18h45 à 19h15. Les stations de Gare d'Oullins à St-Genis-Laval Hôp. Sud ne seront plus desservies.",
+   "typeobjet": "line",
+   "listeobjet": "B",
+   "premiere_observation": "2026-12-27T21:30+01:00",
+   "derniere_observation": "2026-12-27T21:30+01:00",
    "disparue_le": null
   }
  ]
