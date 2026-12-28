@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-28T09:30+01:00",
+   "derniere_observation": "2026-12-28T10:00+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-28T09:30+01:00",
+   "derniere_observation": "2026-12-28T10:00+01:00",
    "disparue_le": null
   },
   {
@@ -3152,7 +3152,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-26T19:30+01:00",
-   "derniere_observation": "2026-12-28T09:30+01:00",
+   "derniere_observation": "2026-12-28T10:00+01:00",
    "disparue_le": null
   },
   {
@@ -3172,7 +3172,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-26T19:30+01:00",
-   "derniere_observation": "2026-12-28T09:30+01:00",
+   "derniere_observation": "2026-12-28T10:00+01:00",
    "disparue_le": null
   },
   {
@@ -3232,7 +3232,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-26T19:30+01:00",
-   "derniere_observation": "2026-12-28T09:30+01:00",
+   "derniere_observation": "2026-12-28T10:00+01:00",
    "disparue_le": null
   },
   {
@@ -3252,7 +3252,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-26T19:30+01:00",
-   "derniere_observation": "2026-12-28T09:30+01:00",
+   "derniere_observation": "2026-12-28T10:00+01:00",
    "disparue_le": null
   },
   {
@@ -3272,7 +3272,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-27T21:30+01:00",
-   "derniere_observation": "2026-12-28T09:30+01:00",
+   "derniere_observation": "2026-12-28T10:00+01:00",
    "disparue_le": null
   },
   {
@@ -3292,7 +3292,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-27T21:30+01:00",
-   "derniere_observation": "2026-12-28T09:30+01:00",
+   "derniere_observation": "2026-12-28T10:00+01:00",
    "disparue_le": null
   },
   {
@@ -3312,7 +3312,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-27T21:30+01:00",
-   "derniere_observation": "2026-12-28T09:30+01:00",
+   "derniere_observation": "2026-12-28T10:00+01:00",
    "disparue_le": null
   },
   {
@@ -3332,7 +3332,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-27T21:30+01:00",
-   "derniere_observation": "2026-12-28T09:30+01:00",
+   "derniere_observation": "2026-12-28T10:00+01:00",
    "disparue_le": null
   },
   {
@@ -3352,7 +3352,47 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-27T21:30+01:00",
-   "derniere_observation": "2026-12-28T09:30+01:00",
+   "derniere_observation": "2026-12-28T10:00+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "F1",
+   "mode": "Funiculaire",
+   "type": "Perturbation",
+   "cause": "travaux",
+   "debut": "2027-01-04T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2027-03-22T01:30+01:00",
+     "observee_le": "2026-12-28T10:00+01:00"
+    }
+   ],
+   "titre": "Ne circulera pas - 04/01 au 21/03",
+   "message": "Le funiculaire F1 ne circulera pas pour permettre la réalisation d'une Grande Inspection réglementaire. Nous mettrons à disposition des bus relais qui desserviront les stations Saint-Just, Minimes et Fourvière. Plus d'information ici. —————————————————————————————————————————————————————————— The F1 funicular will not be in service to allow in-depth maintenance work. A replacement bus service will be available, serving Saint-Just, Minimes, and Fourvière. More information available here.",
+   "typeobjet": "line",
+   "listeobjet": "F1",
+   "premiere_observation": "2026-12-28T10:00+01:00",
+   "derniere_observation": "2026-12-28T10:00+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "F2",
+   "mode": "Funiculaire",
+   "type": "Information",
+   "cause": "information ligne",
+   "debut": "2027-01-04T04:30+01:00",
+   "fins": [
+    {
+     "fin": "2027-03-22T01:30+01:00",
+     "observee_le": "2026-12-28T10:00+01:00"
+    }
+   ],
+   "titre": "04/01 au 21/03 - F2 | Horaires renforcés",
+   "message": "En raison de la fermeture du F1 pour la Grande Inspection réglementaire, le funiculaire F2 circulera exceptionnellement avec des horaires renforcés de 5h20 à 0h00 et jusqu'à 1h06 les vendredis et samedis. Plus d'informations ici. —————————————————————————————————————————————————————————— Due to the in-depth maintenance closure of the F1 line, the F2 funicular will exceptionally operate with extended service hours from 5:20 a.m. to 12:00 a.m., and until 1:06 a.m. on Fridays and Saturdays. More information available here.",
+   "typeobjet": "line",
+   "listeobjet": "F2",
+   "premiere_observation": "2026-12-28T10:00+01:00",
+   "derniere_observation": "2026-12-28T10:00+01:00",
    "disparue_le": null
   },
   {
@@ -3372,7 +3412,7 @@
    "typeobjet": "stop_point",
    "listeobjet": "30200",
    "premiere_observation": "2026-12-28T09:30+01:00",
-   "derniere_observation": "2026-12-28T09:30+01:00",
+   "derniere_observation": "2026-12-28T10:00+01:00",
    "disparue_le": null
   }
  ]
