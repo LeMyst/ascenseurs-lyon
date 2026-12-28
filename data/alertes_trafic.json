@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-28T09:03+01:00",
+   "derniere_observation": "2026-12-28T09:30+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-28T09:03+01:00",
+   "derniere_observation": "2026-12-28T09:30+01:00",
    "disparue_le": null
   },
   {
@@ -3152,7 +3152,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-26T19:30+01:00",
-   "derniere_observation": "2026-12-28T09:03+01:00",
+   "derniere_observation": "2026-12-28T09:30+01:00",
    "disparue_le": null
   },
   {
@@ -3172,7 +3172,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-26T19:30+01:00",
-   "derniere_observation": "2026-12-28T09:03+01:00",
+   "derniere_observation": "2026-12-28T09:30+01:00",
    "disparue_le": null
   },
   {
@@ -3232,7 +3232,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-26T19:30+01:00",
-   "derniere_observation": "2026-12-28T09:03+01:00",
+   "derniere_observation": "2026-12-28T09:30+01:00",
    "disparue_le": null
   },
   {
@@ -3252,7 +3252,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-26T19:30+01:00",
-   "derniere_observation": "2026-12-28T09:03+01:00",
+   "derniere_observation": "2026-12-28T09:30+01:00",
    "disparue_le": null
   },
   {
@@ -3272,7 +3272,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-27T21:30+01:00",
-   "derniere_observation": "2026-12-28T09:03+01:00",
+   "derniere_observation": "2026-12-28T09:30+01:00",
    "disparue_le": null
   },
   {
@@ -3292,7 +3292,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-27T21:30+01:00",
-   "derniere_observation": "2026-12-28T09:03+01:00",
+   "derniere_observation": "2026-12-28T09:30+01:00",
    "disparue_le": null
   },
   {
@@ -3312,7 +3312,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-27T21:30+01:00",
-   "derniere_observation": "2026-12-28T09:03+01:00",
+   "derniere_observation": "2026-12-28T09:30+01:00",
    "disparue_le": null
   },
   {
@@ -3332,7 +3332,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-27T21:30+01:00",
-   "derniere_observation": "2026-12-28T09:03+01:00",
+   "derniere_observation": "2026-12-28T09:30+01:00",
    "disparue_le": null
   },
   {
@@ -3352,7 +3352,27 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-27T21:30+01:00",
-   "derniere_observation": "2026-12-28T09:03+01:00",
+   "derniere_observation": "2026-12-28T09:30+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "D",
+   "mode": "Métro",
+   "type": "Information",
+   "cause": "travaux",
+   "debut": "2027-01-04T09:00+01:00",
+   "fins": [
+    {
+     "fin": "2027-02-23T01:30+01:00",
+     "observee_le": "2026-12-28T09:30+01:00"
+    }
+   ],
+   "titre": "Travaux ascenseur Guillotière - À partir du 04/01",
+   "message": "À la station Guillotière, direction Gare de Vaise, l'ascenseur 791 sera en travaux pour une durée de 8 semaines. Afin de garantir l'accessibilité pour toutes et tous, votre réseau TCL remplace cet ascenseur. Nous vous invitons à consulter les itinéraires alternatifs détaillés sur la page dédiée. Nous vous prions de nous excuser pour la gêne occasionnée.",
+   "typeobjet": "stop_point",
+   "listeobjet": "30200",
+   "premiere_observation": "2026-12-28T09:30+01:00",
+   "derniere_observation": "2026-12-28T09:30+01:00",
    "disparue_le": null
   }
  ]
