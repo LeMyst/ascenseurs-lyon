@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-28T23:33+01:00",
+   "derniere_observation": "2026-12-29T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-28T23:33+01:00",
+   "derniere_observation": "2026-12-29T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -3268,11 +3268,11 @@
     }
    ],
    "titre": "Mouvement social 29/12",
-   "message": "Le 29 décembre, la ligne A ne circulera pas jusqu'à 6h du matin, puis de 12h à 14h, puis de 20h à 22h.",
+   "message": "Le 29 décembre, la ligne A ne circule pas jusqu'à 6h du matin, puis de 12h à 14h, puis de 20h à 22h.",
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-27T21:30+01:00",
-   "derniere_observation": "2026-12-28T23:33+01:00",
+   "derniere_observation": "2026-12-29T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -3288,11 +3288,11 @@
     }
    ],
    "titre": "Mouvement social 29/12",
-   "message": "Le 29 décembre, la ligne B ne circulera pas jusqu'à 6h du matin, puis de 11h10 à 14h, puis de 20h30 à 22h. Des circulations partielles sont également à prévoir le 29/12. Voir information ci-après.",
+   "message": "Le 29 décembre, la ligne B ne circule pas jusqu'à 6h du matin, puis de 11h10 à 14h, puis de 20h30 à 22h. Des circulations partielles sont également à prévoir le 29/12. Voir information ci-après.",
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-27T21:30+01:00",
-   "derniere_observation": "2026-12-28T23:33+01:00",
+   "derniere_observation": "2026-12-29T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -3308,11 +3308,11 @@
     }
    ],
    "titre": "Mouvement social 29/12",
-   "message": "Le 29 décembre, la ligne D ne circulera pas jusqu'à 6h du matin, puis de 12h30 à 14h.",
+   "message": "Le 29 décembre, la ligne D ne circule pas jusqu'à 6h du matin, puis de 12h30 à 14h.",
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-27T21:30+01:00",
-   "derniere_observation": "2026-12-28T23:33+01:00",
+   "derniere_observation": "2026-12-29T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -3333,7 +3333,7 @@
    "listeobjet": "F1",
    "premiere_observation": "2026-12-27T21:30+01:00",
    "derniere_observation": "2026-12-28T23:33+01:00",
-   "disparue_le": null
+   "disparue_le": "2026-12-29T08:00+01:00"
   },
   {
    "ligne": "B",
@@ -3352,7 +3352,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-27T21:30+01:00",
-   "derniere_observation": "2026-12-28T23:33+01:00",
+   "derniere_observation": "2026-12-29T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -3372,7 +3372,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-28T20:00+01:00",
-   "derniere_observation": "2026-12-28T23:33+01:00",
+   "derniere_observation": "2026-12-29T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -3392,7 +3392,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-28T20:00+01:00",
-   "derniere_observation": "2026-12-28T23:33+01:00",
+   "derniere_observation": "2026-12-29T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -3412,7 +3412,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-28T20:00+01:00",
-   "derniere_observation": "2026-12-28T23:33+01:00",
+   "derniere_observation": "2026-12-29T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -3432,7 +3432,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-28T20:00+01:00",
-   "derniere_observation": "2026-12-28T23:33+01:00",
+   "derniere_observation": "2026-12-29T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -3452,7 +3452,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-28T20:00+01:00",
-   "derniere_observation": "2026-12-28T23:33+01:00",
+   "derniere_observation": "2026-12-29T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -3472,7 +3472,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-28T10:00+01:00",
-   "derniere_observation": "2026-12-28T23:33+01:00",
+   "derniere_observation": "2026-12-29T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -3492,7 +3492,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-28T10:00+01:00",
-   "derniere_observation": "2026-12-28T23:33+01:00",
+   "derniere_observation": "2026-12-29T08:00+01:00",
    "disparue_le": null
   },
   {
@@ -3512,7 +3512,7 @@
    "typeobjet": "stop_point",
    "listeobjet": "30200",
    "premiere_observation": "2026-12-28T09:30+01:00",
-   "derniere_observation": "2026-12-28T23:33+01:00",
+   "derniere_observation": "2026-12-29T08:00+01:00",
    "disparue_le": null
   }
  ]
