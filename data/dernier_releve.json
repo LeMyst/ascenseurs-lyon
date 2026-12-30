@@ -9,7 +9,7 @@
   "consequence": "Pour accéder au quai : métro A direction Perrache, changement de quai à Cusset. Pour sortir, poursuivre jusqu'à Vaulx-en-Velin, revenir direction Perrache et utiliser l'ascenseur du quai opposé",
   "debut_indispo": "2026-12-11T00:00+01:00",
   "fin_indispo": "2026-12-31T17:30+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 181,
@@ -20,8 +20,8 @@
   "cause": "Panne",
   "consequence": "Pour accéder au quai : métro A direction Vaulx-en-Velin, changement de quai à Cusset. Pour sortir, poursuivre jusqu'à Gratte-ciel, faire demi-tour et utiliser l'ascenseur du quai opposé",
   "debut_indispo": "2026-12-30T00:00+01:00",
-  "fin_indispo": "2026-12-31T00:30+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "fin_indispo": "2026-12-31T01:00+01:00",
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 182,
@@ -33,7 +33,7 @@
   "consequence": "Pour accéder au quai : métro A direction Perrache, changement de quai à Gratte-ciel. Pour sortir, poursuivre jusqu'à Cusset, revenir direction Perrache et utiliser l'ascenseur du quai opposé",
   "debut_indispo": "2026-12-30T00:00+01:00",
   "fin_indispo": "2026-12-31T17:30+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 191,
@@ -45,7 +45,7 @@
   "consequence": "Pour accéder au quai : A direction Vaulx-en-Velin, changement de quai à Flachet. Pour sortir, poursuivre jusqu'à République Villeurbanne, faire demi-tour et utiliser l'ascenseur du quai opposé",
   "debut_indispo": "2026-12-30T00:00+01:00",
   "fin_indispo": "2026-12-31T17:30+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 201,
@@ -57,7 +57,7 @@
   "consequence": "Pour accéder au quai : A direction Vaulx-en-Velin, changement de quai à Gratte-ciel. Pour sortir, poursuivre jusqu'à Charpennes, revenir direction Vaulx-en-Velin et utiliser l'ascenseur du quai opposé",
   "debut_indispo": "2026-12-30T00:00+01:00",
   "fin_indispo": "2026-12-31T17:30+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 421,
@@ -69,19 +69,7 @@
   "consequence": "Pour accéder au quai : métro B direction Charpennes, changement de quai à Brotteaux. Pour sortir, poursuivre jusqu'à Place Guichard, revenir direction Charpennes et utiliser l'ascenseur du quai opposé",
   "debut_indispo": "2026-12-15T00:00+01:00",
   "fin_indispo": "2027-01-01T17:30+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
- },
- {
-  "code_equipement": 443,
-  "type_equipement": "ASCENSEUR",
-  "code_station": 44,
-  "nom_station": "Saxe - Gambetta",
-  "equipement": "direction Gare de Vénissieux, correspondance Ligne B direction Charpennes ou St-Genis-Laval Hôpital Lyon Sud, accès place Victor Basch",
-  "cause": "Panne",
-  "consequence": null,
-  "debut_indispo": "2026-12-30T00:00+01:00",
-  "fin_indispo": "2026-12-30T23:00+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 451,
@@ -93,7 +81,7 @@
   "consequence": "Pour accéder au quai : B direction Charpennes, changement de quai à Saxe-Gambetta. Pour sortir, poursuivre jusqu'à Place Jean Jaurès, faire demi-tour Charpennes et utiliser l'ascenseur du quai opposé",
   "debut_indispo": "2026-12-14T00:00+01:00",
   "fin_indispo": "2026-12-31T17:30+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 571,
@@ -105,7 +93,7 @@
   "consequence": null,
   "debut_indispo": "2026-12-30T00:00+01:00",
   "fin_indispo": "2027-03-30T20:30+02:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 572,
@@ -117,7 +105,7 @@
   "consequence": null,
   "debut_indispo": "2026-12-30T00:00+01:00",
   "fin_indispo": "2027-03-30T20:30+02:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 581,
@@ -129,7 +117,7 @@
   "consequence": "Pour aller direction Cuire, prenez le métro direction Hôtel de ville et changez de quai à Croix Rousse",
   "debut_indispo": "2026-12-30T00:00+01:00",
   "fin_indispo": "2027-03-30T20:30+02:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 582,
@@ -141,7 +129,7 @@
   "consequence": "Pour aller direction Hôtel de ville, prenez le métro C direction Cuire et faites demi-tour",
   "debut_indispo": "2026-09-09T00:00+02:00",
   "fin_indispo": "2027-01-31T20:30+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 709,
@@ -153,7 +141,7 @@
   "consequence": "Utiliser l'ascenseur situé à l'autre extremité du parking",
   "debut_indispo": "2026-12-29T00:00+01:00",
   "fin_indispo": "2026-12-31T11:00+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 721,
@@ -165,7 +153,7 @@
   "consequence": "Pour accéder au quai : métro D direction Gare de Vénissieux, changement de quai à Parilly. Pour sortir, poursuivre jusqu'à Laennec, faire demi-tour et utiliser l'ascenseur du quai opposé",
   "debut_indispo": "2026-12-30T00:00+01:00",
   "fin_indispo": "2029-11-26T13:00+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 722,
@@ -177,7 +165,7 @@
   "consequence": "Pour accéder au quai : métro D direction Gare de Vaise, changement de quai à Laennec. Pour sortir, poursuivre jusqu'à Parilly, revenir direction Gare de Vaise et utiliser l'ascenseur du quai opposé",
   "debut_indispo": "2026-12-30T00:00+01:00",
   "fin_indispo": "2029-11-26T13:00+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 828,
@@ -188,8 +176,8 @@
   "cause": "Panne",
   "consequence": null,
   "debut_indispo": "2026-12-30T00:00+01:00",
-  "fin_indispo": "2026-12-31T00:30+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "fin_indispo": "2026-12-31T01:00+01:00",
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 848,
@@ -201,7 +189,7 @@
   "consequence": null,
   "debut_indispo": "2026-12-29T00:00+01:00",
   "fin_indispo": "2026-12-31T11:00+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 849,
@@ -212,8 +200,8 @@
   "cause": "Entretien programmé",
   "consequence": null,
   "debut_indispo": "2026-12-30T00:00+01:00",
-  "fin_indispo": "2026-12-31T00:30+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "fin_indispo": "2026-12-31T01:00+01:00",
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 961,
@@ -225,7 +213,7 @@
   "consequence": "Liaison impossible",
   "debut_indispo": "2026-12-14T00:00+01:00",
   "fin_indispo": "2027-12-29T05:30+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 1602,
@@ -236,8 +224,8 @@
   "cause": "Panne",
   "consequence": null,
   "debut_indispo": "2026-12-30T00:00+01:00",
-  "fin_indispo": "2026-12-30T23:00+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "fin_indispo": "2026-12-31T01:00+01:00",
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 1802,
@@ -249,7 +237,7 @@
   "consequence": null,
   "debut_indispo": "2026-11-13T00:00+01:00",
   "fin_indispo": "2027-01-15T17:30+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 1901,
@@ -261,7 +249,7 @@
   "consequence": null,
   "debut_indispo": "2026-05-22T00:00+02:00",
   "fin_indispo": "2027-01-31T17:30+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 1902,
@@ -272,8 +260,8 @@
   "cause": "Panne",
   "consequence": null,
   "debut_indispo": "2026-12-30T00:00+01:00",
-  "fin_indispo": "2026-12-31T00:30+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "fin_indispo": "2026-12-31T01:00+01:00",
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 2101,
@@ -285,19 +273,7 @@
   "consequence": null,
   "debut_indispo": "2026-12-11T00:00+01:00",
   "fin_indispo": "2027-01-01T17:30+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
- },
- {
-  "code_equipement": 4209,
-  "type_equipement": "ESCALIER",
-  "code_station": 42,
-  "nom_station": "Gare Part-Dieu V.Merle",
-  "equipement": "de la mezzanine niveau Point Contact (par couloir de liaison) jusqu'à la sortie Gare de la Part Dieu",
-  "cause": "Panne",
-  "consequence": null,
-  "debut_indispo": "2026-12-30T00:00+01:00",
-  "fin_indispo": "2026-12-30T23:00+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 4406,
@@ -309,7 +285,7 @@
   "consequence": null,
   "debut_indispo": "2026-10-01T00:00+02:00",
   "fin_indispo": "2027-01-23T17:30+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 4602,
@@ -321,7 +297,7 @@
   "consequence": null,
   "debut_indispo": "2026-12-05T00:00+01:00",
   "fin_indispo": "2027-02-21T17:30+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 4701,
@@ -333,7 +309,7 @@
   "consequence": null,
   "debut_indispo": "2026-12-14T00:00+01:00",
   "fin_indispo": "2027-01-15T17:30+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 4802,
@@ -345,7 +321,7 @@
   "consequence": null,
   "debut_indispo": "2026-12-30T00:00+01:00",
   "fin_indispo": "2027-01-31T00:00+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 5701,
@@ -357,7 +333,7 @@
   "consequence": null,
   "debut_indispo": "2026-12-30T00:00+01:00",
   "fin_indispo": "2027-03-30T20:30+02:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 5702,
@@ -369,7 +345,7 @@
   "consequence": null,
   "debut_indispo": "2026-12-30T00:00+01:00",
   "fin_indispo": "2027-03-30T20:30+02:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 5801,
@@ -381,7 +357,7 @@
   "consequence": null,
   "debut_indispo": "2026-12-30T00:00+01:00",
   "fin_indispo": "2027-03-30T20:30+02:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 7201,
@@ -393,7 +369,7 @@
   "consequence": null,
   "debut_indispo": "2026-12-30T00:00+01:00",
   "fin_indispo": "2029-11-26T13:00+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 7202,
@@ -405,7 +381,7 @@
   "consequence": null,
   "debut_indispo": "2026-12-30T00:00+01:00",
   "fin_indispo": "2029-11-26T13:00+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 7302,
@@ -417,7 +393,7 @@
   "consequence": null,
   "debut_indispo": "2026-12-01T00:00+01:00",
   "fin_indispo": "2026-12-31T23:30+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 7401,
@@ -429,7 +405,7 @@
   "consequence": null,
   "debut_indispo": "2026-12-21T00:00+01:00",
   "fin_indispo": "2026-12-31T21:30+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
  },
  {
   "code_equipement": 8205,
@@ -441,6 +417,18 @@
   "consequence": "Escalier mécanique indisponible. Veuillez nous excuser pour la gêne occasionnée. Nous vous invitons à emprunter l'ascenseur 821.",
   "debut_indispo": "2026-08-12T00:00+02:00",
   "fin_indispo": "2026-12-31T09:30+01:00",
-  "date_maj": "2026-12-30T22:29+01:00"
+  "date_maj": "2026-12-30T22:59+01:00"
+ },
+ {
+  "code_equipement": 8302,
+  "type_equipement": "ESCALIER",
+  "code_station": 83,
+  "nom_station": "Valmy",
+  "equipement": "de la mezzanine jusqu'à la sortie place Valmy",
+  "cause": "Panne",
+  "consequence": null,
+  "debut_indispo": "2026-12-30T00:00+01:00",
+  "fin_indispo": "2026-12-31T01:00+01:00",
+  "date_maj": "2026-12-30T22:59+01:00"
  }
 ]
