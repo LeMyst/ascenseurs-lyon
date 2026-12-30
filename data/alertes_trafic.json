@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-30T08:30+01:00",
+   "derniere_observation": "2026-12-30T09:00+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-30T08:30+01:00",
+   "derniere_observation": "2026-12-30T09:00+01:00",
    "disparue_le": null
   },
   {
@@ -3372,7 +3372,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-28T20:00+01:00",
-   "derniere_observation": "2026-12-30T08:30+01:00",
+   "derniere_observation": "2026-12-30T09:00+01:00",
    "disparue_le": null
   },
   {
@@ -3392,7 +3392,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-28T20:00+01:00",
-   "derniere_observation": "2026-12-30T08:30+01:00",
+   "derniere_observation": "2026-12-30T09:00+01:00",
    "disparue_le": null
   },
   {
@@ -3452,7 +3452,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-29T10:00+01:00",
-   "derniere_observation": "2026-12-30T08:30+01:00",
+   "derniere_observation": "2026-12-30T09:00+01:00",
    "disparue_le": null
   },
   {
@@ -3472,7 +3472,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-28T20:00+01:00",
-   "derniere_observation": "2026-12-30T08:30+01:00",
+   "derniere_observation": "2026-12-30T09:00+01:00",
    "disparue_le": null
   },
   {
@@ -3492,7 +3492,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-29T20:30+01:00",
-   "derniere_observation": "2026-12-30T08:30+01:00",
+   "derniere_observation": "2026-12-30T09:00+01:00",
    "disparue_le": null
   },
   {
@@ -3512,7 +3512,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-29T20:30+01:00",
-   "derniere_observation": "2026-12-30T08:30+01:00",
+   "derniere_observation": "2026-12-30T09:00+01:00",
    "disparue_le": null
   },
   {
@@ -3532,7 +3532,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-29T20:30+01:00",
-   "derniere_observation": "2026-12-30T08:30+01:00",
+   "derniere_observation": "2026-12-30T09:00+01:00",
    "disparue_le": null
   },
   {
@@ -3552,7 +3552,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-29T20:30+01:00",
-   "derniere_observation": "2026-12-30T08:30+01:00",
+   "derniere_observation": "2026-12-30T09:00+01:00",
    "disparue_le": null
   },
   {
@@ -3572,7 +3572,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-28T10:00+01:00",
-   "derniere_observation": "2026-12-30T08:30+01:00",
+   "derniere_observation": "2026-12-30T09:00+01:00",
    "disparue_le": null
   },
   {
@@ -3592,7 +3592,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-28T10:00+01:00",
-   "derniere_observation": "2026-12-30T08:30+01:00",
+   "derniere_observation": "2026-12-30T09:00+01:00",
    "disparue_le": null
   },
   {
@@ -3612,7 +3612,27 @@
    "typeobjet": "stop_point",
    "listeobjet": "30200",
    "premiere_observation": "2026-12-28T09:30+01:00",
-   "derniere_observation": "2026-12-30T08:30+01:00",
+   "derniere_observation": "2026-12-30T09:00+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "D",
+   "mode": "Métro",
+   "type": "Perturbation",
+   "cause": "travaux",
+   "debut": "2027-01-04T21:15+01:00",
+   "fins": [
+    {
+     "fin": "2027-03-10T01:30+01:00",
+     "observee_le": "2026-12-30T09:00+01:00"
+    }
+   ],
+   "titre": "Travaux modernisation ligne D - Du 04/01 au 09/03",
+   "message": "En raison de travaux de modernisation, du 04 janvier au 09 mars, les lundis et mardis à partir de 21h15 environ, la ligne D ne circulera pas. Des bus relais seront mis à votre disposition desservant tous les arrêts de Gare de Vaise à Gare de Vénissieux, toutes les 10 minutes. Derniers départs complets de la ligne : De Gare de Vénissieux vers Gare de Vaise : 21h15 De Gare de Vaise vers Gare de Vénissieux : 21h15Plus d'information en cliquant ici.",
+   "typeobjet": "line",
+   "listeobjet": "D",
+   "premiere_observation": "2026-12-30T09:00+01:00",
+   "derniere_observation": "2026-12-30T09:00+01:00",
    "disparue_le": null
   }
  ]
