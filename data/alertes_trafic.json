@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-30T12:30+01:00",
+   "derniere_observation": "2026-12-30T13:00+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-30T12:30+01:00",
+   "derniere_observation": "2026-12-30T13:00+01:00",
    "disparue_le": null
   },
   {
@@ -3372,7 +3372,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-28T20:00+01:00",
-   "derniere_observation": "2026-12-30T12:30+01:00",
+   "derniere_observation": "2026-12-30T13:00+01:00",
    "disparue_le": null
   },
   {
@@ -3392,7 +3392,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-28T20:00+01:00",
-   "derniere_observation": "2026-12-30T12:30+01:00",
+   "derniere_observation": "2026-12-30T13:00+01:00",
    "disparue_le": null
   },
   {
@@ -3453,7 +3453,7 @@
    "listeobjet": "B",
    "premiere_observation": "2026-12-29T10:00+01:00",
    "derniere_observation": "2026-12-30T12:30+01:00",
-   "disparue_le": null
+   "disparue_le": "2026-12-30T13:00+01:00"
   },
   {
    "ligne": "B",
@@ -3465,14 +3465,18 @@
     {
      "fin": "2026-12-30T13:00+01:00",
      "observee_le": "2026-12-30T12:30+01:00"
+    },
+    {
+     "fin": "2026-12-30T14:00+01:00",
+     "observee_le": "2026-12-30T13:00+01:00"
     }
    ],
    "titre": "Terminus Gare Part-Dieu V.Merle - 30/12",
-   "message": "La ligne B circule uniquement de Stade de Gerland à Gare Part-Dieu V.Merle. Les stations de Charpennes à Brotteaux ne sont plus desservies. La reprise de la circulation est estimée à 13h. Un bagage oublié est présent Charpennes .",
+   "message": "La ligne B circule uniquement de Stade de Gerland à Gare Part-Dieu V.Merle. Les stations de Charpennes à Brotteaux ne sont plus desservies. La reprise de la circulation est estimée à 14h. Un bagage oublié est présent Charpennes .",
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-30T12:30+01:00",
-   "derniere_observation": "2026-12-30T12:30+01:00",
+   "derniere_observation": "2026-12-30T13:00+01:00",
    "disparue_le": null
   },
   {
@@ -3492,7 +3496,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-28T20:00+01:00",
-   "derniere_observation": "2026-12-30T12:30+01:00",
+   "derniere_observation": "2026-12-30T13:00+01:00",
    "disparue_le": null
   },
   {
@@ -3512,7 +3516,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-29T20:30+01:00",
-   "derniere_observation": "2026-12-30T12:30+01:00",
+   "derniere_observation": "2026-12-30T13:00+01:00",
    "disparue_le": null
   },
   {
@@ -3532,7 +3536,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-29T20:30+01:00",
-   "derniere_observation": "2026-12-30T12:30+01:00",
+   "derniere_observation": "2026-12-30T13:00+01:00",
    "disparue_le": null
   },
   {
@@ -3552,7 +3556,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-29T20:30+01:00",
-   "derniere_observation": "2026-12-30T12:30+01:00",
+   "derniere_observation": "2026-12-30T13:00+01:00",
    "disparue_le": null
   },
   {
@@ -3572,7 +3576,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-29T20:30+01:00",
-   "derniere_observation": "2026-12-30T12:30+01:00",
+   "derniere_observation": "2026-12-30T13:00+01:00",
    "disparue_le": null
   },
   {
@@ -3592,7 +3596,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-28T10:00+01:00",
-   "derniere_observation": "2026-12-30T12:30+01:00",
+   "derniere_observation": "2026-12-30T13:00+01:00",
    "disparue_le": null
   },
   {
@@ -3612,7 +3616,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-28T10:00+01:00",
-   "derniere_observation": "2026-12-30T12:30+01:00",
+   "derniere_observation": "2026-12-30T13:00+01:00",
    "disparue_le": null
   },
   {
@@ -3632,7 +3636,7 @@
    "typeobjet": "stop_point",
    "listeobjet": "30200",
    "premiere_observation": "2026-12-28T09:30+01:00",
-   "derniere_observation": "2026-12-30T12:30+01:00",
+   "derniere_observation": "2026-12-30T13:00+01:00",
    "disparue_le": null
   },
   {
@@ -3652,7 +3656,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-30T09:00+01:00",
-   "derniere_observation": "2026-12-30T12:30+01:00",
+   "derniere_observation": "2026-12-30T13:00+01:00",
    "disparue_le": null
   }
  ]
