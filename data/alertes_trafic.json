@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-30T11:00+01:00",
+   "derniere_observation": "2026-12-30T11:38+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-30T11:00+01:00",
+   "derniere_observation": "2026-12-30T11:38+01:00",
    "disparue_le": null
   },
   {
@@ -3372,7 +3372,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-28T20:00+01:00",
-   "derniere_observation": "2026-12-30T11:00+01:00",
+   "derniere_observation": "2026-12-30T11:38+01:00",
    "disparue_le": null
   },
   {
@@ -3392,7 +3392,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-28T20:00+01:00",
-   "derniere_observation": "2026-12-30T11:00+01:00",
+   "derniere_observation": "2026-12-30T11:38+01:00",
    "disparue_le": null
   },
   {
@@ -3448,11 +3448,11 @@
     }
    ],
    "titre": "Mouvement social 30/12",
-   "message": "Le 30 décembre de 11h30 à 12h30, la ligne B circulera uniquement de Stade de Gerland Le LOU à Charpennes Charles Hernu. Les stations de Gare d'Oullins à St-Genis-Laval Hôp. Sud ne seront plus desservies. Mouvement social",
+   "message": "Le 30 décembre de 11h30 à 12h30, la ligne B circule uniquement de Stade de Gerland Le LOU à Charpennes Charles Hernu. Les stations de Gare d'Oullins à St-Genis-Laval Hôp. Sud ne sont plus desservies. Mouvement social",
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-29T10:00+01:00",
-   "derniere_observation": "2026-12-30T11:00+01:00",
+   "derniere_observation": "2026-12-30T11:38+01:00",
    "disparue_le": null
   },
   {
@@ -3472,7 +3472,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-28T20:00+01:00",
-   "derniere_observation": "2026-12-30T11:00+01:00",
+   "derniere_observation": "2026-12-30T11:38+01:00",
    "disparue_le": null
   },
   {
@@ -3492,7 +3492,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-29T20:30+01:00",
-   "derniere_observation": "2026-12-30T11:00+01:00",
+   "derniere_observation": "2026-12-30T11:38+01:00",
    "disparue_le": null
   },
   {
@@ -3512,7 +3512,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-29T20:30+01:00",
-   "derniere_observation": "2026-12-30T11:00+01:00",
+   "derniere_observation": "2026-12-30T11:38+01:00",
    "disparue_le": null
   },
   {
@@ -3532,7 +3532,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-29T20:30+01:00",
-   "derniere_observation": "2026-12-30T11:00+01:00",
+   "derniere_observation": "2026-12-30T11:38+01:00",
    "disparue_le": null
   },
   {
@@ -3552,7 +3552,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-29T20:30+01:00",
-   "derniere_observation": "2026-12-30T11:00+01:00",
+   "derniere_observation": "2026-12-30T11:38+01:00",
    "disparue_le": null
   },
   {
@@ -3572,7 +3572,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-28T10:00+01:00",
-   "derniere_observation": "2026-12-30T11:00+01:00",
+   "derniere_observation": "2026-12-30T11:38+01:00",
    "disparue_le": null
   },
   {
@@ -3592,7 +3592,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-28T10:00+01:00",
-   "derniere_observation": "2026-12-30T11:00+01:00",
+   "derniere_observation": "2026-12-30T11:38+01:00",
    "disparue_le": null
   },
   {
@@ -3612,7 +3612,7 @@
    "typeobjet": "stop_point",
    "listeobjet": "30200",
    "premiere_observation": "2026-12-28T09:30+01:00",
-   "derniere_observation": "2026-12-30T11:00+01:00",
+   "derniere_observation": "2026-12-30T11:38+01:00",
    "disparue_le": null
   },
   {
@@ -3632,7 +3632,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-30T09:00+01:00",
-   "derniere_observation": "2026-12-30T11:00+01:00",
+   "derniere_observation": "2026-12-30T11:38+01:00",
    "disparue_le": null
   }
  ]
