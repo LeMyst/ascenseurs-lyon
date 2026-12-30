@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-30T17:00+01:00",
+   "derniere_observation": "2026-12-30T17:14+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-30T17:00+01:00",
+   "derniere_observation": "2026-12-30T17:14+01:00",
    "disparue_le": null
   },
   {
@@ -3372,7 +3372,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-28T20:00+01:00",
-   "derniere_observation": "2026-12-30T17:00+01:00",
+   "derniere_observation": "2026-12-30T17:14+01:00",
    "disparue_le": null
   },
   {
@@ -3392,7 +3392,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-28T20:00+01:00",
-   "derniere_observation": "2026-12-30T17:00+01:00",
+   "derniere_observation": "2026-12-30T17:14+01:00",
    "disparue_le": null
   },
   {
@@ -3480,6 +3480,26 @@
    "disparue_le": "2026-12-30T14:00+01:00"
   },
   {
+   "ligne": "T2",
+   "mode": "Tramway",
+   "type": "Perturbation",
+   "cause": "périmètre de sécurité",
+   "debut": "2026-12-30T17:06+01:00",
+   "fins": [
+    {
+     "fin": "2026-12-30T17:30+01:00",
+     "observee_le": "2026-12-30T17:14+01:00"
+    }
+   ],
+   "titre": "Station Hôtel de Ville de Bron non desservie",
+   "message": "La station Hôtel de Ville de Bron en direction de Saint Priest Bel Air n'est plus desservie. La reprise de la circulation est estimée à 17h30. Un périmètre de sécurité est mis en place .",
+   "typeobjet": "line",
+   "listeobjet": "T2",
+   "premiere_observation": "2026-12-30T17:14+01:00",
+   "derniere_observation": "2026-12-30T17:14+01:00",
+   "disparue_le": null
+  },
+  {
    "ligne": "B",
    "mode": "Métro",
    "type": "Perturbation",
@@ -3496,7 +3516,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-28T20:00+01:00",
-   "derniere_observation": "2026-12-30T17:00+01:00",
+   "derniere_observation": "2026-12-30T17:14+01:00",
    "disparue_le": null
   },
   {
@@ -3516,7 +3536,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-29T20:30+01:00",
-   "derniere_observation": "2026-12-30T17:00+01:00",
+   "derniere_observation": "2026-12-30T17:14+01:00",
    "disparue_le": null
   },
   {
@@ -3536,7 +3556,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-29T20:30+01:00",
-   "derniere_observation": "2026-12-30T17:00+01:00",
+   "derniere_observation": "2026-12-30T17:14+01:00",
    "disparue_le": null
   },
   {
@@ -3556,7 +3576,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-29T20:30+01:00",
-   "derniere_observation": "2026-12-30T17:00+01:00",
+   "derniere_observation": "2026-12-30T17:14+01:00",
    "disparue_le": null
   },
   {
@@ -3576,7 +3596,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-29T20:30+01:00",
-   "derniere_observation": "2026-12-30T17:00+01:00",
+   "derniere_observation": "2026-12-30T17:14+01:00",
    "disparue_le": null
   },
   {
@@ -3596,7 +3616,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-28T10:00+01:00",
-   "derniere_observation": "2026-12-30T17:00+01:00",
+   "derniere_observation": "2026-12-30T17:14+01:00",
    "disparue_le": null
   },
   {
@@ -3616,7 +3636,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-28T10:00+01:00",
-   "derniere_observation": "2026-12-30T17:00+01:00",
+   "derniere_observation": "2026-12-30T17:14+01:00",
    "disparue_le": null
   },
   {
@@ -3636,7 +3656,7 @@
    "typeobjet": "stop_point",
    "listeobjet": "30200",
    "premiere_observation": "2026-12-28T09:30+01:00",
-   "derniere_observation": "2026-12-30T17:00+01:00",
+   "derniere_observation": "2026-12-30T17:14+01:00",
    "disparue_le": null
   },
   {
@@ -3656,7 +3676,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-30T09:00+01:00",
-   "derniere_observation": "2026-12-30T17:00+01:00",
+   "derniere_observation": "2026-12-30T17:14+01:00",
    "disparue_le": null
   }
  ]
