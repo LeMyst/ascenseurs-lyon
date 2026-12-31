@@ -20,7 +20,7 @@
    "typeobjet": "line",
    "listeobjet": "T7",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-31T11:00+01:00",
+   "derniere_observation": "2026-12-31T11:33+01:00",
    "disparue_le": null
   },
   {
@@ -40,7 +40,7 @@
    "typeobjet": "line",
    "listeobjet": "C",
    "premiere_observation": "2026-12-10T16:30+01:00",
-   "derniere_observation": "2026-12-31T11:00+01:00",
+   "derniere_observation": "2026-12-31T11:33+01:00",
    "disparue_le": null
   },
   {
@@ -3560,7 +3560,7 @@
    "typeobjet": "line",
    "listeobjet": "A",
    "premiere_observation": "2026-12-29T20:30+01:00",
-   "derniere_observation": "2026-12-31T11:00+01:00",
+   "derniere_observation": "2026-12-31T11:33+01:00",
    "disparue_le": null
   },
   {
@@ -3580,7 +3580,7 @@
    "typeobjet": "line",
    "listeobjet": "B",
    "premiere_observation": "2026-12-29T20:30+01:00",
-   "derniere_observation": "2026-12-31T11:00+01:00",
+   "derniere_observation": "2026-12-31T11:33+01:00",
    "disparue_le": null
   },
   {
@@ -3624,6 +3624,106 @@
    "disparue_le": "2026-12-31T08:03+01:00"
   },
   {
+   "ligne": "A",
+   "mode": "Métro",
+   "type": "Information",
+   "cause": "ligne renforcée",
+   "debut": "2026-12-31T22:00+01:00",
+   "fins": [
+    {
+     "fin": "2027-01-01T06:00+01:00",
+     "observee_le": "2026-12-31T11:33+01:00"
+    }
+   ],
+   "titre": "Nuit de la Saint-Sylvestre",
+   "message": "Pour la nuit de la Saint Sylvestre, les lignes de métro A, B et D circulent toute la nuit, le funiculaire F1 circule jusqu'à 4h du matin et le funiculaire F2 jusqu'à 5h. La ligne de métro A circulera toute la nuit du 31 décembre au 1er janvier. De 00h00 à 4h : circule toutes les 9 à 10 minDe 4h à 5h : circule toutes les 12 min Plus d'information sur la page dédiée.",
+   "typeobjet": "line",
+   "listeobjet": "A",
+   "premiere_observation": "2026-12-31T11:33+01:00",
+   "derniere_observation": "2026-12-31T11:33+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "B",
+   "mode": "Métro",
+   "type": "Information",
+   "cause": "ligne renforcée",
+   "debut": "2026-12-31T22:00+01:00",
+   "fins": [
+    {
+     "fin": "2027-01-01T06:00+01:00",
+     "observee_le": "2026-12-31T11:33+01:00"
+    }
+   ],
+   "titre": "Nuit de la Saint-Sylvestre",
+   "message": "Pour la nuit de la Saint Sylvestre, les lignes de métro A, B et D circulent toute la nuit, le funiculaire F1 circule jusqu'à 4h du matin et le funiculaire F2 jusqu'à 5h. La ligne de métro B circulera toute la nuit du 31 décembre au 1er janvier. De 00h00 à 5h : circule toutes les 5 min Plus d'information sur la page dédiée.",
+   "typeobjet": "line",
+   "listeobjet": "B",
+   "premiere_observation": "2026-12-31T11:33+01:00",
+   "derniere_observation": "2026-12-31T11:33+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "D",
+   "mode": "Métro",
+   "type": "Information",
+   "cause": "ligne renforcée",
+   "debut": "2026-12-31T22:00+01:00",
+   "fins": [
+    {
+     "fin": "2027-01-01T06:00+01:00",
+     "observee_le": "2026-12-31T11:33+01:00"
+    }
+   ],
+   "titre": "Nuit de la Saint-Sylvestre",
+   "message": "Pour la nuit de la Saint Sylvestre, les lignes de métro A, B et D circulent toute la nuit, le funiculaire F1 circule jusqu'à 4h du matin et le funiculaire F2 jusqu'à 5h. La ligne de métro D circule toute la nuit du 31 décembre au 1er janvier. De 00h00 à 4h : circule toutes les 5 min 30De 4h à 5h : circule toutes les 9 min Plus d'information sur la page dédiée.",
+   "typeobjet": "line",
+   "listeobjet": "D",
+   "premiere_observation": "2026-12-31T11:33+01:00",
+   "derniere_observation": "2026-12-31T11:33+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "F1",
+   "mode": "Funiculaire",
+   "type": "Information",
+   "cause": "ligne renforcée",
+   "debut": "2026-12-31T22:00+01:00",
+   "fins": [
+    {
+     "fin": "2027-01-01T06:00+01:00",
+     "observee_le": "2026-12-31T11:33+01:00"
+    }
+   ],
+   "titre": "Nuit de la Saint-Sylvestre",
+   "message": "Pour la nuit de la Saint Sylvestre, les lignes de métro A, B et D circulent toute la nuit, le funiculaire F1 circule jusqu'à 4h du matin et le funiculaire F2 jusqu'à 5h. La ligne F1 circule toutes les 12 min (arrêt de 4h à 5h pour effectuer la maintenance quotidienne obligatoire). Plus d'information sur la page dédiée.",
+   "typeobjet": "line",
+   "listeobjet": "F1",
+   "premiere_observation": "2026-12-31T11:33+01:00",
+   "derniere_observation": "2026-12-31T11:33+01:00",
+   "disparue_le": null
+  },
+  {
+   "ligne": "F2",
+   "mode": "Funiculaire",
+   "type": "Information",
+   "cause": "ligne renforcée",
+   "debut": "2026-12-31T22:00+01:00",
+   "fins": [
+    {
+     "fin": "2027-01-01T06:00+01:00",
+     "observee_le": "2026-12-31T11:33+01:00"
+    }
+   ],
+   "titre": "Nuit de la Saint-Sylvestre",
+   "message": "Pour la nuit de la Saint Sylvestre, les lignes de métro A, B et D circulent toute la nuit, le funiculaire F1 circule jusqu'à 4h du matin et le funiculaire F2 jusqu'à 5h. La ligne F2 circule toutes les 10 min (arrêt de 5h à 6h pour effectuer la maintenance quotidienne obligatoire). Plus d'information sur la page dédiée.",
+   "typeobjet": "line",
+   "listeobjet": "F2",
+   "premiere_observation": "2026-12-31T11:33+01:00",
+   "derniere_observation": "2026-12-31T11:33+01:00",
+   "disparue_le": null
+  },
+  {
    "ligne": "F1",
    "mode": "Funiculaire",
    "type": "Perturbation",
@@ -3640,7 +3740,7 @@
    "typeobjet": "line",
    "listeobjet": "F1",
    "premiere_observation": "2026-12-28T10:00+01:00",
-   "derniere_observation": "2026-12-31T11:00+01:00",
+   "derniere_observation": "2026-12-31T11:33+01:00",
    "disparue_le": null
   },
   {
@@ -3660,7 +3760,7 @@
    "typeobjet": "line",
    "listeobjet": "F2",
    "premiere_observation": "2026-12-28T10:00+01:00",
-   "derniere_observation": "2026-12-31T11:00+01:00",
+   "derniere_observation": "2026-12-31T11:33+01:00",
    "disparue_le": null
   },
   {
@@ -3680,7 +3780,7 @@
    "typeobjet": "stop_point",
    "listeobjet": "30200",
    "premiere_observation": "2026-12-28T09:30+01:00",
-   "derniere_observation": "2026-12-31T11:00+01:00",
+   "derniere_observation": "2026-12-31T11:33+01:00",
    "disparue_le": null
   },
   {
@@ -3700,7 +3800,7 @@
    "typeobjet": "line",
    "listeobjet": "D",
    "premiere_observation": "2026-12-30T09:00+01:00",
-   "derniere_observation": "2026-12-31T11:00+01:00",
+   "derniere_observation": "2026-12-31T11:33+01:00",
    "disparue_le": null
   }
  ]
