@@ -645,7 +645,7 @@
    "equipement": "direction Hôtel de Ville, accès rue Hénon",
    "debut_indispo": "2026-09-09T00:00+02:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -821,7 +821,7 @@
    "equipement": "Parc Relais, ascenseur de gauche",
    "debut_indispo": "2026-11-26T00:00+01:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne",
@@ -1200,6 +1200,10 @@
     {
      "fin_prevue": "2027-01-01T10:30+01:00",
      "observee_le": "2027-01-01T08:30+01:00"
+    },
+    {
+     "fin_prevue": "2027-01-01T11:00+01:00",
+     "observee_le": "2027-01-01T09:00+01:00"
     }
    ],
    "debuts": [
@@ -1298,7 +1302,7 @@
    "equipement": "du quai direction Vaulx-en-Velin La Soie jusqu'à la sortie cours Emile Zola",
    "debut_indispo": "2026-11-13T00:00+01:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -1330,7 +1334,7 @@
    "equipement": "du quai direction Perrache jusqu'à la sortie cours Emile Zola",
    "debut_indispo": "2026-05-22T00:00+02:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Entretien programmé"
@@ -1426,7 +1430,7 @@
    "equipement": "de la mezzanine sud jusqu'à la sortie avenue Jean Jaurès",
    "debut_indispo": "2026-10-01T00:00+02:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -1486,7 +1490,7 @@
    "equipement": "du quai direction St-Genis-Laval Hôpital Lyon Sud jusqu'à la sortie avenue Jean Jaures",
    "debut_indispo": "2026-03-03T00:00+01:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne",
@@ -1610,7 +1614,7 @@
    "equipement": "de la mezzanine niveau Point Contact jusqu'au quai direction Charpennes",
    "debut_indispo": "2026-10-31T00:00+01:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne",
@@ -2111,7 +2115,7 @@
    "equipement": "sortie Place Basse (côté agence commerciale) niveau Parc Relais, jusqu'à la mezzanine niveau départ gare de bus, rue Sergent Michel Berthet",
    "debut_indispo": "2026-08-12T00:00+02:00",
    "premiere_observation": "2026-11-28T15:55+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Entretien programmé"
@@ -2375,7 +2379,7 @@
    "equipement": "direction Cuire, correspondance avec le quai direction Hôtel de Ville, et accès Bd de la Croix Rousse",
    "debut_indispo": "2026-11-29T00:00+01:00",
    "premiere_observation": "2026-11-29T15:16+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux"
@@ -2535,7 +2539,7 @@
    "equipement": "direction Hôtel de Ville, correspondance avec le quai direction Cuire",
    "debut_indispo": "2026-11-29T00:00+01:00",
    "premiere_observation": "2026-11-29T15:16+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux"
@@ -2695,7 +2699,7 @@
    "equipement": "direction Cuire, accès Bd des Canuts",
    "debut_indispo": "2026-11-29T00:00+01:00",
    "premiere_observation": "2026-11-29T15:16+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux"
@@ -3076,7 +3080,7 @@
    "equipement": "du quai direction Charpennes jusqu'à la sortie avenue Jean Jaures",
    "debut_indispo": "2026-11-29T00:00+01:00",
    "premiere_observation": "2026-11-29T15:16+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux",
@@ -3173,7 +3177,7 @@
    "equipement": "du quai direction Cuire jusqu'à la mezzanine",
    "debut_indispo": "2026-11-29T00:00+01:00",
    "premiere_observation": "2026-11-29T15:16+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux"
@@ -3333,7 +3337,7 @@
    "equipement": "du quai direction Hôtel de Ville jusqu'à la mezzanine",
    "debut_indispo": "2026-11-29T00:00+01:00",
    "premiere_observation": "2026-11-29T15:16+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux"
@@ -3493,7 +3497,7 @@
    "equipement": "du quai direction Cuire jusqu'à la sortie angle rue Hénon / boulevard des Canuts",
    "debut_indispo": "2026-11-29T00:00+01:00",
    "premiere_observation": "2026-11-29T15:16+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux"
@@ -8759,7 +8763,7 @@
    "equipement": "du quai direction Gare de Vénissieux jusqu'à la sortie rue Guillaume Paradin",
    "debut_indispo": "2026-12-01T00:00+01:00",
    "premiere_observation": "2026-12-01T10:30+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Entretien programmé",
@@ -49430,7 +49434,7 @@
    "equipement": "du quai direction Perrache ou direction St-Genis-Laval Hôpital Lyon Sud par le couloir de liaison jusqu'à la sortie Place Charles Hernu",
    "debut_indispo": "2026-12-11T00:00+01:00",
    "premiere_observation": "2026-12-11T08:00+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -51373,7 +51377,7 @@
    "equipement": "du quai direction Vaulx-en-Velin La Soie, accès à la mezzanine",
    "debut_indispo": "2026-12-11T00:00+01:00",
    "premiere_observation": "2026-12-11T22:30+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -55292,7 +55296,7 @@
    "equipement": "direction St-Genis-Laval Hôpital Lyon Sud et accès place Jean Macé",
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-14T13:00+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -59699,7 +59703,7 @@
    "equipement": "direction St-Genis-Laval Hôpital Lyon Sud, correspondance avec la gare SNCF et accès Bd Vivier Merle",
    "debut_indispo": "2026-12-15T00:00+01:00",
    "premiere_observation": "2026-12-15T12:00+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -65324,7 +65328,7 @@
    "equipement": "Liaison entre les quais arrivée et départ et le Boulevard Laurent Bonnevay",
    "debut_indispo": "2026-12-14T00:00+01:00",
    "premiere_observation": "2026-12-16T20:30+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -93482,7 +93486,7 @@
    "equipement": "de place d'Arsonval (descente de bus) jusqu'à la mezzanine face à la croissanterie",
    "debut_indispo": "2026-12-21T00:00+01:00",
    "premiere_observation": "2026-12-22T08:00+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -122506,7 +122510,7 @@
    "equipement": "Parc relais ascenseur gauche",
    "debut_indispo": "2026-12-28T00:00+01:00",
    "premiere_observation": "2026-12-28T08:00+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -123012,6 +123016,10 @@
     {
      "fin_prevue": "2027-01-01T10:30+01:00",
      "observee_le": "2027-01-01T08:30+01:00"
+    },
+    {
+     "fin_prevue": "2027-01-01T11:00+01:00",
+     "observee_le": "2027-01-01T09:00+01:00"
     }
    ],
    "debuts": [
@@ -130305,7 +130313,7 @@
    "equipement": "direction Gare de Vaise, accès avenue Jean Mermoz",
    "debut_indispo": "2026-12-30T00:00+01:00",
    "premiere_observation": "2026-12-30T08:00+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux"
@@ -130341,7 +130349,7 @@
    "equipement": "direction Gare de Vénissieux, accès Bd Pinel par le plan incliné",
    "debut_indispo": "2026-12-30T00:00+01:00",
    "premiere_observation": "2026-12-30T08:00+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux"
@@ -130653,7 +130661,7 @@
    "equipement": "du quai direction Gare de Vaise jusqu'à la mezzanine",
    "debut_indispo": "2026-12-30T00:00+01:00",
    "premiere_observation": "2026-12-30T08:00+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux"
@@ -130689,7 +130697,7 @@
    "equipement": "du quai direction Gare de Vénissieux jusqu'à la mezzanine",
    "debut_indispo": "2026-12-30T00:00+01:00",
    "premiere_observation": "2026-12-30T08:00+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Accès fermé pour travaux"
@@ -133453,7 +133461,7 @@
    "equipement": "direction Gare de Vénissieux, accès cours Albert Thomas",
    "debut_indispo": "2026-12-31T00:00+01:00",
    "premiere_observation": "2026-12-31T08:03+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -135418,7 +135426,7 @@
    "equipement": "direction Charpennes, correspondance Ligne D Gare de Vaise ou Gare de Vénissieux",
    "debut_indispo": "2026-12-31T00:00+01:00",
    "premiere_observation": "2026-12-31T13:30+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -135506,7 +135514,7 @@
    "equipement": "direction Gare de Vaise ou Gare de Vénissieux",
    "debut_indispo": "2026-12-31T00:00+01:00",
    "premiere_observation": "2026-12-31T14:00+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -135710,7 +135718,7 @@
    "equipement": "trottoir roulant en direction de la ligne B direction Charpennes ou St-Genis-Laval Hôpital Lyon Sud",
    "debut_indispo": "2026-12-31T00:00+01:00",
    "premiere_observation": "2026-12-31T17:32+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -135818,7 +135826,7 @@
    "equipement": "Parc Relais, ascenseur de droite",
    "debut_indispo": "2026-12-29T00:00+01:00",
    "premiere_observation": "2026-12-31T20:08+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -135986,7 +135994,7 @@
    "equipement": "direction Saint-Just ou Vieux Lyon",
    "debut_indispo": "2026-12-31T00:00+01:00",
    "premiere_observation": "2026-12-31T22:00+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -136004,6 +136012,10 @@
     {
      "fin_prevue": "2027-01-01T10:30+01:00",
      "observee_le": "2027-01-01T08:30+01:00"
+    },
+    {
+     "fin_prevue": "2027-01-01T11:00+01:00",
+     "observee_le": "2027-01-01T09:00+01:00"
     }
    ],
    "debuts": [
@@ -136054,7 +136066,7 @@
    "equipement": "du quai direction Vaulx-en-Velin La Soie jusqu'à la sortie rue Victor HUGO",
    "debut_indispo": "2026-12-31T00:00+01:00",
    "premiere_observation": "2026-12-31T23:00+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -136250,7 +136262,7 @@
    "equipement": "Parc Relais",
    "debut_indispo": "2027-01-01T00:00+01:00",
    "premiere_observation": "2027-01-01T08:00+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -136264,6 +136276,10 @@
     {
      "fin_prevue": "2027-01-01T10:30+01:00",
      "observee_le": "2027-01-01T08:30+01:00"
+    },
+    {
+     "fin_prevue": "2027-01-01T11:00+01:00",
+     "observee_le": "2027-01-01T09:00+01:00"
     }
    ],
    "debuts": [
@@ -136282,7 +136298,7 @@
    "equipement": "de la mezzanine piéton jusqu'au quai de départ de la ligne A direction Perrache",
    "debut_indispo": "2027-01-01T00:00+01:00",
    "premiere_observation": "2027-01-01T08:00+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -136310,7 +136326,7 @@
    "equipement": "du quai direction Perrache jusqu'à la sortie rue de la République",
    "debut_indispo": "2027-01-01T00:00+01:00",
    "premiere_observation": "2027-01-01T08:00+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -136338,7 +136354,7 @@
    "equipement": "du quai central jusqu'à la mezzanine sud (côté Antonin Poncet)",
    "debut_indispo": "2027-01-01T00:00+01:00",
    "premiere_observation": "2027-01-01T08:00+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Vandalisme"
@@ -136352,6 +136368,10 @@
     {
      "fin_prevue": "2027-01-01T10:30+01:00",
      "observee_le": "2027-01-01T08:30+01:00"
+    },
+    {
+     "fin_prevue": "2027-01-01T11:00+01:00",
+     "observee_le": "2027-01-01T09:00+01:00"
     }
    ],
    "debuts": [
@@ -136370,7 +136390,7 @@
    "equipement": "du quai direction Vaulx-en-Velin La Soie jusqu'à la sortie place Bellecour",
    "debut_indispo": "2027-01-01T00:00+01:00",
    "premiere_observation": "2027-01-01T08:00+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -136398,7 +136418,7 @@
    "equipement": "de la mezzanine vers le quai de départ direction Gare de Vaise",
    "debut_indispo": "2027-01-01T00:00+01:00",
    "premiere_observation": "2027-01-01T08:00+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -136426,7 +136446,7 @@
    "equipement": "du quai direction Gare de Vénissieux jusqu'à la mezzanine",
    "debut_indispo": "2027-01-01T00:00+01:00",
    "premiere_observation": "2027-01-01T08:00+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Vandalisme"
@@ -136440,6 +136460,10 @@
     {
      "fin_prevue": "2027-01-01T10:30+01:00",
      "observee_le": "2027-01-01T08:30+01:00"
+    },
+    {
+     "fin_prevue": "2027-01-01T11:00+01:00",
+     "observee_le": "2027-01-01T09:00+01:00"
     }
    ],
    "debuts": [
@@ -136458,7 +136482,7 @@
    "equipement": "Liaison entre les quais d'arrivée et de départ",
    "debut_indispo": "2027-01-01T00:00+01:00",
    "premiere_observation": "2027-01-01T08:00+01:00",
-   "derniere_observation": "2027-01-01T08:30+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
    "fin_constatee": null,
    "causes": [
     "Panne"
@@ -136472,12 +136496,44 @@
     {
      "fin_prevue": "2027-01-01T10:30+01:00",
      "observee_le": "2027-01-01T08:30+01:00"
+    },
+    {
+     "fin_prevue": "2027-01-01T11:00+01:00",
+     "observee_le": "2027-01-01T09:00+01:00"
     }
    ],
    "debuts": [
     {
      "debut": "2027-01-01T00:00+01:00",
      "observe_le": "2027-01-01T08:00+01:00"
+    }
+   ]
+  },
+  {
+   "id": "4408-20270101T0900",
+   "code_equipement": 4408,
+   "type_equipement": "ESCALIER",
+   "code_station": 44,
+   "nom_station": "Saxe - Gambetta",
+   "equipement": "du quai ligne B direction St-Genis-Laval Hôpital Lyon Sud (par by pass) jusqu'au quai ligne D direction Gare de Vénissieux",
+   "debut_indispo": "2027-01-01T00:00+01:00",
+   "premiere_observation": "2027-01-01T09:00+01:00",
+   "derniere_observation": "2027-01-01T09:00+01:00",
+   "fin_constatee": null,
+   "causes": [
+    "Panne"
+   ],
+   "consequence": null,
+   "previsions": [
+    {
+     "fin_prevue": "2027-01-01T11:00+01:00",
+     "observee_le": "2027-01-01T09:00+01:00"
+    }
+   ],
+   "debuts": [
+    {
+     "debut": "2027-01-01T00:00+01:00",
+     "observe_le": "2027-01-01T09:00+01:00"
     }
    ]
   }
